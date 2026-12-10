@@ -161,6 +161,7 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website"):
 <meta name="twitter:site" content="@bluntbrain">
 <link rel="alternate" type="application/rss+xml" title="Ishan Lakhwani: Writing" href="{SITE}/writing/feed.xml">
 <link rel="stylesheet" href="{"../" * d}site.css">
+<script src="{"../" * d}haptics.js" defer></script>
 <script type="application/ld+json">
 {graph}
 </script>
