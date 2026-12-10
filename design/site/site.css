@@ -276,6 +276,9 @@ a.li:hover{background:var(--tint-soft)}
 .toc ol{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:14.5px}
 .toc a{font-weight:600}
 .cover .ph{aspect-ratio:16/9;width:100%}
+.cover{margin:0}
+.cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r)}
+.post img{width:96px;aspect-ratio:1;object-fit:cover;border-radius:14px}
 .author{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center}
 .author img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 20%}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:12px}

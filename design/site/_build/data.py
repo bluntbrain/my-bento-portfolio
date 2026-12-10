@@ -337,17 +337,18 @@ CLIENTS = [
 HACKS = ["deski", "zerosurf", "repo-rewards", "zk-credit-score", "chain-monsters"]
 
 # ---------------------------------------------------------------- writing
+W = "design/site/assets/writing/"  # post covers, 1600x900, named by slug; also the share image
 # Titles, slugs and descriptions approved by Ishan. The bodies are not written yet,
 # so nothing here carries a publish date and every page says it is in progress.
 POSTS = [
-    dict(slug="solana-rpc-cost-design-problem", title="Why your Solana RPC bill is a design problem", topic="Infrastructure", cls="infra",
+    dict(slug="solana-rpc-cost-design-problem", cover=W + "solana-rpc-cost-design-problem.png", title="Why your Solana RPC bill is a design problem", topic="Infrastructure", cls="infra",
          sum="A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.", project="helius-odometer"),
-    dict(slug="ship-a-seeker-dapp-in-two-days", title="How I shipped a Solana Seeker dApp in two days", topic="Solana", cls="sol",
+    dict(slug="ship-a-seeker-dapp-in-two-days", cover=W + "ship-a-seeker-dapp-in-two-days.png", title="How I shipped a Solana Seeker dApp in two days", topic="Solana", cls="sol",
          sum="What actually fits into 48 hours of a Solana Seeker dApp build, what eats the time, and the parts I would skip next time.", project="nearme"),
-    dict(slug="open-source-contributor", title="How to become a top contributor to someone else's repo", topic="Open source", cls="oss",
+    dict(slug="open-source-contributor", cover=W + "open-source-contributor.png", title="How to become a top contributor to someone else's repo", topic="Open source", cls="oss",
          sum="How 45 merged pull requests made me the top outside contributor to a 6.5k-star agent framework, and the pattern behind them.", project="intentkit"),
-    dict(slug="read-a-solana-wallet", title="How to read a Solana wallet before you buy", topic="Solana", cls="sol",
+    dict(slug="read-a-solana-wallet", cover=W + "read-a-solana-wallet.png", title="How to read a Solana wallet before you buy", topic="Solana", cls="sol",
          sum="Holder concentration, pool age and liquidity tell you more than a price chart. How to read a Solana wallet in about a minute.", project=None),
-    dict(slug="react-native-at-scale", title="What 10M users changed in our React Native app", topic="React Native", cls="rn",
+    dict(slug="react-native-at-scale", cover=W + "react-native-at-scale.png", title="What 10M users changed in our React Native app", topic="React Native", cls="rn",
          sum="The decisions that actually changed when our React Native app passed 10 million users, and the ones that did not matter at all.", project="jar"),
 ]

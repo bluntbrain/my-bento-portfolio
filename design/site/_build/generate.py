@@ -140,7 +140,7 @@ def rail(d, current, full):
 </header>'''
 
 
-def page(path, title, desc, main, ld, current, full=False, og_type="website", og_title=None):
+def page(path, title, desc, main, ld, current, full=False, og_type="website", og_title=None, og_image=None):
     d = depth_of(path)
     canon = SITE + "/" + path
     graph = json.dumps({"@context": "https://schema.org", "@graph": ld}, indent=1, ensure_ascii=False)
@@ -150,6 +150,11 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website", og
     foot_links = " · ".join([f'<a href="{href(p, d)}">{n}</a>' for n, p in NAV[1:]] +
                             [f'<a href="{SOCIAL["X"]}">X</a>', f'<a href="{SOCIAL["LinkedIn"]}">LinkedIn</a>',
                              f'<a href="{"../" * d}llms.txt">llms.txt</a>', f'<a href="{"../" * d}sitemap.xml">Sitemap</a>'])
+    # og_image is (site path, width, height) for pages with a real share image
+    og_img = (f'<meta property="og:image" content="{SITE}/{og_image[0][len("design/site/"):]}">\n'
+              f'<meta property="og:image:width" content="{og_image[1]}">\n<meta property="og:image:height" content="{og_image[2]}">\n'
+              f'<meta name="twitter:image" content="{SITE}/{og_image[0][len("design/site/"):]}">') if og_image else (
+        f'<meta property="og:image" content="{SITE}/og/{(path.strip("/").replace("/", "-") or "home")}.jpg">')
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -162,7 +167,7 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website", og
 <meta property="og:title" content="{e(og_title or title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/og/{(path.strip("/").replace("/", "-") or "home")}.jpg">
+{og_img}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@bluntbrain">
 <link rel="alternate" type="application/rss+xml" title="Ishan Lakhwani: Writing" href="{SITE}/feed.xml">

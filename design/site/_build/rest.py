@@ -32,8 +32,14 @@ def build(g):
             return ""
         return f'<a class="tile f {cls}" href="{href(p, d)}">{ph("Photo needed", small, ratio)}</a>'
 
-    def post_card(p, d):
-        return (f'<a class="card f {p["cls"]}" href="{href("writing/" + p["slug"] + "/", d)}"><div class="thumb">{ph("Cover photo", "16:9")}</div>'
+    def cover_img(p, d, lazy=True):
+        # decorative artwork: empty alt. Fixed width and height so nothing shifts while it loads.
+        if not (p.get("cover") and g.have(p["cover"])):
+            return ""
+        return f'<img src="{asset(p["cover"], d)}" alt="" width="1600" height="900"{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}>'
+
+    def post_card(p, d, lazy=True):
+        return (f'<a class="card f {p["cls"]}" href="{href("writing/" + p["slug"] + "/", d)}"><div class="thumb">{cover_img(p, d, lazy) or ph("Cover photo", "16:9")}</div>'
                 f'<div class="body"><span class="meta">{e(p["topic"])} · in progress</span><h3>{e(p["title"])}</h3><p>{e(p["sum"])}</p></div></a>')
 
     def mile(j, d):
@@ -85,7 +91,7 @@ def build(g):
         tile_img("work/repo-rewards/", d, "hack", I + "achievements/superhack.png", 1505, 694, "Repo Rewards dashboard", "Repo Rewards", "ETHGlobal Superhack, 2024."),
         g.photo_tile(PHOTOS[4], d),
     ])
-    posts = "".join(f'<a class="post" href="{href("writing/" + p["slug"] + "/", d)}">{ph("Cover 1:1")}<div><b>{e(p["title"])}</b><span>{e(p["topic"])} · in progress</span></div></a>' for p in POSTS[:3])
+    posts = "".join(f'<a class="post" href="{href("writing/" + p["slug"] + "/", d)}">{cover_img(p, d) or ph("Cover 1:1")}<div><b>{e(p["title"])}</b><span>{e(p["topic"])} · in progress</span></div></a>' for p in POSTS[:3])
     tags = "".join(f"<span>{e(t)}</span>" for t in ["React Native", "Swift", "Java", "TypeScript", "Next.js", "Node.js", "Nest.js", "Go", "Rust", "Python", "Solana", "Anchor", "Solidity", "Terraform", "AWS", "Kubernetes", "Docker", "GitHub Actions"])
     main = f'''  <nav class="stories" aria-label="Albums">{st}</nav>
   <section class="sec" id="roll" aria-labelledby="h-roll">
@@ -196,7 +202,7 @@ def build(g):
   <section class="sec" aria-labelledby="h-posts">
     <header><h2 id="h-posts">Posts</h2><a href="{SITE_}/feed.xml">RSS</a></header>
     {g.chips([("f-all", "All"), ("f-sol", "Solana"), ("f-infra", "Infrastructure"), ("f-oss", "Open source"), ("f-rn", "React Native")], "Filter posts by topic")}
-    <div class="posts">{"".join(post_card(p, d) for p in POSTS)}</div>
+    <div class="posts">{"".join(post_card(p, d, lazy=n > 0) for n, p in enumerate(POSTS))}</div>
   </section>'''
     ld = [{"@type": "Blog", "@id": SITE_ + "/writing/", "url": SITE_ + "/writing/", "name": "Writing by Ishan Lakhwani", "author": {"@id": PID}, "inLanguage": "en"},
           g.crumbs_ld(trail), g.ld_person()]
@@ -223,7 +229,7 @@ def build(g):
     <p class="srcnote">Not published yet. I am still writing this one. The body below is the page layout, not the article.</p>
         <div class="byline"><img src="{asset(g.PORTRAIT, d)}" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>In progress, not published yet</span></div>
   </header>
-  <figure class="cover">{ph("Cover photo needed", "16:9, 2400px wide. Also used as the share image.")}<figcaption>Every cover gets a caption that says what the photo shows.</figcaption></figure>
+  <figure class="cover">{cover_img(a, d, lazy=False) or ph("Cover photo needed", "16:9, 2400px wide. Also used as the share image.") + "<figcaption>Every cover gets a caption that says what the photo shows.</figcaption>"}</figure>
   <div class="article">
         <div class="prose">
       <h2 id="result">Start with the result</h2>
@@ -251,7 +257,8 @@ const tx = await wallet.signAndSendTransaction(transfer);</code></pre>
         ld = [{"@type": "WebPage", "@id": url, "url": url, "name": a["title"], "description": a["sum"], "inLanguage": "en",
                "author": {"@id": PID}, "isPartOf": {"@id": SITE_ + "/writing/"}},
               g.crumbs_ld(trail), g.ld_person()]
-        page(f'writing/{a["slug"]}/', f'{a["title"]} | Ishan Lakhwani', a["sum"], main, ld, "Writing", og_type="article", og_title=a["title"])
+        page(f'writing/{a["slug"]}/', f'{a["title"]} | Ishan Lakhwani', a["sum"], main, ld, "Writing", og_type="article", og_title=a["title"],
+             og_image=(a["cover"], 1600, 900) if a.get("cover") and g.have(a["cover"]) else None)
 
     # ---------------------------------------------------------------- contact
     d = 1
