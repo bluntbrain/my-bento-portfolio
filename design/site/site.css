@@ -348,9 +348,16 @@ a.li:hover{background:var(--tint-soft)}
   .tabs a{gap:3px;align-content:center;min-height:46px;padding:4px 2px;border-radius:12px;font-size:10.5px;font-weight:600;line-height:1.1;color:var(--mute)}
   .tabs a[aria-current]{background:none;color:var(--tint)}
   .tabs svg{display:block}
-  .chips{-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+  /* the fade sits on the wrapper, not the scroller: iOS drops a mask on a touch-scrolling element */
+  .chipwrap{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
+  .chips{-webkit-overflow-scrolling:touch;scroll-padding-inline:24px;scroll-snap-type:x proximity}
+  .chips label{scroll-snap-align:start}
+  .chips label:last-of-type{scroll-snap-align:end}
+  /* the portrait takes the card radius itself, so it cannot poke past the corner */
+  .me{isolation:isolate}
+  .me img{border-radius:var(--r) 0 0 var(--r)}
   .chips::-webkit-scrollbar{display:none}
-  .chips::after{content:"";flex:0 0 28px}
+  .chips::after{content:"";flex:0 0 24px}
 }
 
 /* ---------- phones ---------- */
@@ -371,6 +378,10 @@ a.li:hover{background:var(--tint-soft)}
   .card .thumb.phones,.card .thumb:has(>img.strip){aspect-ratio:4/5}
   .card .thumb.phones{padding:16px 16px 0}
   .card .thumb.phones img{max-width:100%}
+  /* store banners carry their own copy: no chip on top, the number stays in the text below */
+  .card .thumb.banner .badge{display:none}
+  .tile.banner .badge{position:static;display:block;padding:11px 14px 0;border-radius:0;background:none;font-size:13.5px}
+  .tile.banner .cap{padding-top:3px}
   /* writing: no grey cover wall, title first */
   .posts .card .thumb:has(.ph){display:none}
   /* inner pages: 44px bar with avatar, name and current section */

@@ -17,7 +17,7 @@ def build(g):
         pic = f'<img src="{asset(src, d)}" alt="{e(alt)}" width="{w}" height="{h}"{st}{lz}>'
         if st:
             pic = f'<span class="crop">{pic}</span>'
-        return (f'<a class="tile f {cls}" href="{href(p, d)}">{pic}{b}'
+        return (f'<a class="tile f {cls}{" banner" if st else ""}" href="{href(p, d)}">{pic}{b}'
                 f'<div class="cap"><b>{e(cap)}</b><span>{e(sub)}</span></div></a>')
 
     def tile_phones(p, d, cls, imgs, cap, sub, light=False):

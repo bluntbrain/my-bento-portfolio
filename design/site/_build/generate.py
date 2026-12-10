@@ -220,7 +220,9 @@ def thumb_html(p, d, lazy=True):
     lz = ' loading="lazy"' if lazy else ""
     badge = f'<span class="badge">{e(p["badge"])}</span>' if p.get("badge") else ""
     if t[0] == "img":
-        return f'<div class="thumb"><img src="{asset(t[1], d)}" alt="{e(t[4])}" width="{t[2]}" height="{t[3]}"{strip_attrs(t[1])}{lz}>{badge}</div>'
+        # A store banner has its own copy baked in, so phones drop the chip that would sit on it.
+        banner = " banner" if strip_attrs(t[1]) else ""
+        return f'<div class="thumb{banner}"><img src="{asset(t[1], d)}" alt="{e(t[4])}" width="{t[2]}" height="{t[3]}"{strip_attrs(t[1])}{lz}>{badge}</div>'
     if t[0] == "phones":
         imgs = "".join(f'<img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}"{lz}>' for s, w, h, a in t[1])
         return f'<div class="thumb phones{" light" if t[2] else ""}">{imgs}{badge}</div>'
@@ -238,7 +240,7 @@ def card(p, d, lazy=True):
 
 def chips(items, label):
     out = "".join(f'<label><input type="radio" name="f" id="{i}"{" checked" if n == 0 else ""}>{e(t)}</label>' for n, (i, t) in enumerate(items))
-    return f'<div class="chips" role="radiogroup" aria-label="{label}">{out}</div>'
+    return f'<div class="chipwrap"><div class="chips" role="radiogroup" aria-label="{label}">{out}</div></div>'
 
 
 def person(p, d=0):
