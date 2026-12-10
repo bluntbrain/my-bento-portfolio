@@ -18,7 +18,7 @@
   document.addEventListener("click", function (e) {
     if (e.detail === 0 || Date.now() - lastDown > 1500) return;
     if (reduce && reduce.matches) return;
-    var t = e.target && e.target.closest ? e.target.closest("a[href], button, .chips label") : null;
+    var t = e.target && e.target.closest ? e.target.closest("a[href], button, .chips label, .tabs a") : null;
     if (!t) return;
     // A tap on a filter chip raises a second click on its radio input. Pulse once.
     var now = Date.now();

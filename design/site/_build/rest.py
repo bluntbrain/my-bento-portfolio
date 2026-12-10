@@ -10,11 +10,14 @@ def build(g):
     SITE_, PID = SITE, g.PID
     BY = g.BY_SLUG
 
-    def tile_img(p, d, cls, src, w, h, alt, cap, sub, badge=None, style="", lazy=True):
+    def tile_img(p, d, cls, src, w, h, alt, cap, sub, badge=None, lazy=True):
         b = f'<span class="badge">{e(badge)}</span>' if badge else ""
-        st = f' style="{style}"' if style else ""
+        st = g.strip_attrs(src)
         lz = ' loading="lazy"' if lazy else ""
-        return (f'<a class="tile f {cls}" href="{href(p, d)}"><img src="{asset(src, d)}" alt="{e(alt)}" width="{w}" height="{h}"{st}{lz}>{b}'
+        pic = f'<img src="{asset(src, d)}" alt="{e(alt)}" width="{w}" height="{h}"{st}{lz}>'
+        if st:
+            pic = f'<span class="crop">{pic}</span>'
+        return (f'<a class="tile f {cls}" href="{href(p, d)}">{pic}{b}'
                 f'<div class="cap"><b>{e(cap)}</b><span>{e(sub)}</span></div></a>')
 
     def tile_phones(p, d, cls, imgs, cap, sub, light=False):
@@ -61,7 +64,7 @@ def build(g):
     st = "".join(f'<a class="story" href="{href(p, d)}{"#in-the-room" if n in ("Toly", "Vitalik") else ""}"><i>' +
                  (f'<img src="{asset(s, d)}" alt="" width="72" height="72">' if s else f'<b>{"✎" if n == "Writing" else n[0]}</b>') + f'</i>{n}</a>' for n, s, p in stories)
     roll = "".join([
-        tile_img("work/jar/", d, "apps", I + "jardemo.png", 2244, 1370, "Jar on Google Play", "Jar", "Mobile team lead, team of 8. Image: Google Play listing", "10M+ users", "aspect-ratio:4/3;object-fit:cover;object-position:top left", lazy=False),
+        tile_img("work/jar/", d, "apps", I + "jardemo.png", 2244, 1370, "Jar on Google Play", "Jar", "Mobile team lead, team of 8. Image: Google Play listing", "10M+ users", lazy=False),
         tile_ph("about/", d, "people", "On stage or giving a demo · 4:5", "4/5"),
         tile_phones("work/nearme/", d, "apps", BY["nearme"]["thumb"][1], "NearMe", "4.3 stars, 2,287 reviews. Solana dApp Store, 2025."),
         g.photo_tile(PHOTOS[0], d),
@@ -71,7 +74,7 @@ def build(g):
         tile_phones("work/talkamore/", d, "apps", BY["talkamore"]["thumb"][1], "Talkamore", "An AI journal with memory.", True),
         g.photo_tile(PHOTOS[2], d),
         tile_note("work/intentkit/", d, "oss", "45", "IntentKit", "Pull requests merged. Top outside contributor to a 6.5K-star agent framework."),
-        tile_img("work/coupl/", d, "apps", I + "coupldemo.png", 2508, 1382, "Coupl on Google Play", "Coupl", "Neobank for couples. Image: Google Play listing", None, "aspect-ratio:4/3;object-fit:cover;object-position:top left"),
+        tile_img("work/coupl/", d, "apps", I + "coupldemo.png", 2508, 1382, "Coupl on Google Play", "Coupl", "Neobank for couples. Image: Google Play listing", None),
         tile_img("work/chain-monsters/", d, "hack", I + "achievements/starkhack.png", 1905, 1064, "Chain Monsters at the StarkHack finale", "Chain Monsters", "StarkHack Finalist, 2024.", "$4,000"),
         g.photo_tile(PHOTOS[3], d),
         tile_img("work/steal-a-seeker/", d, "apps", BY["steal-a-seeker"]["thumb"][1], 1200, 1200, "Steal a Seeker store art", "Steal a Seeker", "Solana dApp Store, 2026."),

@@ -56,9 +56,14 @@ def dims(p):
         return ""
 
 
+# Where the 4:5 phone crop sits on each wide photo, so faces stay in frame.
+PHOTO_POS = {"p2_spout_marc.jpg": "22% 50%", "p1_breakpoint_kemos.jpg": "40% 50%", "p3_2025_thread.jpg": "55% 50%", "dean_little.jpg": "72% 50%"}
+
+
 def photo_tile(x, d):
     name = os.path.basename(x["file"])
-    pic = (f'<img src="{asset(x["file"], d)}" alt="{e(x["alt"])}"{dims(x["file"])} loading="lazy">' if have(x["file"])
+    pos = f' style="--pos:{PHOTO_POS[name]}"' if name in PHOTO_POS else ""
+    pic = (f'<img src="{asset(x["file"], d)}" alt="{e(x["alt"])}"{dims(x["file"])}{pos} loading="lazy">' if have(x["file"])
            else ph("Photo supplied, file not in the repo yet", name, "4/3"))
     return (f'<figure class="tile f people shot">{pic}<figcaption><span>{e(x["credit"])}</span>'
             f'<a href="{x["source"]}">Source: post on X</a></figcaption></figure>')
@@ -128,6 +133,7 @@ def rail(d, current, full):
   <a class="mini" href="{href("", d)}">
     <img src="{asset(PORTRAIT, d)}" alt="" width="64" height="64">
     <div><b>Ishan Lakhwani</b><span>{TAGLINE}</span></div>
+    <em class="here">{current}</em>
   </a>
   <nav class="railnav" aria-label="Main">{nav}</nav>
   {btns}
@@ -139,7 +145,7 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website"):
     canon = SITE + "/" + path
     graph = json.dumps({"@context": "https://schema.org", "@graph": ld}, indent=1, ensure_ascii=False)
     tabs = "".join(
-        f'<a href="{href(p, d)}"{CUR if n == current or (current == "Hackathons" and n == "Work") else ""}>{n}</a>'
+        f'<a href="{href(p, d)}"{CUR if n == current or (current == "Hackathons" and n == "Work") else ""}>{tab_icon(n)}<span>{n}</span></a>'
         for n, p in NAV if n != "Hackathons")
     foot_links = " · ".join([f'<a href="{href(p, d)}">{n}</a>' for n, p in NAV[1:]] +
                             [f'<a href="{SOCIAL["X"]}">X</a>', f'<a href="{SOCIAL["LinkedIn"]}">LinkedIn</a>',
@@ -185,12 +191,36 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website"):
 
 
 # ------------------------------------------------------------------ parts
+# Store listing strips: on phones only the first screenshot is shown.
+# file name -> (image width as % of the box, x shift, y shift as % of the image)
+STRIP_CROP = {"jardemo.png": (833, -4.5, -62.2), "coupldemo.png": (833, -3.1, -56.6)}
+
+
+def strip_attrs(src):
+    z = STRIP_CROP.get(os.path.basename(src))
+    return f' class="strip" style="--zw:{z[0]}%;--zx:{z[1]}%;--zy:{z[2]}%"' if z else ""
+
+
+TAB_ICON = {
+    "Home": '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
+    "Work": '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    "About": '<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+    "Writing": '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+    "Contact": '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
+}
+
+
+def tab_icon(n):
+    return ('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{TAB_ICON[n]}</svg>')
+
+
 def thumb_html(p, d, lazy=True):
     t = p["thumb"]
     lz = ' loading="lazy"' if lazy else ""
     badge = f'<span class="badge">{e(p["badge"])}</span>' if p.get("badge") else ""
     if t[0] == "img":
-        return f'<div class="thumb"><img src="{asset(t[1], d)}" alt="{e(t[4])}" width="{t[2]}" height="{t[3]}"{lz}>{badge}</div>'
+        return f'<div class="thumb"><img src="{asset(t[1], d)}" alt="{e(t[4])}" width="{t[2]}" height="{t[3]}"{strip_attrs(t[1])}{lz}>{badge}</div>'
     if t[0] == "phones":
         imgs = "".join(f'<img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}"{lz}>' for s, w, h, a in t[1])
         return f'<div class="thumb phones{" light" if t[2] else ""}">{imgs}{badge}</div>'
