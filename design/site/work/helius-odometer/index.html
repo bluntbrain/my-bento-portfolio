@@ -82,11 +82,11 @@
     <p class="lede">A Solana RPC gateway you pay for by the call. It uses x402 and keeps a prepaid USDC ledger for each caller.</p>
     
   </header>
-  <dl class="facts"><div><dt>Role</dt><dd>Solo build</dd></div><div><dt>Stack</dt><dd>TypeScript, x402</dd></div><div><dt>Tests</dt><dd>75 unit and integration tests</dd></div></dl>
+  <dl class="facts"><div><dt>Role</dt><dd>Author</dd></div><div><dt>Stack</dt><dd>TypeScript, x402</dd></div><div><dt>Tests</dt><dd>75 unit and integration tests</dd></div></dl>
   
   <div class="bigstats" aria-label="Results"><div><b>75</b><span>unit and integration tests</span></div></div>
   <div class="cols">
-    <div class="prose"><h2>What it is</h2><p>Callers top up a balance in USDC. Each RPC call draws it down, and the gateway answers with a payment request when the balance runs out.</p></div>
+    <div class="prose"><h2>What it is</h2><p>Callers prepay in USDC and each RPC call is charged against that balance.</p></div>
     <section class="panel" aria-labelledby="h-did"><h2 id="h-did">What I did</h2><ul><li>Built the gateway and the prepaid ledger.</li><li>Covered it with 75 unit and integration tests.</li></ul></section>
   </div>
   <div class="prose"><p>Related writing: <a href="../../writing/ship-a-seeker-dapp-in-two-days/index.html">x402 and pay-per-call APIs</a> (sample title, opens the article template)</p></div>

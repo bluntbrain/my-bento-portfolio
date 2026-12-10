@@ -210,6 +210,8 @@ def media_html(p, d):
         elif m[0] == "wide":
             s, w, h, a, c = m[1]
             out.append(f'<div class="shots wide"><figure><img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}"{lz}><figcaption>{e(c)}</figcaption></figure></div>')
+        elif m[0] == "slots":
+            out.append('<div class="shots phones">' + "".join(ph("Screenshot needed", t) for t in m[1]) + "</div>")
         elif m[0] == "video":
             out.append(f'<figure class="vid"><video controls preload="none" playsinline src="{asset(m[1], d)}"></video><figcaption>{e(m[2])} Video loads when you press play.</figcaption></figure>')
         else:
@@ -222,7 +224,9 @@ def project_ld(p):
     base = {"@id": url + "#project", "name": p["name"], "description": p["lede"], "url": url, "author": {"@id": PID}}
     k = p["schema"]
     if k == "app":
-        base.update({"@type": "SoftwareApplication", "operatingSystem": p["os"], "applicationCategory": p["appcat"]})
+        base.update({"@type": "SoftwareApplication", "operatingSystem": p["os"]})
+        if p.get("appcat"):
+            base["applicationCategory"] = p["appcat"]
         if p.get("rating"):
             base["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": p["rating"][0], "ratingCount": p["rating"][1]}
     elif k == "code":

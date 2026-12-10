@@ -1,5 +1,8 @@
 # Portfolio redesign: style directions, sitemap, SEO plan, photo list
 
+> Decided since this was written: style 05 Camera Roll, in the Harbour palette.
+> The full page set is in `design/site/` (start with `design/site/README.md`).
+
 Step 1 of the redesign. Five home page mockups to choose from, plus the plan
 that applies whichever one you pick. Nothing in `src/` or on `main` has changed.
 

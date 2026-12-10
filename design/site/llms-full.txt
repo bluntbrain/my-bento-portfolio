@@ -1,0 +1,387 @@
+# Ishan Lakhwani: full site text
+
+Source: https://bluntbrain.com. Generated from the same data as the pages.
+
+## About
+
+I am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infrastructure Lead at Spout Finance. I take an app from first commit to store release. I speak English, Hindi and Gujarati.
+
+## Career
+
+### Spout Finance: Infrastructure Lead (Apr 2026 to now)
+
+- Lead production infrastructure for a Solana lending protocol.
+- Terraform, AWS, Kubernetes and CI/CD.
+- Remote contract role.
+
+### SendAI: Senior Software Engineer (Sep 2025 to Mar 2026)
+
+- Built consumer mobile apps combining Solana and AI.
+- Covered the app, the backend and the blockchain integrations.
+
+### Krane Apps: Co-founder and Engineer (Feb 2023 to Aug 2025)
+
+- Led a team of 10 building mobile, web and backend products for early-stage web3 and fintech startups.
+- Coupl: led the React Native app from inception to launch.
+- WizCommerce: built offline support with Realm, improving usability by 30% on poor connections.
+- Rigi: built webinar features with the Zoom API.
+- Glitter Finance: multi-axis token charts that raised session time by 70%.
+
+### Jar: Team Lead, Mobile (React Native) (Feb 2022 to Feb 2023)
+
+- Led a team of 8 on a consumer savings app with 10M+ users, live on iOS and Android.
+- Improved app performance by 60%.
+- Ran 100+ code reviews and mentored 7+ engineers.
+- Employee of the Month.
+
+### Fleek: Software Engineer (Jan 2020 to Feb 2022)
+
+- Built the flagship React Native app from scratch, UI and Redux state.
+- It reached 100K downloads within months of launch.
+- Also built a PWA.
+
+Earlier: System Engineer at Infosys, and internships at Perpule and Snaxsmart.
+
+Education: B.Tech, Electronics and Communication, Nirma University, 2016 to 2020.
+
+## Stack
+
+- Mobile: React Native, Android (Java), iOS (Swift), Redux, CodePush, Realm, Mapbox, Jest, Offline-first design
+- Web and languages: TypeScript, JavaScript, React, Next.js, Node.js, Nest.js, Go, Rust, Python
+- Blockchain: Solana, Anchor, Wallet and dApp integrations, Ethereum and EVM, Ethers.js, Web3.js, Solidity
+- Delivery: Terraform, AWS, Kubernetes, Docker, GitHub Actions, CI/CD, Code review, Team leadership
+
+## Projects
+
+### Jar
+
+URL: https://bluntbrain.com/work/jar/
+
+A consumer savings app with more than 10 million users, live on iOS and Android. I led its mobile team for a year.
+
+- Role: Team Lead, Mobile
+- When: Feb 2022 to Feb 2023
+- Stack: React Native, Redux, CI/CD
+- Platforms: iOS and Android
+
+Results: 10M+ users on the app; 60% faster after the performance work; 8 engineers on the team; 100+ code reviews.
+
+Jar lets people save small amounts into digital gold from their phone.
+
+What I did:
+
+- Led a team of 8 React Native engineers.
+- Improved app performance by 60%.
+- Ran 100+ code reviews and mentored 7+ engineers.
+- Set up CI/CD for the mobile releases.
+- Named Employee of the Month.
+
+Links: [Google Play](https://play.google.com/store/apps/details?id=com.jar.app)
+
+### Fleek
+
+URL: https://bluntbrain.com/work/fleek/
+
+I built Fleek's flagship React Native app from the first commit. It reached 100K downloads within months of launch.
+
+- Role: Software Engineer
+- When: Jan 2020 to Feb 2022
+- Stack: React Native, Redux, React
+- Also: A PWA
+
+Results: 100K downloads within months; 45% smaller bundle through code splitting.
+
+Fleek was my first full-time product. I owned the app's UI and its Redux state from an empty repository to the store.
+
+What I did:
+
+- Built the flagship React Native app from scratch.
+- Built the UI and the Redux state layer.
+- Built a PWA in React.
+- Cut bundle size by 45% through code splitting.
+
+### Coupl
+
+URL: https://bluntbrain.com/work/coupl/
+
+A neobank built for couples in India. I led the React Native app from inception to launch.
+
+- Role: Lead mobile engineer, via Krane Apps
+- When: 2023
+- Stack: React Native
+- Platforms: Android
+
+Results: 10,000+ users in the first two months.
+
+Coupl gives two people a joint account they can open in a minute, with a shared card and rewards for spending together.
+
+What I did:
+
+- Led the React Native app end to end, from the first screen to the store release.
+- Built it at Krane Apps, the studio I co-founded.
+
+Links: [Google Play](https://play.google.com/store/apps/details?id=com.couplapp)
+
+### NearMe
+
+URL: https://bluntbrain.com/work/nearme/
+
+Google Maps for Solana. Find merchants near you that take crypto and pay them from your phone. I built and published it in two days.
+
+- Role: Built and published it
+- When: 2025
+- Stack: React Native, Solana
+- Status: Live on the Solana dApp Store
+
+Results: 20K+ downloads; 10K+ merchants mapped; 4.2 stars from 1.1K+ reviews; 2 days from idea to store.
+
+NearMe shows Solana-friendly businesses around you on a map and lets you pay them in SOL or USDC. It went viral on the Seeker phone soon after launch.
+
+What I did:
+
+- Built and published the app on the Solana Seeker dApp Store in two days.
+- Mapped 10K+ merchants worldwide.
+- Wired up payments in SOL and USDC.
+
+### Luna
+
+URL: https://bluntbrain.com/work/luna/
+
+One of my three apps live on the Solana Seeker dApp Store.
+
+- Stack: React Native, Solana
+- Status: Live on the Solana dApp Store
+
+What I did:
+
+- Built and published the app on the Solana Seeker dApp Store.
+
+### Steal a Seeker
+
+URL: https://bluntbrain.com/work/steal-a-seeker/
+
+One of my three apps live on the Solana Seeker dApp Store.
+
+- Stack: React Native, Solana
+- Status: Live on the Solana dApp Store
+
+What I did:
+
+- Built and published the app on the Solana Seeker dApp Store.
+
+### Talkamore
+
+URL: https://bluntbrain.com/work/talkamore/
+
+A wiki about your life that writes itself. You talk about your day and Talkamore turns it into a journal that remembers.
+
+- Role: Founder and engineer
+- Stack: React Native, MCP server with OAuth
+- Status: Live at talkamore.com
+
+Talkamore is an AI journaling app with memory. It also runs as a remote MCP server with OAuth, so other AI assistants can connect to the same memory.
+
+What I did:
+
+- Built the mobile app.
+- Built the server, including the remote MCP server with OAuth.
+- Built the release pipeline.
+
+Links: [talkamore.com](https://talkamore.com)
+
+### Spout Finance
+
+URL: https://bluntbrain.com/work/spout-finance/
+
+I lead production infrastructure for a Solana lending protocol. The protocol handles real money, so the infrastructure has to hold.
+
+- Role: Infrastructure Lead
+- When: Apr 2026 to now
+- Stack: Terraform, AWS, Kubernetes, CI/CD
+- Terms: Remote contract
+
+Spout Finance is a lending protocol on Solana built around tokenised real-world assets.
+
+What I did:
+
+- Own the cloud setup: Terraform, AWS, Fargate, RDS and Kubernetes.
+- Run CI/CD, environments and release pipelines for the engineering team.
+
+### Repo Rewards
+
+URL: https://bluntbrain.com/work/repo-rewards/
+
+A decentralised bounty platform that pays people for open source contributions. It won $10,000 at ETHGlobal Superhack 2024.
+
+- Event: ETHGlobal Superhack 2024
+- Result: Optimism 1st, EAS 2nd, World ID 2nd and more
+- Prize: $10,000
+- Chain: Base
+
+Results: $10,000 in prizes; 1st Optimism track.
+
+Maintainers fund bounties on their repositories and contributors claim them for their work.
+
+What I did:
+
+- Built it during the hackathon.
+
+### Chain Monsters
+
+URL: https://bluntbrain.com/work/chain-monsters/
+
+An on-chain monster battling game written in Cairo on StarkNet. Finalist at ETHGlobal StarkHack 2024, with the Cartridge prize.
+
+- Event: ETHGlobal StarkHack 2024
+- Result: Finalist and Cartridge prize
+- Prize: $4,000
+- Stack: Cairo, StarkNet
+
+Results: $4,000 in prizes; Finalist presented at the finale.
+
+Players control monsters on a grid-based battlefield, with the game state living on-chain.
+
+What I did:
+
+- Built it during the hackathon with a team.
+
+### Deski
+
+URL: https://bluntbrain.com/work/deski/
+
+A talking desk robot that holds you to your focus time with on-chain stakes. It took Hedera 1st place at ETHGlobal Mumbai.
+
+- Event: ETHGlobal Mumbai
+- Result: Hedera 1st place
+- Prize: $2,500
+- Stack: ESP32, 0G, Hedera
+
+Results: $2,500 prize; 1st Hedera track.
+
+Deski sits on your desk and talks to you. You put up an on-chain stake for a focus session.
+
+What I did:
+
+- Built it during the hackathon.
+
+### ZK Credit Score
+
+URL: https://bluntbrain.com/work/zk-credit-score/
+
+A credit score built on zero-knowledge proofs: you prove you are creditworthy without revealing your balances. It won at ETHGlobal Bangkok 2024.
+
+- Event: ETHGlobal Bangkok 2024
+- Result: Blockscout and vlayer prizes
+- Prize: $2,000
+- Stack: ZK proofs, EVM
+
+Results: $2,000 in prizes; 2 sponsor prizes.
+
+A lender can check the proof without ever seeing the balances behind it.
+
+What I did:
+
+- Built it during the hackathon with a team.
+
+### ZeroSurf
+
+URL: https://bluntbrain.com/work/zerosurf/
+
+A React Native privacy browser that proves your age on the device with zero-knowledge proofs. Third place in the Ethereum Foundation privacy track at ETHGlobal New Delhi.
+
+- Event: ETHGlobal New Delhi
+- Result: Ethereum Foundation privacy track, 3rd
+- Prize: $1,500
+- Stack: React Native, ZK proofs
+
+Results: $1,500 prize; 3rd Ethereum Foundation privacy track.
+
+A site that needs your age gets a proof. It does not get your ID or your date of birth.
+
+What I did:
+
+- Built it during the hackathon.
+
+### IntentKit
+
+URL: https://bluntbrain.com/work/intentkit/
+
+IntentKit is an AI agent framework with 6.5K stars. I am its top outside contributor, with 45 merged pull requests.
+
+- Role: Outside contributor
+- Stack: Python, LangChain
+- Repo: crestalnetwork/intentkit
+
+Results: 45 pull requests merged; 6.5K stars on the repo; #1 outside contributor.
+
+Most of my work was agent tools: the skills an agent can call.
+
+What I did:
+
+- #760: a casino skill for card games.
+- #655: autonomous task generation.
+- #543: token skills for DeFi and NFTs.
+- 45+ agent tools in total.
+
+Links: [My pull requests](https://github.com/crestalnetwork/intentkit/pulls?q=is%3Apr+author%3Abluntbrain), [The repo](https://github.com/crestalnetwork/intentkit)
+
+### Helius Odometer
+
+URL: https://bluntbrain.com/work/helius-odometer/
+
+A Solana RPC gateway you pay for by the call. It uses x402 and keeps a prepaid USDC ledger for each caller.
+
+- Role: Author
+- Stack: TypeScript, x402
+- Tests: 75 unit and integration tests
+
+Results: 75 unit and integration tests.
+
+Callers prepay in USDC and each RPC call is charged against that balance.
+
+What I did:
+
+- Built the gateway and the prepaid ledger.
+- Covered it with 75 unit and integration tests.
+
+### React Messenger Library
+
+URL: https://bluntbrain.com/work/react-messenger-library/
+
+Location-based real-time chat on a map, built as an SDK that drops into any React Native app.
+
+- Role: Author
+- Stack: React Native, Mapbox
+- Type: SDK
+
+You see other people as markers on a map and start a conversation by tapping one.
+
+What I did:
+
+- Built the map, the chat and the SDK wrapper.
+
+Links: [Source on GitHub](https://github.com/bluntbrain/react-native-messenger-library)
+
+## Other repositories
+
+- [Swipeable News Headlines](https://github.com/bluntbrain/swipeable-news-app): Swipe to pin or delete, pull to refresh, offline headlines.
+- [Solscan for React Native](https://github.com/bluntbrain/solscan-react-native): Explore any Solana wallet from a phone.
+- [Phantom perps interface](https://github.com/bluntbrain/phantom-app-perps-clone): The Phantom perpetuals screen rebuilt in React Native.
+- [SuiSage](https://github.com/bluntbrain/SuiSage-AI-Powered-Web3-Portfolio-Assistant): An AI portfolio assistant for Sui, with voice.
+- [solana-programs](https://github.com/bluntbrain/solana-projects): Vaults, escrow, an AMM and staking, in Anchor and in Pinocchio.
+- [solana-lending-protocol](https://github.com/bluntbrain/solana-lending-protocol): Deposit, borrow and liquidate, in Rust.
+- [stable-coin-foundry](https://github.com/bluntbrain/stable-coin-foundry): A collateralised stablecoin with Chainlink oracles.
+- [invariant-testing-foundry](https://github.com/bluntbrain/invariant-testing-foundry): Stateful fuzzing and invariant tests for Solidity.
+- [rag-supabase-ts](https://github.com/bluntbrain/rag-supabase-ts): Retrieval-augmented generation on Supabase vectors.
+- [AI component builder](https://github.com/bluntbrain/ai-component-builder-react-js): Describe a React component, get working code.
+
+## Client work at Krane Apps
+
+- WizCommerce: Offline support with Realm in their React Native app. Usability up 30% on poor connections.
+- Rigi: Webinar features in the app with the Zoom API.
+- Glitter Finance: Multi-axis token charts that raised session time by 70%.
+- DxSale: Frontend for a DeFi launchpad in Next.js.
+
+## Contact
+
+Email ishan.lakhwani@gmail.com. Telegram https://t.me/bluntbrainsol. GitHub https://github.com/bluntbrain. X https://x.com/bluntbrain. LinkedIn https://linkedin.com/in/ishanl.
