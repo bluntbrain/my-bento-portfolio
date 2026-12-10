@@ -24,9 +24,12 @@ STATS = [("10M+", "users at Jar"), ("$20K", "hackathon prizes"), ("100K", "Fleek
 P = "design/site/assets/photos/"
 # Labelled placeholder slots that wait on a photo or detail from Ishan.
 # False hides them on the built pages: the empty camera roll tiles, the Fleek
-# "screenshots needed" tile, people in "In the room" with no photo yet, and any
-# "To confirm" row on a person card. The data stays below. Set True and run
-# generate.py to bring all of them back at once.
+# "screenshots needed" tile, people in "In the room" with no photo yet, any
+# "To confirm" row on a person card, and every "Photo needed" slot in a card,
+# project page or article. The data stays below. Set True and run generate.py to
+# bring all of them back at once.
+# A project marked hidden=True also loses its card in the grids (Fleek, below):
+# its page, facts and links stay, so it returns with the flag above.
 SHOW_PLACEHOLDERS = False
 
 ROLE = "Infra Lead at SpoutFi, member of Superteam, previously SendAI"
@@ -129,7 +132,7 @@ PROJECTS = [
          did=["Built the flagship React Native app from scratch.", "Built the UI and the Redux state layer.", "Built a PWA in React.", "Cut bundle size by 45% through code splitting."],
          thumb=("ph", "Fleek screens needed"), media=[("ph", "Fleek app screens · three or more · 9:19.5 each", "16/9")], links=[],
          need=["App screenshots, three or more (9:19.5).", "One line on what Fleek does, in your words.", "Store link if the app is still listed."],
-         related=["jar", "coupl", "react-messenger-library"], schema="app", os="iOS, Android"),
+         related=["jar", "coupl", "react-messenger-library"], schema="app", os="iOS, Android", hidden=True),
     dict(slug="coupl", name="Coupl", cats=["apps"], meta="Krane Apps · 2023", badge="10,000+ users",
          line="A neobank for couples. Inception to launch, 10,000+ users in two months.",
          lede="A neobank built for couples in India. I led the React Native app from inception to launch.",

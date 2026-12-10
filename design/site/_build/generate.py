@@ -70,6 +70,10 @@ def photo_tile(x, d):
 
 
 def ph(label, small="", ratio=None, cls=""):
+    # A slot with no real asset behind it. Hidden unless SHOW_PLACEHOLDERS is on, so no
+    # "photo needed" language ever reaches a visitor. The data stays in data.py.
+    if not SHOW_PLACEHOLDERS:
+        return ""
     style = f' style="aspect-ratio:{ratio}"' if ratio else ""
     sm = f"<small>{e(small)}</small>" if small else ""
     return f'<div class="ph {cls}"{style}>{e(label)}{sm}</div>'
@@ -233,10 +237,15 @@ def thumb_html(p, d, lazy=True):
         return f'<div class="thumb phones{" light" if t[2] else ""}">{imgs}{badge}</div>'
     if t[0] == "big":
         return f'<div class="thumb big" aria-hidden="true">{e(t[1])}</div>'
-    return f'<div class="thumb">{ph("Photo needed", t[1])}{badge}</div>'
+    label = ph("Photo needed", t[1])
+    return f'<div class="thumb">{label}{badge}</div>' if label else ""
 
 
 def card(p, d, lazy=True):
+    # A card whose only visual would be a placeholder is dropped from the grids while
+    # SHOW_PLACEHOLDERS is off. The project keeps its page, data and links.
+    if p.get("hidden") and not SHOW_PLACEHOLDERS:
+        return ""
     cls = " ".join(p["cats"])
     return (f'<a class="card f {cls}" href="{href("work/" + p["slug"] + "/", d)}">{thumb_html(p, d, lazy)}'
             f'<div class="body"><span class="meta">{e(p["meta"])}</span><h3>{e(p["name"])}</h3><p>{e(p["line"])}</p>'
@@ -291,9 +300,11 @@ def media_html(p, d):
     first = True
     if p["schema"] == "hack":
         c = p.get("cover")
-        cap = f'<figcaption>{cover_cap(p)}</figcaption>' if c and have(c[0]) else ""
-        out.append(f'<div class="shots wide"><figure class="coverfig">{cover_html(p, d)}{cap}</figure></div>')
-        first = False
+        cov = cover_html(p, d)
+        if cov:
+            cap = f'<figcaption>{cover_cap(p)}</figcaption>' if c and have(c[0]) else ""
+            out.append(f'<div class="shots wide"><figure class="coverfig">{cov}{cap}</figure></div>')
+            first = False
     for m in p["media"]:
         lz = "" if first else ' loading="lazy"'
         first = False
@@ -305,12 +316,14 @@ def media_html(p, d):
             s, w, h, a, c = m[1]
             out.append(f'<div class="shots wide"><figure><img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}"{lz}><figcaption>{e(c)}{" " + e(p["src"]) + "." if p.get("src") else ""}</figcaption></figure></div>')
         elif m[0] == "slots":
-            out.append('<div class="shots phones">' + "".join(ph("Screenshot needed", t) for t in m[1]) + "</div>")
+            slots = "".join(ph("Screenshot needed", t) for t in m[1])
+            if slots:
+                out.append('<div class="shots phones">' + slots + "</div>")
         elif m[0] == "video":
             out.append(f'<figure class="vid"><video controls preload="none" playsinline src="{asset(m[1], d)}"></video><figcaption>{e(m[2])} Video loads when you press play.</figcaption></figure>')
         else:
             out.append(ph("Photo needed", m[1], m[2]))
-    return "\n".join(out)
+    return "\n".join(x for x in out if x)
 
 
 def project_ld(p):
@@ -381,7 +394,7 @@ def project_page(i, p):
     links = "".join(f'<a class="btn{" go" if n == 0 else ""}" href="{u}">{e(t)}</a>' for n, (t, u) in enumerate(p["links"]))
     links = f'<div class="actions">{links}</div>' if links else ""
     need = ('<aside class="panel need" aria-label="Still needed for this page"><h2>Still needed for this page</h2><ul>' +
-            "".join(f"<li>{e(t)}</li>" for t in p["need"]) + "</ul></aside>") if p["need"] else ""
+            "".join(f"<li>{e(t)}</li>" for t in p["need"]) + "</ul></aside>") if p["need"] and SHOW_PLACEHOLDERS else ""
     related = "".join(card(BY_SLUG[s], d) for s in p["related"])
     prizes = ""
     if p.get("prizes"):

@@ -39,7 +39,9 @@ def build(g):
         return f'<img src="{asset(p["cover"], d)}" alt="" width="1600" height="900"{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}>'
 
     def post_card(p, d, lazy=True):
-        return (f'<a class="card f {p["cls"]}" href="{href("writing/" + p["slug"] + "/", d)}"><div class="thumb">{cover_img(p, d, lazy) or ph("Cover photo", "16:9")}</div>'
+        pic = cover_img(p, d, lazy) or ph("Cover photo", "16:9")
+        thumb = f'<div class="thumb">{pic}</div>' if pic else ""
+        return (f'<a class="card f {p["cls"]}" href="{href("writing/" + p["slug"] + "/", d)}">{thumb}'
                 f'<div class="body"><span class="meta">{e(p["topic"])} · in progress</span><h3>{e(p["title"])}</h3><p>{e(p["sum"])}</p></div></a>')
 
     def mile(j, d):
@@ -130,7 +132,7 @@ def build(g):
         pic = g.cover_html(p, d, f'{p["name"]} cover, from ethglobal.com/showcase', None, lazy=True)
         has_cover = bool(p.get("cover") and g.have(p["cover"][0]))
         events.append(f'''<article class="event">
-      <div class="pic">{pic}</div>
+      {('<div class="pic">' + pic + '</div>') if pic else ""}
       <div class="body">
         <span class="kicker">{e(f["Event"])}</span>
         <span class="prize">{e(f["Prize"])}</span>
@@ -140,6 +142,12 @@ def build(g):
         <div class="actions"><a class="btn go" href="{href("work/" + s + "/", d)}">Read about {e(p["name"])}</a></div>
       </div>
     </article>''')
+    hack_need = ('  <aside class="panel need"><h2>Still needed for this page</h2><ul>'
+                 '<li>The year for ETHGlobal Mumbai and ETHGlobal New Delhi.</li>'
+                 '<li>A photo from each event (3:2). The Bangkok and StarkHack event photos are on their project pages.</li>'
+                 '<li>Prize wording is from each ETHGlobal showcase page. Dollar amounts are from the resume, because the showcase pages do not list them.</li>'
+                 '<li>Check the Bangkok date: the resume says 2024 and llms.txt says Dec 2023.</li></ul></aside>'
+                 if SHOW_PLACEHOLDERS else "")
     main = f'''  {g.crumbs_html(trail, d)}
   <header class="hero">
     <span class="kicker">Hackathons</span>
@@ -150,7 +158,7 @@ def build(g):
     <div><b>$20,000</b><span>in prizes</span></div><div><b>5</b><span>ETHGlobal events</span></div><div><b>{sum(len(BY[s]["prizes"]) for s in HACKS)}</b><span>prizes listed on ETHGlobal</span></div>
   </div>
   <section class="sec feed" aria-label="Events">{"".join(events)}</section>
-  <aside class="panel need"><h2>Still needed for this page</h2><ul><li>The year for ETHGlobal Mumbai and ETHGlobal New Delhi.</li><li>A photo from each event (3:2). The Bangkok and StarkHack event photos are on their project pages.</li><li>Prize wording is from each ETHGlobal showcase page. Dollar amounts are from the resume, because the showcase pages do not list them.</li><li>Check the Bangkok date: the resume says 2024 and llms.txt says Dec 2023.</li></ul></aside>'''
+{hack_need}'''
     ld = [{"@type": "CollectionPage", "@id": SITE_ + "/hackathons/", "url": SITE_ + "/hackathons/", "name": "Hackathon wins by Ishan Lakhwani", "about": {"@id": PID},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": BY[s]["name"], "url": f"{SITE_}/work/{s}/"} for i, s in enumerate(HACKS)]}},
           g.crumbs_ld(trail), g.ld_person()]
@@ -219,6 +227,10 @@ def build(g):
         built = (f'<aside class="panel" aria-label="Project in this article"><span class="kicker">Built in this article</span>'
                  f'<h2><a href="{href("work/" + proj["slug"] + "/", d)}">{e(proj["name"])}</a></h2><p>{e(proj["line"])}</p></aside>') if proj else ""
         others = [p for p in POSTS if p is not a]
+        _cover = cover_img(a, d, lazy=False)
+        cover_fig = f'<figure class="cover">{_cover}</figure>' if _cover else ""
+        # A labelled inline-image slot only while SHOW_PLACEHOLDERS is on.
+        inline_fig = ('<figure>' + ph("Inline image", "3:2 screenshot or photo", "3/2") + '<figcaption>Inline images get a caption too.</figcaption></figure>') if SHOW_PLACEHOLDERS else ""
         prv, nxt = POSTS[n - 1], POSTS[(n + 1) % len(POSTS)]
         main = f'''  {g.crumbs_html(trail, d)}
   <article class="feed">
@@ -229,7 +241,7 @@ def build(g):
     <p class="srcnote">Not published yet. I am still writing this one. The body below is the page layout, not the article.</p>
         <div class="byline"><img src="{asset(g.PORTRAIT, d)}" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>In progress, not published yet</span></div>
   </header>
-  <figure class="cover">{cover_img(a, d, lazy=False) or ph("Cover photo needed", "16:9, 2400px wide. Also used as the share image.") + "<figcaption>Every cover gets a caption that says what the photo shows.</figcaption>"}</figure>
+  {cover_fig}
   <div class="article">
         <div class="prose">
       <h2 id="result">Start with the result</h2>
@@ -240,7 +252,7 @@ def build(g):
       <ul><li>Lists for steps or parts.</li><li>One idea per item.</li></ul>
       <pre><code>// code blocks scroll sideways on small screens
 const tx = await wallet.signAndSendTransaction(transfer);</code></pre>
-      <figure>{ph("Inline image", "3:2 screenshot or photo", "3/2")}<figcaption>Inline images get a caption too.</figcaption></figure>
+      {inline_fig}
       <h2 id="learned">What I would do differently</h2>
       <blockquote>A pull quote for the one line worth remembering.</blockquote>
       <p>Close with what you would change next time. Then stop.</p>
