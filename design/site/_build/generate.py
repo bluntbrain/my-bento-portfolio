@@ -1,0 +1,336 @@
+#!/usr/bin/env python3
+"""Writes the static Camera Roll mockups into design/site/.
+
+The pages it writes are plain HTML that open from disk with no build step.
+This script only exists so that shared parts (rail, tabs, footer, cards) stay
+identical across 30 pages. Content lives in data.py.
+
+    python3 design/site/_build/generate.py
+"""
+import html, json, os, sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from data import *  # noqa: E402,F403
+
+OUT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
+PORTRAIT = "src/assets/images/newdp.png"
+PID = SITE + "/#ishan"
+e = html.escape
+BY_SLUG = {p["slug"]: p for p in PROJECTS}
+WRITTEN = []
+CUR = ' aria-current="page"'
+
+
+# ------------------------------------------------------------------ helpers
+def depth_of(path):
+    return len([s for s in path.split("/") if s])
+
+
+def href(path, d):
+    """Link to a site path that works from disk: every link names index.html."""
+    return "../" * d + path + "index.html"
+
+
+def asset(p, d):
+    """Repo files (public/, src/) sit two levels above design/site/."""
+    return "../" * (d + 2) + p
+
+
+def ph(label, small="", ratio=None, cls=""):
+    style = f' style="aspect-ratio:{ratio}"' if ratio else ""
+    sm = f"<small>{e(small)}</small>" if small else ""
+    return f'<div class="ph {cls}"{style}>{e(label)}{sm}</div>'
+
+
+def ld_person(full=False):
+    p = {"@type": "Person", "@id": PID, "name": "Ishan Lakhwani", "url": SITE + "/"}
+    if full:
+        p.update({
+            "alternateName": "bluntbrain", "jobTitle": "Senior Mobile Engineer",
+            "description": "Mobile engineer and crypto builder. Led mobile at Jar (10M+ users), five ETHGlobal prizes, three apps live on the Solana Seeker dApp Store.",
+            "image": SITE + "/images/ishan-lakhwani.jpg", "email": "mailto:" + EMAIL,
+            "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN"},
+            "worksFor": {"@type": "Organization", "name": "Spout Finance"},
+            "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nirma University"},
+            "knowsAbout": ["React Native", "TypeScript", "iOS", "Android", "Solana", "Anchor", "Solidity", "Terraform", "AWS", "Kubernetes"],
+            "knowsLanguage": ["en", "hi", "gu"],
+            "sameAs": list(SOCIAL.values()),
+        })
+    return p
+
+
+def crumbs_ld(trail):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + "/" + p} for i, (n, p) in enumerate(trail)]}
+
+
+def crumbs_html(trail, d):
+    items = "".join(f'<li><a href="{href(p, d)}">{e(n)}</a></li>' for n, p in trail[:-1])
+    return f'<nav aria-label="Breadcrumb"><ol class="crumbs">{items}<li aria-current="page">{e(trail[-1][0])}</li></ol></nav>'
+
+
+NAV = [("Home", ""), ("Work", "work/"), ("Hackathons", "hackathons/"), ("About", "about/"), ("Writing", "writing/"), ("Contact", "contact/")]
+NAV_NOTE = {"Work": "apps and builds", "Hackathons": "5 prizes", "About": "7 years", "Writing": "soon", "Contact": "→", "Home": ""}
+
+
+def rail(d, current, full):
+    nav = "".join(
+        f'<a href="{href(p, d)}"{CUR if n == current else ""}>{n} <span>{NAV_NOTE[n]}</span></a>'
+        for n, p in NAV if not (full and n == "Home"))
+    btns = (f'<div class="btns"><a class="btn go" href="mailto:{EMAIL}">Email me</a>'
+            f'<a class="btn" href="{SOCIAL["Telegram"]}">Telegram</a><a class="btn" href="{SOCIAL["GitHub"]}">GitHub</a></div>')
+    if full:
+        stats = "".join(f"<div><b>{v}</b><span>{l}</span></div>" for v, l in STATS)
+        return f'''<header class="rail">
+  <div class="me">
+    <img src="{asset(PORTRAIT, d)}" alt="Portrait of Ishan Lakhwani" width="800" height="801" fetchpriority="high">
+    <div>
+      <h1>Ishan Lakhwani</h1>
+      <p>{BIO}</p>
+      <span class="pill">Open to remote work</span>
+    </div>
+  </div>
+  <div class="stats" aria-label="In numbers">{stats}</div>
+  {btns}
+  <nav class="railnav" aria-label="Main">{nav}</nav>
+</header>'''
+    return f'''<header class="rail compact">
+  <a class="mini" href="{href("", d)}">
+    <img src="{asset(PORTRAIT, d)}" alt="" width="64" height="64">
+    <div><b>Ishan Lakhwani</b><span>{TAGLINE}</span></div>
+  </a>
+  <nav class="railnav" aria-label="Main">{nav}</nav>
+  {btns}
+</header>'''
+
+
+def page(path, title, desc, main, ld, current, full=False, og_type="website"):
+    d = depth_of(path)
+    canon = SITE + "/" + path
+    graph = json.dumps({"@context": "https://schema.org", "@graph": ld}, indent=1, ensure_ascii=False)
+    tabs = "".join(
+        f'<a href="{href(p, d)}"{CUR if n == current or (current == "Hackathons" and n == "Work") else ""}>{n}</a>'
+        for n, p in NAV if n != "Hackathons")
+    foot_links = " · ".join([f'<a href="{href(p, d)}">{n}</a>' for n, p in NAV[1:]] +
+                            [f'<a href="{SOCIAL["X"]}">X</a>', f'<a href="{SOCIAL["LinkedIn"]}">LinkedIn</a>',
+                             f'<a href="{"../" * d}llms.txt">llms.txt</a>', f'<a href="{"../" * d}sitemap.xml">Sitemap</a>'])
+    doc = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE}/og/{(path.strip("/").replace("/", "-") or "home")}.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@bluntbrain">
+<link rel="alternate" type="application/rss+xml" title="Ishan Lakhwani: Writing" href="{SITE}/writing/feed.xml">
+<link rel="stylesheet" href="{"../" * d}site.css">
+<script type="application/ld+json">
+{graph}
+</script>
+</head>
+<body>
+<div class="shell">
+{rail(d, current, full)}
+<main class="feed">
+{main}
+  <footer><span>© Ishan Lakhwani · bluntbrain.com</span><span>{foot_links}</span></footer>
+</main>
+</div>
+<nav class="tabs" aria-label="Main">{tabs}</nav>
+</body>
+</html>
+'''
+    target = os.path.join(OUT, path, "index.html")
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    open(target, "w").write(doc)
+    WRITTEN.append(path)
+
+
+# ------------------------------------------------------------------ parts
+def thumb_html(p, d, lazy=True):
+    t = p["thumb"]
+    lz = ' loading="lazy"' if lazy else ""
+    badge = f'<span class="badge">{e(p["badge"])}</span>' if p.get("badge") else ""
+    if t[0] == "img":
+        return f'<div class="thumb"><img src="{asset(t[1], d)}" alt="{e(t[4])}" width="{t[2]}" height="{t[3]}"{lz}>{badge}</div>'
+    if t[0] == "phones":
+        imgs = "".join(f'<img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}"{lz}>' for s, w, h, a in t[1])
+        return f'<div class="thumb phones{" light" if t[2] else ""}">{imgs}{badge}</div>'
+    if t[0] == "big":
+        return f'<div class="thumb big" aria-hidden="true">{e(t[1])}</div>'
+    return f'<div class="thumb">{ph("Photo needed", t[1])}{badge}</div>'
+
+
+def card(p, d, lazy=True):
+    cls = " ".join(p["cats"])
+    return (f'<a class="card f {cls}" href="{href("work/" + p["slug"] + "/", d)}">{thumb_html(p, d, lazy)}'
+            f'<div class="body"><span class="meta">{e(p["meta"])}</span><h3>{e(p["name"])}</h3><p>{e(p["line"])}</p></div></a>')
+
+
+def chips(items, label):
+    out = "".join(f'<label><input type="radio" name="f" id="{i}"{" checked" if n == 0 else ""}>{e(t)}</label>' for n, (i, t) in enumerate(items))
+    return f'<div class="chips" role="radiogroup" aria-label="{label}">{out}</div>'
+
+
+def person(p):
+    def dd(v):
+        return f"<dd>{e(v)}</dd>" if v else '<dd class="tbc">To confirm</dd>'
+    name = e(p["name"]) + (f' <span class="known">({e(p["aka"])})</span>' if p["aka"] else "")
+    pic = (f'<img src="{p["photo"]}" alt="Ishan Lakhwani with {e(p["name"])}" loading="lazy">' if p["photo"]
+           else ph(p["slot"], "4:5 portrait, 1600px wide"))
+    known = e(p["known"]) if p["known"] else "<i>What they are known for: to confirm</i>"
+    year = " ".join(x for x in [p["date"], p["year"]] if x) or None
+    return (f'<article class="person"><figure class="pic">{pic}</figure><div class="who"><h3>{name}</h3><p class="known">{known}</p>'
+            f'<dl><div><dt>Event</dt>{dd(p["event"])}</div><div><dt>City</dt>{dd(p["city"])}</div>'
+            f'<div><dt>{"Date" if p["date"] and not p["year"] else "Year"}</dt>{dd(year)}</div></dl></div></article>')
+
+
+def people_section(d, heading="In the room", link=True):
+    more = f'<a href="{href("about/", d)}#in-the-room">All photos</a>' if link else ""
+    return (f'<section class="sec" id="in-the-room" aria-labelledby="h-room"><header><h2 id="h-room">{heading}</h2>{more}</header>'
+            f'<div class="people">{"".join(person(p) for p in PEOPLE)}</div></section>')
+
+
+def media_html(p, d):
+    out = []
+    first = True
+    for m in p["media"]:
+        lz = "" if first else ' loading="lazy"'
+        first = False
+        if m[0] == "phones":
+            imgs = "".join(f'<img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}"{lz}>' for s, w, h, a in m[1])
+            out.append(f'<div class="shots phones{" light" if m[2] else ""}">{imgs}</div>')
+        elif m[0] == "wide":
+            s, w, h, a, c = m[1]
+            out.append(f'<div class="shots wide"><figure><img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}"{lz}><figcaption>{e(c)}</figcaption></figure></div>')
+        elif m[0] == "video":
+            out.append(f'<figure class="vid"><video controls preload="none" playsinline src="{asset(m[1], d)}"></video><figcaption>{e(m[2])} Video loads when you press play.</figcaption></figure>')
+        else:
+            out.append(ph("Photo needed", m[1], m[2]))
+    return "\n".join(out)
+
+
+def project_ld(p):
+    url = f'{SITE}/work/{p["slug"]}/'
+    base = {"@id": url + "#project", "name": p["name"], "description": p["lede"], "url": url, "author": {"@id": PID}}
+    k = p["schema"]
+    if k == "app":
+        base.update({"@type": "SoftwareApplication", "operatingSystem": p["os"], "applicationCategory": p["appcat"]})
+        if p.get("rating"):
+            base["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": p["rating"][0], "ratingCount": p["rating"][1]}
+    elif k == "code":
+        base.update({"@type": "SoftwareSourceCode", "programmingLanguage": p["lang"]})
+        if p.get("repo"):
+            base["codeRepository"] = p["repo"]
+    elif k == "hack":
+        base.update({"@type": "CreativeWork", "award": p["award"]})
+    else:
+        base.update({"@type": "CreativeWork"})
+    return base
+
+
+# ------------------------------------------------------------------ pages
+def work_index():
+    d = 1
+    cards = "".join(card(p, d, lazy=i > 2) for i, p in enumerate(PROJECTS))
+    repos = "".join(f'<a class="li link" href="{u}"><i>{e(n[0].upper())}</i><div><b>{e(n)}</b><span>{e(t)}</span></div><time>GitHub</time></a>' for n, t, u in REPOS)
+    clients = "".join(f'<div class="li"><i>{e(n[0])}</i><div><b>{e(n)}</b><span>{e(t)}</span></div><time>Krane Apps</time></div>' for n, t in CLIENTS)
+    trail = [("Home", ""), ("Work", "work/")]
+    main = f'''  {crumbs_html(trail, d)}
+  <header class="hero">
+    <span class="kicker">Work</span>
+    <h1>Apps, hackathon builds and open source</h1>
+    <p class="lede">Sixteen projects with a page each, from a savings app with 10 million users to a talking desk robot. Filter by type.</p>
+  </header>
+  <section class="sec" aria-labelledby="h-all">
+    <header><h2 id="h-all">Projects</h2><a href="{href("hackathons/", d)}">Hackathons page</a></header>
+    {chips([("f-all", "All"), ("f-apps", "Apps"), ("f-hack", "Hackathons"), ("f-oss", "Open source"), ("f-infra", "Infrastructure")], "Filter projects")}
+    <div class="cards">{cards}</div>
+  </section>
+  <div class="two">
+    <section class="sec" aria-labelledby="h-clients">
+      <header><h2 id="h-clients">Client work</h2></header>
+      <div class="list">{clients}</div>
+    </section>
+    <section class="sec" aria-labelledby="h-repos">
+      <header><h2 id="h-repos">More on GitHub</h2><a href="{SOCIAL["GitHub"]}">Profile</a></header>
+      <div class="list">{repos}</div>
+    </section>
+  </div>'''
+    ld = [{"@type": "CollectionPage", "@id": SITE + "/work/", "url": SITE + "/work/", "name": "Work by Ishan Lakhwani", "about": {"@id": PID},
+           "mainEntity": {"@type": "ItemList", "numberOfItems": len(PROJECTS), "itemListElement": [
+               {"@type": "ListItem", "position": i + 1, "name": p["name"], "url": f'{SITE}/work/{p["slug"]}/'} for i, p in enumerate(PROJECTS)]}},
+          crumbs_ld(trail), ld_person()]
+    page("work/", "Work: apps, hackathon builds and open source | Ishan Lakhwani",
+         "Sixteen projects by Ishan Lakhwani: React Native apps like Jar and NearMe, five ETHGlobal prize winners, and open source work on IntentKit.", main, ld, "Work")
+
+
+def project_page(i, p):
+    d = 2
+    trail = [("Home", ""), ("Work", "work/"), (p["name"], f'work/{p["slug"]}/')]
+    facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in p["facts"])
+    stats = ('<div class="bigstats" aria-label="Results">' + "".join(f"<div><b>{e(v)}</b><span>{e(l)}</span></div>" for v, l in p["stats"]) + "</div>") if p["stats"] else ""
+    what = "".join(f"<p>{e(t)}</p>" for t in p["what"])
+    what_block = f'<div class="prose"><h2>What it is</h2>{what}</div>' if what else '<div class="prose"><h2>What it is</h2><p><i>Description to come. See the list below.</i></p></div>'
+    did = "".join(f"<li>{e(t)}</li>" for t in p["did"])
+    links = "".join(f'<a class="btn{" go" if n == 0 else ""}" href="{u}">{e(t)}</a>' for n, (t, u) in enumerate(p["links"]))
+    links = f'<div class="actions">{links}</div>' if links else ""
+    need = ('<aside class="panel need" aria-label="Still needed for this page"><h2>Still needed for this page</h2><ul>' +
+            "".join(f"<li>{e(t)}</li>" for t in p["need"]) + "</ul></aside>") if p["need"] else ""
+    related = "".join(card(BY_SLUG[s], d) for s in p["related"])
+    prv, nxt = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
+    post = next((x for x in POSTS if x["project"] == p["slug"]), None)
+    wrote = (f'<p>Related writing: <a href="{href("writing/" + POSTS[0]["slug"] + "/", d)}">{e(post["title"])}</a> (sample title, opens the article template)</p>') if post else ""
+    hack = (f'<p>One of five ETHGlobal prize winners. <a href="{href("hackathons/", d)}">See all five</a>.</p>') if "hack" in p["cats"] else ""
+    extra = f'<div class="prose">{wrote}{hack}</div>' if (wrote or hack) else ""
+    main = f'''  {crumbs_html(trail, d)}
+  <article class="feed">
+  <header class="hero">
+    <span class="kicker">{e(p["meta"])}</span>
+    <h1>{e(p["name"])}</h1>
+    <p class="lede">{e(p["lede"])}</p>
+    {links}
+  </header>
+  <dl class="facts">{facts}</dl>
+  {media_html(p, d)}
+  {stats}
+  <div class="cols">
+    {what_block}
+    <section class="panel" aria-labelledby="h-did"><h2 id="h-did">What I did</h2><ul>{did}</ul></section>
+  </div>
+  {extra}
+  {need}
+  </article>
+  <section class="sec" aria-labelledby="h-rel">
+    <header><h2 id="h-rel">Related work</h2><a href="{href("work/", d)}">All work</a></header>
+    <div class="cards">{related}</div>
+  </section>
+  <nav class="pager" aria-label="More projects">
+    <a href="{href("work/" + prv["slug"] + "/", d)}"><span>Previous</span><b>{e(prv["name"])}</b></a>
+    <a href="{href("work/" + nxt["slug"] + "/", d)}"><span>Next</span><b>{e(nxt["name"])}</b></a>
+  </nav>'''
+    ld = [project_ld(p), crumbs_ld(trail), ld_person()]
+    page(f'work/{p["slug"]}/', f'{p["name"]}: {p["line"].rstrip(".")} | Ishan Lakhwani', p["lede"], main, ld, "Work", og_type="article")
+
+
+def build():
+    work_index()
+    for i, p in enumerate(PROJECTS):
+        project_page(i, p)
+    try:
+        import rest
+        rest.build(sys.modules[__name__])
+    except ModuleNotFoundError:
+        pass
+    print(len(WRITTEN), "pages")
+
+
+if __name__ == "__main__":
+    build()
