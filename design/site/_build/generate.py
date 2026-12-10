@@ -198,7 +198,7 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website", og
 # ------------------------------------------------------------------ parts
 # Store listing strips: on phones only the first screenshot is shown.
 # file name -> (image width as % of the box, x shift, y shift as % of the image)
-STRIP_CROP = {"jardemo.png": (833, -4.5, -62.2), "coupldemo.png": (833, -3.1, -56.6)}
+STRIP_CROP = {"jardemo.png": (833, -4.5, -59.5), "coupldemo.png": (833, -3.1, -56.6)}
 
 
 def strip_attrs(src):
