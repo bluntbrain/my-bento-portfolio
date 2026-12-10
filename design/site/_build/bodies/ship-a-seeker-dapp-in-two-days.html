@@ -1,0 +1,17 @@
+<h2 id="result">What you get for free, and what still costs you</h2>
+<p>Shipping an Android app to the Solana dApp Store is not the hard part any more. The wallet connection, the identity, the store listing, the payment plumbing, all of that is a template away. What took the time was everything nobody warns you about, so here is the split.</p>
+
+<h2 id="how">What the Seeker stack hands you</h2>
+<ul>
+<li><strong>Wallet connection.</strong> Mobile Wallet Adapter means you do not build a key manager, a seed phrase flow or a signing UI. The wallet app owns all of it and your app asks for a signature.</li>
+<li><strong>Identity.</strong> Seeker ID gives you a stable handle to key a profile or a leaderboard off, without inventing your own account system.</li>
+<li><strong>Distribution.</strong> The dApp Store is a real store. Publishing there is a review and a listing, not a build-your-own update server.</li>
+<li><strong>A known device.</strong> One screen size, one Android version, one wallet. You get to skip the compatibility matrix that eats mobile projects.</li>
+</ul>
+
+<h2 id="learned">What it does not do for you</h2>
+<p><strong>Trusting the client.</strong> The moment a score, a credit or a purchase is worth something, the client is hostile. Anything that matters has to be re-derived on the server. In my case the backend replays submitted inputs before it credits a ranked score, and checks payments against finalized transactions rather than a client saying so.</p>
+<p><strong>Deciding what is free.</strong> The easiest way to make a game safe to run is to make the campaign free, give paid outfits identical stats, and never let credits become withdrawable tokens. That is a design decision, not a technical one, and it removes an entire class of problem before it starts.</p>
+<p><strong>The boring middle.</strong> Content, levels, pacing and the first five minutes are where the time goes. The wallet was an afternoon.</p>
+<blockquote>The chain part is the smallest part of the project now. That is the whole point of the last three years.</blockquote>
+<p>If you are starting one: take the official template, do not wrap a web app, and spend the time you saved on the thing the user actually looks at.</p>

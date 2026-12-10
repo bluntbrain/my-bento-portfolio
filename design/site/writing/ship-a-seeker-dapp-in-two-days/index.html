@@ -24,18 +24,22 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "WebPage",
+   "@type": "BlogPosting",
    "@id": "https://bluntbrain.com/writing/ship-a-seeker-dapp-in-two-days/",
    "url": "https://bluntbrain.com/writing/ship-a-seeker-dapp-in-two-days/",
    "name": "How I shipped a Solana Seeker dApp in two days",
+   "headline": "How I shipped a Solana Seeker dApp in two days",
    "description": "What actually fits into 48 hours of a Solana Seeker dApp build, what eats the time, and the parts I would skip next time.",
    "inLanguage": "en",
    "author": {
     "@id": "https://bluntbrain.com/#ishan"
    },
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
    "isPartOf": {
     "@id": "https://bluntbrain.com/writing/"
-   }
+   },
+   "image": "https://bluntbrain.com/assets/writing/ship-a-seeker-dapp-in-two-days.png"
   },
   {
    "@type": "BreadcrumbList",
@@ -85,35 +89,39 @@
   <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../../writing/index.html">Writing</a></li><li aria-current="page">How I shipped a Solana Seeker dApp in two days</li></ol></nav>
   <article class="feed">
   <header class="hero">
-        <span class="kicker">Solana · in progress</span>
+        <span class="kicker">Solana</span>
         <h1>How I shipped a Solana Seeker dApp in two days</h1>
         <p class="lede">What actually fits into 48 hours of a Solana Seeker dApp build, what eats the time, and the parts I would skip next time.</p>
-    <p class="srcnote">Not published yet. I am still writing this one. The body below is the page layout, not the article.</p>
-        <div class="byline"><img src="../../../../src/assets/images/newdp.png" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>In progress, not published yet</span></div>
+        <div class="byline"><img src="../../../../src/assets/images/newdp.png" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>10 December 2026</span></div>
   </header>
   <figure class="cover"><img src="../../assets/writing/ship-a-seeker-dapp-in-two-days.png" alt="" width="1600" height="900"></figure>
   <div class="article">
         <div class="prose">
-      <h2 id="result">Start with the result</h2>
-      <p>The first paragraph says what happened and gives the number. A reader who stops here still gets the point, and so does a search result snippet.</p>
-      <p>Body text runs at about 65 characters a line. Links to project pages sit in the text, like this one to <a href="../../work/nearme/index.html">NearMe</a>.</p>
-      <h2 id="how">How it was built</h2>
-      <p>Sections get plain headings that say what is in them. Each heading has an id, so the table of contents and other pages can link straight to it.</p>
-      <ul><li>Lists for steps or parts.</li><li>One idea per item.</li></ul>
-      <pre><code>// code blocks scroll sideways on small screens
-const tx = await wallet.signAndSendTransaction(transfer);</code></pre>
-      
-      <h2 id="learned">What I would do differently</h2>
-      <blockquote>A pull quote for the one line worth remembering.</blockquote>
-      <p>Close with what you would change next time. Then stop.</p>
+<h2 id="result">What you get for free, and what still costs you</h2>
+<p>Shipping an Android app to the Solana dApp Store is not the hard part any more. The wallet connection, the identity, the store listing, the payment plumbing, all of that is a template away. What took the time was everything nobody warns you about, so here is the split.</p>
+
+<h2 id="how">What the Seeker stack hands you</h2>
+<ul>
+<li><strong>Wallet connection.</strong> Mobile Wallet Adapter means you do not build a key manager, a seed phrase flow or a signing UI. The wallet app owns all of it and your app asks for a signature.</li>
+<li><strong>Identity.</strong> Seeker ID gives you a stable handle to key a profile or a leaderboard off, without inventing your own account system.</li>
+<li><strong>Distribution.</strong> The dApp Store is a real store. Publishing there is a review and a listing, not a build-your-own update server.</li>
+<li><strong>A known device.</strong> One screen size, one Android version, one wallet. You get to skip the compatibility matrix that eats mobile projects.</li>
+</ul>
+
+<h2 id="learned">What it does not do for you</h2>
+<p><strong>Trusting the client.</strong> The moment a score, a credit or a purchase is worth something, the client is hostile. Anything that matters has to be re-derived on the server. In my case the backend replays submitted inputs before it credits a ranked score, and checks payments against finalized transactions rather than a client saying so.</p>
+<p><strong>Deciding what is free.</strong> The easiest way to make a game safe to run is to make the campaign free, give paid outfits identical stats, and never let credits become withdrawable tokens. That is a design decision, not a technical one, and it removes an entire class of problem before it starts.</p>
+<p><strong>The boring middle.</strong> Content, levels, pacing and the first five minutes are where the time goes. The wallet was an afternoon.</p>
+<blockquote>The chain part is the smallest part of the project now. That is the whole point of the last three years.</blockquote>
+<p>If you are starting one: take the official template, do not wrap a web app, and spend the time you saved on the thing the user actually looks at.</p>
         </div>
-        <aside class="panel toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#result">Start with the result</a></li><li><a href="#how">How it was built</a></li><li><a href="#learned">What I would do differently</a></li></ol></aside>
+        <aside class="panel toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#result">What you get for free, and what still costs you</a></li><li><a href="#how">What the Seeker stack hands you</a></li><li><a href="#learned">What it does not do for you</a></li></ol></aside>
   </div>
   <aside class="panel" aria-label="Project in this article"><span class="kicker">Built in this article</span><h2><a href="../../work/nearme/index.html">NearMe</a></h2><p>A map of merchants that take SOL. Built in two days.</p></aside>
   <aside class="panel"><div class="author"><img src="../../../../src/assets/images/newdp.png" alt="Ishan Lakhwani" width="72" height="72" loading="lazy"><div><h2>Ishan Lakhwani</h2><p>Mobile engineer and crypto builder. React Native, Solana, and the infrastructure under both. <a href="../../about/index.html" style="color:var(--tint);font-weight:600">More about me</a></p></div></div></aside>
   </article>
-  <section class="sec" aria-labelledby="h-more"><header><h2 id="h-more">Keep reading</h2><a href="../../writing/index.html">All posts</a></header><div class="posts"><a class="card f infra" href="../../writing/solana-rpc-cost-design-problem/index.html"><div class="thumb"><img src="../../assets/writing/solana-rpc-cost-design-problem.png" alt="" width="1600" height="900" loading="lazy"></div><div class="body"><span class="meta">Infrastructure · 10 December 2026</span><h3>Why your Solana RPC bill is a design problem</h3><p>A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.</p></div></a></div></section>
-
+  <section class="sec" aria-labelledby="h-more"><header><h2 id="h-more">Keep reading</h2><a href="../../writing/index.html">All posts</a></header><div class="posts"><a class="card f infra" href="../../writing/solana-rpc-cost-design-problem/index.html"><div class="thumb"><img src="../../assets/writing/solana-rpc-cost-design-problem.png" alt="" width="1600" height="900" loading="lazy"></div><div class="body"><span class="meta">Infrastructure · 10 December 2026</span><h3>Why your Solana RPC bill is a design problem</h3><p>A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.</p></div></a><a class="card f oss" href="../../writing/open-source-contributor/index.html"><div class="thumb"><img src="../../assets/writing/open-source-contributor.png" alt="" width="1600" height="900" loading="lazy"></div><div class="body"><span class="meta">Open source · 10 December 2026</span><h3>How to become a top contributor to someone else&#x27;s repo</h3><p>How 45 merged pull requests made me the top outside contributor to a 6.5k-star agent framework, and the pattern behind them.</p></div></a><a class="card f sol" href="../../writing/read-a-solana-wallet/index.html"><div class="thumb"><img src="../../assets/writing/read-a-solana-wallet.png" alt="" width="1600" height="900" loading="lazy"></div><div class="body"><span class="meta">Solana · 10 December 2026</span><h3>How to read a Solana wallet before you buy</h3><p>Holder concentration, pool age and liquidity tell you more than a price chart. How to read a Solana wallet in about a minute.</p></div></a></div></section>
+  <nav class="pager" aria-label="More posts"><a href="../../writing/solana-rpc-cost-design-problem/index.html"><span>Previous</span><b>Why your Solana RPC bill is a design problem</b></a><a href="../../writing/open-source-contributor/index.html"><span>Next</span><b>How to become a top contributor to someone else&#x27;s repo</b></a></nav>
   <footer><span>© Ishan Lakhwani · bluntbrain.com</span><span><a href="../../work/index.html">Work</a> · <a href="../../hackathons/index.html">Hackathons</a> · <a href="../../about/index.html">About</a> · <a href="../../writing/index.html">Writing</a> · <a href="../../contact/index.html">Contact</a> · <a href="https://x.com/bluntbrain">X</a> · <a href="https://linkedin.com/in/ishanl">LinkedIn</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../../sitemap.xml">Sitemap</a></span></footer>
 </main>
 </div>

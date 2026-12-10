@@ -1,0 +1,12 @@
+<h2 id="result">Scale changes what is expensive</h2>
+<p>At small scale the expensive thing is features. At large scale it is the cost of a re-render, the cost of a websocket message, and the cost of the one screen everybody opens first. Almost nothing else survives contact with real users.</p>
+
+<h2 id="how">The three changes that actually paid</h2>
+<p><strong>Batch the stream, do not render it.</strong> In a realtime price app I built, the feed delivered about fifty updates a second. Writing each one into state meant fifty renders a second for numbers nobody could read that fast. Buffering into a map and flushing at 5Hz cut it to roughly five store updates a second, and the numbers still looked live because they were.</p>
+<p><strong>Subscribe per item, not per list.</strong> One selector per token meant a card only re-rendered when its own price changed. Measured on a screen with twenty-four cards, that removed about twenty-three unnecessary re-renders per tick. The list component never re-rendered at all.</p>
+<p><strong>Move animation off the JavaScript thread.</strong> Worklets run on the UI thread, so a scroll or a spring stays smooth even when JS is busy parsing a response. The animation stayed at 60fps in a test where the JS thread was deliberately throttled to 20fps. Without that, the app felt broken exactly when it was working hardest.</p>
+
+<h2 id="learned">What I would do differently</h2>
+<p>I would instrument before optimising, and I would measure the thing the user feels rather than the thing that is easy to log. Frame drops on the first screen matter. A store update that takes four milliseconds and renders nothing does not.</p>
+<p>The other lesson is less technical: at scale the failure mode is not a crash, it is a screen that is technically correct and quietly slow. Nobody files a bug for that. They just stop opening the app.</p>
+<blockquote>Optimise the frame the user is looking at, not the function you enjoy reading.</blockquote>

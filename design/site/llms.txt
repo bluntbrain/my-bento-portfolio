@@ -50,6 +50,10 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 ## Writing
 
 - [Why your Solana RPC bill is a design problem](https://bluntbrain.com/writing/solana-rpc-cost-design-problem/), 10 December 2026: A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.
+- [How I shipped a Solana Seeker dApp in two days](https://bluntbrain.com/writing/ship-a-seeker-dapp-in-two-days/), 10 December 2026: What actually fits into 48 hours of a Solana Seeker dApp build, what eats the time, and the parts I would skip next time.
+- [How to become a top contributor to someone else's repo](https://bluntbrain.com/writing/open-source-contributor/), 10 December 2026: How 45 merged pull requests made me the top outside contributor to a 6.5k-star agent framework, and the pattern behind them.
+- [How to read a Solana wallet before you buy](https://bluntbrain.com/writing/read-a-solana-wallet/), 10 December 2026: Holder concentration, pool age and liquidity tell you more than a price chart. How to read a Solana wallet in about a minute.
+- [What 10M users changed in our React Native app](https://bluntbrain.com/writing/react-native-at-scale/), 10 December 2026: The decisions that actually changed when our React Native app passed 10 million users, and the ones that did not matter at all.
 
 ## Career
 

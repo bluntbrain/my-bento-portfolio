@@ -259,29 +259,15 @@ def build(g):
         _cover = cover_img(a, d, lazy=False)
         cover_fig = f'<figure class="cover">{_cover}</figure>' if _cover else ""
         # A labelled inline-image slot only while SHOW_PLACEHOLDERS is on.
-        inline_fig = ('<figure>' + ph("Inline image", "3:2 screenshot or photo", "3/2") + '<figcaption>Inline images get a caption too.</figcaption></figure>') if SHOW_PLACEHOLDERS else ""
         body = body_of(a)
-        pub = bool(body)
-        kicker = e(a["topic"]) if pub else e(a["topic"]) + " · in progress"
-        srcnote = "" if pub else '<p class="srcnote">Not published yet. I am still writing this one. The body below is the page layout, not the article.</p>'
-        byline_tail = e(date_of(a)) if pub else "In progress, not published yet"
-        ph_prose = f'''      <h2 id="result">Start with the result</h2>
-      <p>The first paragraph says what happened and gives the number. A reader who stops here still gets the point, and so does a search result snippet.</p>
-      <p>Body text runs at about 65 characters a line. Links to project pages sit in the text, like this one to {plink}.</p>
-      <h2 id="how">How it was built</h2>
-      <p>Sections get plain headings that say what is in them. Each heading has an id, so the table of contents and other pages can link straight to it.</p>
-      <ul><li>Lists for steps or parts.</li><li>One idea per item.</li></ul>
-      <pre><code>// code blocks scroll sideways on small screens
-const tx = await wallet.signAndSendTransaction(transfer);</code></pre>
-      {inline_fig}
-      <h2 id="learned">What I would do differently</h2>
-      <blockquote>A pull quote for the one line worth remembering.</blockquote>
-      <p>Close with what you would change next time. Then stop.</p>'''
-        ph_toc = '<aside class="panel toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#result">Start with the result</a></li><li><a href="#how">How it was built</a></li><li><a href="#learned">What I would do differently</a></li></ol></aside>'
-        prose = body if pub else ph_prose
-        toc = toc_of(body) if pub else ph_toc
+        if not body:
+            raise SystemExit(f"missing post body: design/site/_build/bodies/{a['slug']}.html")
+        kicker = e(a["topic"])
+        byline_tail = e(date_of(a))
+        prose = body
+        toc = toc_of(body)
         pager = ""
-        if pub and len(LIVE) > 1:
+        if len(LIVE) > 1:
             k = [i for i, p in enumerate(LIVE) if p["slug"] == a["slug"]][0]
             prv, nxt = LIVE[k - 1], LIVE[(k + 1) % len(LIVE)]
             pager = (f'  <nav class="pager" aria-label="More posts"><a href="{href("writing/" + prv["slug"] + "/", d)}"><span>Previous</span><b>{e(prv["title"])}</b></a>'
@@ -294,7 +280,6 @@ const tx = await wallet.signAndSendTransaction(transfer);</code></pre>
         <span class="kicker">{kicker}</span>
         <h1>{e(a["title"])}</h1>
         <p class="lede">{e(a["sum"])}</p>
-    {srcnote}
         <div class="byline"><img src="{asset(g.PORTRAIT, d)}" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>{byline_tail}</span></div>
   </header>
   {cover_fig}
@@ -312,14 +297,10 @@ const tx = await wallet.signAndSendTransaction(transfer);</code></pre>
         url = f'{SITE_}/writing/{a["slug"]}/'
         ld0 = {"@type": "BlogPosting", "@id": url, "url": url, "name": a["title"], "headline": a["title"],
                "description": a["sum"], "inLanguage": "en", "author": {"@id": PID},
-               "isPartOf": {"@id": SITE_ + "/writing/"}} if pub else {
-              "@type": "WebPage", "@id": url, "url": url, "name": a["title"], "description": a["sum"], "inLanguage": "en",
-              "author": {"@id": PID}, "isPartOf": {"@id": SITE_ + "/writing/"}}
-        if pub:
-            ld0["datePublished"] = a["date"]
-            ld0["dateModified"] = a["date"]
-            if a.get("cover") and g.have(a["cover"]):
-                ld0["image"] = SITE_ + "/" + a["cover"].split("design/site/", 1)[-1]
+               "datePublished": a["date"], "dateModified": a["date"],
+               "isPartOf": {"@id": SITE_ + "/writing/"}}
+        if a.get("cover") and g.have(a["cover"]):
+            ld0["image"] = SITE_ + "/" + a["cover"].split("design/site/", 1)[-1]
         ld = [ld0, g.crumbs_ld(trail), g.ld_person()]
         page(f'writing/{a["slug"]}/', f'{a["title"]} | Ishan Lakhwani', a["sum"], main, ld, "Writing", og_type="article", og_title=a["title"],
              og_image=(a["cover"], 1600, 900) if a.get("cover") and g.have(a["cover"]) else None)
