@@ -55,7 +55,7 @@ def build(g):
     d = 0
     I = "public/images/"
     stories = [("Seeker", BY["nearme"]["icon"], "work/nearme/"), ("Jar", I + "jarapp.png", "work/jar/"), ("Bangkok", I + "achievements/ethbangkok.png", "work/zk-credit-score/"),
-               ("Toly", None, "about/"), ("Vitalik", None, "about/"), ("Talkamore", I + "talkamore.png", "work/talkamore/"), ("SendAI", I + "sendai.png", "about/"), ("Writing", None, "writing/")]
+               ("Toly", P + "toly.jpg", "about/"), ("Vitalik", P + "p6_vitalik.jpg", "about/"), ("Talkamore", I + "talkamore.png", "work/talkamore/"), ("SendAI", I + "sendai.png", "about/"), ("Writing", None, "writing/")]
     st = "".join(f'<a class="story" href="{href(p, d)}{"#in-the-room" if n in ("Toly", "Vitalik") else ""}"><i>' +
                  (f'<img src="{asset(s, d)}" alt="" width="72" height="72">' if s else f'<b>{"✎" if n == "Writing" else n[0]}</b>') + f'</i>{n}</a>' for n, s, p in stories)
     roll = "".join([
@@ -116,7 +116,7 @@ def build(g):
         p = BY[s]
         f = dict(p["facts"])
         t = p["thumb"]
-        pic = g.cover_html(p, d, f'{p["name"]} cover, from ethglobal.com/showcase', None)
+        pic = g.cover_html(p, d, f'{p["name"]} cover, from ethglobal.com/showcase', None, lazy=True)
         has_cover = bool(p.get("cover") and g.have(p["cover"][0]))
         events.append(f'''<article class="event">
       <div class="pic">{pic}</div>
@@ -125,7 +125,7 @@ def build(g):
         <span class="prize">{e(f["Prize"])}</span>
         <h2><a href="{href("work/" + s + "/", d)}">{e(p["name"])}</a></h2>
         <p>{e(p["line"])} {e(f["Result"])}.</p>
-        {'<p class="src">Image: ETHGlobal showcase</p>' if has_cover else ""}
+        {'<p class="src">' + g.cover_cap(p) + '</p>' if has_cover else ""}
         <div class="actions"><a class="btn go" href="{href("work/" + s + "/", d)}">Read about {e(p["name"])}</a></div>
       </div>
     </article>''')
@@ -139,7 +139,7 @@ def build(g):
     <div><b>$20,000</b><span>in prizes</span></div><div><b>5</b><span>ETHGlobal events</span></div><div><b>{sum(len(BY[s]["prizes"]) for s in HACKS)}</b><span>prizes listed on ETHGlobal</span></div>
   </div>
   <section class="sec feed" aria-label="Events">{"".join(events)}</section>
-  <aside class="panel need"><h2>Still needed for this page</h2><ul><li>The year for ETHGlobal Mumbai and ETHGlobal New Delhi.</li><li>The cover image from each of the five ETHGlobal showcase pages: the files or their direct image links. ETHGlobal blocks downloads from here, so the rows above stay as labelled slots.</li><li>A photo from each event (3:2). The Bangkok and StarkHack event photos are on their project pages.</li><li>Prize wording is from each ETHGlobal showcase page. Dollar amounts are from the resume, because the showcase pages do not list them.</li><li>Check the Bangkok date: the resume says 2024 and llms.txt says Dec 2023.</li></ul></aside>
+  <aside class="panel need"><h2>Still needed for this page</h2><ul><li>The year for ETHGlobal Mumbai and ETHGlobal New Delhi.</li><li>A photo from each event (3:2). The Bangkok and StarkHack event photos are on their project pages.</li><li>Prize wording is from each ETHGlobal showcase page. Dollar amounts are from the resume, because the showcase pages do not list them.</li><li>Check the Bangkok date: the resume says 2024 and llms.txt says Dec 2023.</li></ul></aside>
   <section class="sec" aria-labelledby="h-wr"><header><h2 id="h-wr">Writing about hackathons</h2><a href="{href("writing/", d)}">All posts</a></header><div class="posts">{post_card(POSTS[2], d)}</div></section>'''
     ld = [{"@type": "CollectionPage", "@id": SITE_ + "/hackathons/", "url": SITE_ + "/hackathons/", "name": "Hackathon wins by Ishan Lakhwani", "about": {"@id": PID},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": BY[s]["name"], "url": f"{SITE_}/work/{s}/"} for i, s in enumerate(HACKS)]}},

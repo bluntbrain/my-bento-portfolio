@@ -327,3 +327,9 @@ a.li:hover{background:var(--tint-soft)}
 .tile.people{display:block}
 .shots.wide,.shots figure{grid-template-columns:minmax(0,1fr)}
 .shots .ph{width:100%;min-width:0}
+/* ETHGlobal project covers: logos sit whole on a card, photos fill */
+.event .pic img.logo{object-fit:contain;padding:22px;background:var(--card)}
+.coverfig img.logo{width:100%;max-height:380px;object-fit:contain;padding:24px;background:var(--card);border-radius:var(--r)}
+.coverfig img.photo{aspect-ratio:16/9;object-fit:cover;object-position:center}
+.src a,figcaption a{color:var(--tint);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.story img{object-fit:cover}
