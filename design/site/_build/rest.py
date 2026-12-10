@@ -71,7 +71,7 @@ def build(g):
         pic = cover_img(p, d, lazy) or ph("Cover photo", "16:9")
         thumb = f'<div class="thumb">{pic}</div>' if pic else ""
         return (f'<a class="card f {p["cls"]}" href="{href("writing/" + p["slug"] + "/", d)}">{thumb}'
-                f'<div class="body"><span class="meta">{e(p["topic"])} · {e(date_of(p)) if body_of(p) else "in progress"}</span><h3>{e(p["title"])}</h3><p>{e(p["sum"])}</p></div></a>')
+                f'<div class="body"><span class="meta">{e(p["topic"])} · {e(date_of(p))}</span><h3>{e(p["title"])}</h3><p>{e(p["sum"])}</p></div></a>')
 
     def mile(j, d):
         m = j.get("milestone")

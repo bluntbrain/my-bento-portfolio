@@ -17,6 +17,13 @@ PORTRAIT = "src/assets/images/newdp.png"
 PID = SITE + "/#ishan"
 e = html.escape
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
+_MONTHS = "January February March April May June July August September October November December".split()
+
+
+def post_date(p):
+    """A post's publish date as the page shows it, e.g. 10 December 2026."""
+    y, m, dd = p["date"].split("-")
+    return f"{int(dd)} {_MONTHS[int(m) - 1]} {y}"
 WRITTEN = []
 CUR = ' aria-current="page"'
 
@@ -404,7 +411,7 @@ def project_page(i, p):
     icon = f'<img class="appicon" src="{asset(p["icon"], d)}" alt="{e(p["name"])} app icon" width="256" height="256">' if p.get("icon") else ""
     prv, nxt = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
     post = next((x for x in POSTS if x["project"] == p["slug"]), None)
-    wrote = (f'<p>Related writing: <a href="{href("writing/" + post["slug"] + "/", d)}">{e(post["title"])}</a> (in progress, not published yet)</p>') if post else ""
+    wrote = (f'<p>Related writing: <a href="{href("writing/" + post["slug"] + "/", d)}">{e(post["title"])}</a> · {e(post_date(post))}</p>') if post else ""
     hack = (f'<p>One of five winning ETHGlobal builds. <a href="{href("hackathons/", d)}">See all five</a>.</p>') if "hack" in p["cats"] else ""
     extra = f'<div class="prose">{wrote}{hack}</div>' if (wrote or hack) else ""
     main = f'''  {crumbs_html(trail, d)}

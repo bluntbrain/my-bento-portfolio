@@ -339,8 +339,8 @@ HACKS = ["deski", "zerosurf", "repo-rewards", "zk-credit-score", "chain-monsters
 
 # ---------------------------------------------------------------- writing
 W = "design/site/assets/writing/"  # post covers, 1600x900, named by slug; also the share image
-# Titles, slugs and descriptions approved by Ishan. The bodies are not written yet,
-# so nothing here carries a publish date and every page says it is in progress.
+# Titles, slugs and descriptions approved by Ishan. The bodies are plain HTML files in
+# _build/bodies/, one per slug. Every post carries the same provisional date for now.
 POSTS = [
     dict(slug="solana-rpc-cost-design-problem", cover=W + "solana-rpc-cost-design-problem.png", title="Why your Solana RPC bill is a design problem", topic="Infrastructure", cls="infra",
          sum="A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.", project="helius-odometer", date="2026-12-10"),
