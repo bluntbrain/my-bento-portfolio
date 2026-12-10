@@ -32,7 +32,10 @@ def href(path, d):
 
 
 def asset(p, d):
-    """Repo files (public/, src/) sit two levels above design/site/."""
+    """Repo files (public/, src/) sit two levels above design/site/. Files inside design/site/ are linked
+    relative to the site itself, so they also resolve when design/site is published as the site root."""
+    if p.startswith("design/site/"):
+        return "../" * d + p[len("design/site/"):]
     return "../" * (d + 2) + p
 
 
