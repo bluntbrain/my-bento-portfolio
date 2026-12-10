@@ -308,3 +308,19 @@ a.li:hover{background:var(--tint-soft)}
   .shots.phones{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}
   .prose{font-size:16.5px}
 }
+
+/* real photos and store images: source captions, photo cards, milestones */
+.src{display:block;font-size:12px;color:var(--mute);line-height:1.35}
+.shotfig{margin:0;display:grid;gap:8px}
+.appicon{width:72px;height:72px;border-radius:18px;box-shadow:0 6px 18px var(--shadow)}
+.srcnote{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.srcnote a,.srclink,.tile.shot figcaption a,.mile figcaption a{color:var(--tint);font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:2px}
+.tile.shot>img{display:block;width:100%;height:auto}
+.tile.shot .ph{border-radius:var(--r) var(--r) 0 0;border-width:0 0 2px}
+.tile.shot figcaption{padding:11px 14px 13px;display:grid;gap:4px;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.mile{margin:0;padding:12px 16px 14px;border-top:1px solid var(--hair);display:grid;gap:8px}
+.panel .mile{padding:12px 0 4px;border-top:0}
+.mile img{width:100%;max-width:340px;height:auto;border-radius:12px}
+.mile .ph{max-width:340px;width:100%}
+.mile figcaption{display:grid;gap:3px;font-size:13.5px;color:var(--ink)}
+.rail .role{font-weight:600;color:var(--ink);font-size:15px;line-height:1.35}

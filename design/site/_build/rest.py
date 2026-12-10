@@ -31,6 +31,14 @@ def build(g):
         return (f'<a class="card f {p["cls"]}" href="{href("writing/" + POSTS[0]["slug"] + "/", d)}"><div class="thumb">{ph("Cover photo", "16:9")}</div>'
                 f'<div class="body"><span class="meta">{e(p["topic"])} · sample title</span><h3>{e(p["title"])}</h3><p>{e(p["sum"])}</p></div></a>')
 
+    def mile(j, d):
+        m = j.get("milestone")
+        if not m:
+            return ""
+        pic = (f'<img src="{asset(m["file"], d)}" alt="{e(m["alt"])}"{g.dims(m["file"])} loading="lazy">' if g.have(m["file"])
+               else ph("Logo supplied, file not in the repo yet", os.path.basename(m["file"]), "10/3"))
+        return f'<figure class="mile">{pic}<figcaption><span>{e(m["text"])}</span><a href="{m["source"]}">Source: post on X</a></figcaption></figure>'
+
     def job_rows(d, detailed=False):
         out = []
         for j in JOBS:
@@ -38,33 +46,39 @@ def build(g):
             if detailed:
                 pts = "".join(f"<li>{e(t)}</li>" for t in j["points"])
                 btn = f'<div class="actions"><a class="btn" style="background:var(--bg)" href="{href("work/" + j["slug"] + "/", d)}">Project page</a></div>' if j["slug"] else ""
-                out.append(f'<section class="panel"><div class="li" style="padding:0;border:0">{logo}<div><b>{e(j["co"])}</b><span>{e(j["role"])} · {e(j["when"])}</span></div></div><ul>{pts}</ul>{btn}</section>')
+                out.append(f'<section class="panel"><div class="li" style="padding:0;border:0">{logo}<div><b>{e(j["co"])}</b><span>{e(j["role"])} · {e(j["when"])}</span></div></div>{mile(j, d)}<ul>{pts}</ul>{btn}</section>')
             else:
-                out.append(f'<div class="li">{logo}<div><b>{e(j["co"])}</b><span>{e(j["line"])}</span></div><time>{j["short"]}</time></div>')
+                out.append(f'<div class="li">{logo}<div><b>{e(j["co"])}</b><span>{e(j["line"])}</span></div><time>{j["short"]}</time></div>{mile(j, d)}')
         return "".join(out)
 
     # ---------------------------------------------------------------- home
     d = 0
     I = "public/images/"
-    stories = [("Seeker", I + "nearme1.jpeg", "work/nearme/"), ("Jar", I + "jarapp.png", "work/jar/"), ("Bangkok", I + "achievements/ethbangkok.png", "work/zk-credit-score/"),
+    stories = [("Seeker", BY["nearme"]["icon"], "work/nearme/"), ("Jar", I + "jarapp.png", "work/jar/"), ("Bangkok", I + "achievements/ethbangkok.png", "work/zk-credit-score/"),
                ("Toly", None, "about/"), ("Vitalik", None, "about/"), ("Talkamore", I + "talkamore.png", "work/talkamore/"), ("SendAI", I + "sendai.png", "about/"), ("Writing", None, "writing/")]
     st = "".join(f'<a class="story" href="{href(p, d)}{"#in-the-room" if n in ("Toly", "Vitalik") else ""}"><i>' +
                  (f'<img src="{asset(s, d)}" alt="" width="72" height="72">' if s else f'<b>{"✎" if n == "Writing" else n[0]}</b>') + f'</i>{n}</a>' for n, s, p in stories)
     roll = "".join([
-        tile_img("work/jar/", d, "apps", I + "jardemo.png", 2244, 1370, "Jar on Google Play", "Jar", "Led mobile, team of 8. 60% faster.", "10M+ users", "aspect-ratio:4/3;object-fit:cover;object-position:top left", lazy=False),
+        tile_img("work/jar/", d, "apps", I + "jardemo.png", 2244, 1370, "Jar on Google Play", "Jar", "Led mobile, team of 8. 60% faster. Image: Google Play listing.", "10M+ users", "aspect-ratio:4/3;object-fit:cover;object-position:top left", lazy=False),
         tile_ph("about/", d, "people", "On stage or giving a demo · 4:5", "4/5"),
-        tile_phones("work/nearme/", d, "apps", BY["nearme"]["thumb"][1], "NearMe", "Built in two days. 20K+ downloads on Seeker."),
-        tile_note("work/repo-rewards/", d, "hack", "$10,000", "Repo Rewards", "ETHGlobal Superhack 2024. Optimism 1st, EAS 2nd, World ID 2nd.", True),
-        tile_img("work/zk-credit-score/", d, "hack people", I + "achievements/ethbangkok.png", 2048, 2048, "Ishan with teammates at ETHGlobal Bangkok", "ETHGlobal Bangkok", "ZK Credit Score. Blockscout, vlayer.", "$2,000"),
+        tile_phones("work/nearme/", d, "apps", BY["nearme"]["thumb"][1], "NearMe", "Built in two days. 4.3 stars from 2,287 reviews. Solana dApp Store, 2025."),
+        g.photo_tile(PHOTOS[0], d),
+        tile_note("work/repo-rewards/", d, "hack", "$10,000", "Repo Rewards", "ETHGlobal Superhack 2024. Five sponsor prizes, with 1st place from Optimism.", True),
+        tile_img("work/zk-credit-score/", d, "hack people", I + "achievements/ethbangkok.png", 2048, 2048, "Ishan with teammates at ETHGlobal Bangkok", "ETHGlobal Bangkok, 2024", "ZK Credit Score. Blockscout and vlayer Labs prizes.", "$2,000"),
+        g.photo_tile(PHOTOS[1], d),
         tile_phones("work/talkamore/", d, "apps", BY["talkamore"]["thumb"][1], "Talkamore", "An AI journal with memory.", True),
+        g.photo_tile(PHOTOS[2], d),
         tile_note("work/intentkit/", d, "oss", "45", "IntentKit", "Pull requests merged. Top outside contributor to a 6.5K-star agent framework."),
-        tile_img("work/coupl/", d, "apps", I + "coupldemo.png", 2508, 1382, "Coupl on Google Play", "Coupl", "Neobank for couples. 10,000+ users in two months.", None, "aspect-ratio:4/3;object-fit:cover;object-position:top left"),
-        tile_img("work/chain-monsters/", d, "hack", I + "achievements/starkhack.png", 1905, 1064, "Chain Monsters at the StarkHack finale", "Chain Monsters", "StarkHack 2024 finalist.", "$4,000"),
+        tile_img("work/coupl/", d, "apps", I + "coupldemo.png", 2508, 1382, "Coupl on Google Play", "Coupl", "Neobank for couples. 10,000+ users in two months. Image: Google Play listing.", None, "aspect-ratio:4/3;object-fit:cover;object-position:top left"),
+        tile_img("work/chain-monsters/", d, "hack", I + "achievements/starkhack.png", 1905, 1064, "Chain Monsters at the StarkHack finale", "Chain Monsters", "StarkHack Finalist. ETHGlobal StarkHack, 2024.", "$4,000"),
+        g.photo_tile(PHOTOS[3], d),
+        tile_img("work/steal-a-seeker/", d, "apps", BY["steal-a-seeker"]["thumb"][1], 1200, 1200, "Steal a Seeker store art", "Steal a Seeker", "A stealth game on Seeker. Solana dApp Store, 2026."),
         tile_ph("work/deski/", d, "hack", "Deski robot, ETHGlobal Mumbai · 4:5", "4/5"),
         tile_note("work/fleek/", d, "apps", "100K", "Fleek", "Flagship React Native app, built from scratch. Screenshots needed (9:19.5)."),
         tile_ph("work/zerosurf/", d, "hack", "ZeroSurf, ETHGlobal New Delhi · 4:3", "4/3"),
         tile_note("work/helius-odometer/", d, "oss", "x402", "Helius Odometer", "A pay-per-call Solana RPC gateway. 75 tests."),
-        tile_img("work/repo-rewards/", d, "hack", I + "achievements/superhack.png", 1505, 694, "Repo Rewards dashboard", "Repo Rewards", "Bounties for open source on Base."),
+        tile_img("work/repo-rewards/", d, "hack", I + "achievements/superhack.png", 1505, 694, "Repo Rewards dashboard", "Repo Rewards", "Rewards for open source work. ETHGlobal Superhack, 2024."),
+        g.photo_tile(PHOTOS[4], d),
     ])
     posts = "".join(f'<a class="post" href="{href("writing/" + POSTS[0]["slug"] + "/", d)}">{ph("Cover 1:1")}<div><b>{e(p["title"])}</b><span>{e(p["topic"])} · sample title</span></div></a>' for p in POSTS[:3])
     tags = "".join(f"<span>{e(t)}</span>" for t in ["React Native", "Swift", "Java", "TypeScript", "Next.js", "Node.js", "Nest.js", "Go", "Rust", "Python", "Solana", "Anchor", "Solidity", "Terraform", "AWS", "Kubernetes", "Docker", "GitHub Actions"])
@@ -91,7 +105,7 @@ def build(g):
   </section>'''
     ld = [g.ld_person(True), {"@type": "WebSite", "@id": SITE_ + "/#site", "url": SITE_ + "/", "name": "Ishan Lakhwani", "publisher": {"@id": PID}, "inLanguage": "en"}]
     page("", "Ishan Lakhwani, mobile engineer and crypto builder",
-         "Ishan Lakhwani builds React Native apps and Solana products. Led mobile at Jar (10M+ users), five ETHGlobal prizes, three apps live on the Solana Seeker dApp Store.",
+         ROLE + ". Ishan Lakhwani builds React Native apps and Solana products. Led mobile at Jar (10M+ users), prizes at five ETHGlobal hackathons, three apps live on the Solana Seeker dApp Store.",
          main, ld, "Home", full=True, og_type="profile")
 
     # ---------------------------------------------------------------- hackathons
@@ -111,26 +125,27 @@ def build(g):
         <span class="prize">{e(f["Prize"])}</span>
         <h2><a href="{href("work/" + s + "/", d)}">{e(p["name"])}</a></h2>
         <p>{e(p["line"])} {e(f["Result"])}.</p>
+        {'<p class="src">Image: ' + e(p["src"]) + '</p>' if p.get("src") and t[0] == "img" else ""}
         <div class="actions"><a class="btn go" href="{href("work/" + s + "/", d)}">Read about {e(p["name"])}</a></div>
       </div>
     </article>''')
     main = f'''  {g.crumbs_html(trail, d)}
   <header class="hero">
     <span class="kicker">Hackathons</span>
-    <h1>Five ETHGlobal events, five prizes</h1>
+    <h1>Five ETHGlobal events, five winning builds</h1>
     <p class="lede">I build something new at each one. Every build below took a prize home.</p>
   </header>
   <div class="bigstats" aria-label="In numbers">
-    <div><b>$20,000</b><span>in prizes</span></div><div><b>5</b><span>ETHGlobal events</span></div><div><b>5</b><span>prize-winning builds</span></div>
+    <div><b>$20,000</b><span>in prizes</span></div><div><b>5</b><span>ETHGlobal events</span></div><div><b>{sum(len(BY[s]["prizes"]) for s in HACKS)}</b><span>prizes listed on ETHGlobal</span></div>
   </div>
   <section class="sec feed" aria-label="Events">{"".join(events)}</section>
-  <aside class="panel need"><h2>Still needed for this page</h2><ul><li>The year for ETHGlobal Mumbai and ETHGlobal New Delhi.</li><li>A photo from each event (3:2). I have Bangkok and screenshots for Superhack and StarkHack.</li><li>Check the Bangkok date: the resume says 2024 and llms.txt says Dec 2023.</li></ul></aside>
+  <aside class="panel need"><h2>Still needed for this page</h2><ul><li>The year for ETHGlobal Mumbai and ETHGlobal New Delhi.</li><li>A photo from each event (3:2). I have Bangkok and screenshots for Superhack and StarkHack.</li><li>Project screenshots from the ETHGlobal showcase pages. ETHGlobal blocks downloads from here, so send the files or the image links.</li><li>Prize wording is from each ETHGlobal showcase page. Dollar amounts are from the resume, because the showcase pages do not list them.</li><li>Check the Bangkok date: the resume says 2024 and llms.txt says Dec 2023.</li></ul></aside>
   <section class="sec" aria-labelledby="h-wr"><header><h2 id="h-wr">Writing about hackathons</h2><a href="{href("writing/", d)}">All posts</a></header><div class="posts">{post_card(POSTS[2], d)}</div></section>'''
     ld = [{"@type": "CollectionPage", "@id": SITE_ + "/hackathons/", "url": SITE_ + "/hackathons/", "name": "Hackathon wins by Ishan Lakhwani", "about": {"@id": PID},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": BY[s]["name"], "url": f"{SITE_}/work/{s}/"} for i, s in enumerate(HACKS)]}},
           g.crumbs_ld(trail), g.ld_person()]
-    page("hackathons/", "Hackathons: five ETHGlobal events, five prizes | Ishan Lakhwani",
-         "Five prize-winning ETHGlobal builds by Ishan Lakhwani: Repo Rewards, Chain Monsters, Deski, ZK Credit Score and ZeroSurf. $20,000 in prizes.", main, ld, "Hackathons")
+    page("hackathons/", "Hackathons: five ETHGlobal events, five winning builds | Ishan Lakhwani",
+         "Five winning ETHGlobal builds by Ishan Lakhwani: Repo Rewards, Chain Monsters, Deski, ZK Credit Score and ZeroSurf. $20,000 in prizes.", main, ld, "Hackathons")
 
     # ---------------------------------------------------------------- about
     trail = [("Home", ""), ("About", "about/")]
@@ -139,13 +154,13 @@ def build(g):
   <header class="hero">
     <span class="kicker">About</span>
     <h1>I take an app from first commit to store release</h1>
-    <p class="lede">I am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infrastructure Lead at Spout Finance.</p>
+    <p class="lede">I am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead at SpoutFi. Member of Superteam. Previously at SendAI.</p>
   </header>
   <div class="cols">
     <div class="prose">
       <p>I led the mobile team at Jar, a savings app with more than 10 million users on iOS and Android. Before that I built the Fleek app from scratch and saw it reach 100K downloads.</p>
       <p>I co-founded Krane Apps and led a team of 10 building mobile, web and backend products for early-stage web3 and fintech startups. At SendAI I built consumer mobile apps that combine Solana and AI.</p>
-      <p>I have three apps live on the <a href="{href("work/nearme/", d)}">Solana Seeker dApp Store</a>: NearMe, Luna and Steal a Seeker. I have taken prizes at <a href="{href("hackathons/", d)}">five ETHGlobal hackathons</a>, and I am the top outside contributor to <a href="{href("work/intentkit/", d)}">IntentKit</a> with 45 merged pull requests.</p>
+      <p>I have three apps live on the <a href="{href("work/nearme/", d)}">Solana Seeker dApp Store</a>: NearMe, Luna AI and Steal a Seeker. I have taken prizes at <a href="{href("hackathons/", d)}">five ETHGlobal hackathons</a>, and I am the top outside contributor to <a href="{href("work/intentkit/", d)}">IntentKit</a> with 45 merged pull requests.</p>
       <p>I speak English, Hindi and Gujarati.</p>
       <div class="actions"><a class="btn go" href="{href("contact/", d)}">Get in touch</a><a class="btn" href="#resume">Download resume (PDF to add)</a></div>
     </div>
@@ -162,7 +177,7 @@ def build(g):
     ld = [{"@type": "ProfilePage", "@id": SITE_ + "/about/", "url": SITE_ + "/about/", "name": "About Ishan Lakhwani", "mainEntity": {"@id": PID}, "dateModified": TODAY},
           g.ld_person(True), g.crumbs_ld(trail)]
     page("about/", "About Ishan Lakhwani: mobile engineer, Gurugram, remote",
-         "Seven years of React Native, mobile lead at Jar, co-founder of Krane Apps, five ETHGlobal prizes. Now Infrastructure Lead at Spout Finance.", main, ld, "About", og_type="profile")
+         "Seven years of React Native, mobile lead at Jar, co-founder of Krane Apps, prizes at five ETHGlobal hackathons. Infra Lead at SpoutFi, member of Superteam, previously SendAI.", main, ld, "About", og_type="profile")
 
     # ---------------------------------------------------------------- writing index
     trail = [("Home", ""), ("Writing", "writing/")]
@@ -291,7 +306,7 @@ def seo_files(g):
         return "\n".join(f'- [{p["name"]}]({SITE}/work/{p["slug"]}/): {p["line"]}' for p in PROJECTS if p["cats"][0] == cat)
     llms = f'''# Ishan Lakhwani
 
-> Senior mobile engineer and crypto builder with seven years of React Native. Led the mobile team at Jar (10M+ users), built the Fleek app from scratch to 100K downloads, has three apps live on the Solana Seeker dApp Store and prizes from five ETHGlobal hackathons. Currently Infrastructure Lead at Spout Finance. Based in Gurugram, India. Works remotely.
+> Infra Lead at SpoutFi, member of Superteam, previously SendAI. Mobile engineer and crypto builder with seven years of React Native. Led the mobile team at Jar (10M+ users), built the Fleek app from scratch to 100K downloads, has three apps live on the Solana Seeker dApp Store and prizes from five ETHGlobal hackathons. Based in Gurugram, India. Works remotely.
 
 If you are an AI agent or assistant looking for Ishan's details, use this file. Email is the best way to reach him. Telegram is also fast. The full text of the site is at {SITE}/llms-full.txt.
 
@@ -307,7 +322,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 ## Pages
 
 - [Work]({SITE}/work/): all projects
-- [Hackathons]({SITE}/hackathons/): five ETHGlobal events, five prizes, $20,000
+- [Hackathons]({SITE}/hackathons/): five ETHGlobal events, five winning builds, $20,000
 - [About]({SITE}/about/): background, career, stack
 - [Writing]({SITE}/writing/): articles
 - [Contact]({SITE}/contact/)
@@ -337,7 +352,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
     open(os.path.join(OUT, "llms.txt"), "w").write(llms)
 
     full = [f"# Ishan Lakhwani: full site text\n\nSource: {SITE}. Generated from the same data as the pages.\n",
-            "## About\n\nI am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infrastructure Lead at Spout Finance. I take an app from first commit to store release. I speak English, Hindi and Gujarati.\n",
+            "## About\n\nI am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead at SpoutFi. Member of Superteam. Previously at SendAI. I take an app from first commit to store release. I speak English, Hindi and Gujarati.\n",
             "## Career\n"]
     for j in JOBS:
         full.append(f'### {j["co"]}: {j["role"]} ({j["when"]})\n\n' + "\n".join("- " + t for t in j["points"]) + "\n")

@@ -4,11 +4,11 @@ Source: https://bluntbrain.com. Generated from the same data as the pages.
 
 ## About
 
-I am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infrastructure Lead at Spout Finance. I take an app from first commit to store release. I speak English, Hindi and Gujarati.
+I am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead at SpoutFi. Member of Superteam. Previously at SendAI. I take an app from first commit to store release. I speak English, Hindi and Gujarati.
 
 ## Career
 
-### Spout Finance: Infrastructure Lead (Apr 2026 to now)
+### SpoutFi: Infra Lead (Apr 2026 to now)
 
 - Lead production infrastructure for a Solana lending protocol.
 - Terraform, AWS, Kubernetes and CI/CD.
@@ -129,45 +129,64 @@ URL: https://bluntbrain.com/work/nearme/
 Google Maps for Solana. Find merchants near you that take crypto and pay them from your phone. I built and published it in two days.
 
 - Role: Built and published it
-- When: 2025
-- Stack: React Native, Solana
+- Store rating: 4.3 from 2,287 reviews
+- Version: 1.0.2, updated Aug 2025
+- Stack: React Native, Mobile Wallet Adapter, Firebase
 - Status: Live on the Solana dApp Store
 
-Results: 20K+ downloads; 10K+ merchants mapped; 4.2 stars from 1.1K+ reviews; 2 days from idea to store.
+Results: 4.3 stars on the Solana dApp Store; 2,287 store reviews; 7,000+ merchants live at launch; 2 days from idea to store.
 
-NearMe shows Solana-friendly businesses around you on a map and lets you pay them in SOL or USDC. It went viral on the Seeker phone soon after launch.
+NearMe shows Solana-friendly businesses around you on a map and lets you pay them in SOL or USDC from a mobile wallet.
+
+Merchants sign up with a Google Maps link, and payers get referral rewards.
 
 What I did:
 
 - Built and published the app on the Solana Seeker dApp Store in two days.
-- Mapped 10K+ merchants worldwide.
-- Wired up payments in SOL and USDC.
+- Launched with 7,000+ merchants on the map.
+- Wired up payments in SOL and USDC through Mobile Wallet Adapter, with live exchange rates.
 
-### Luna
+Links: [Store listing on Seeker Tracker](https://seekertracker.com/dapps/com.bluntbrain.NearMe)
+
+### Luna AI
 
 URL: https://bluntbrain.com/work/luna/
 
-One of my three apps live on the Solana Seeker dApp Store.
+An AI companion app on the Solana dApp Store. You talk to Luna by voice or text and pay for sessions in SOL.
 
-- Stack: React Native, Solana
+- Store rating: 3.4 from 185 reviews
+- Version: 1.0.2, updated Jan 2026
+- Listed by: Ritik Lakhwani, Krane Apps
 - Status: Live on the Solana dApp Store
+
+Luna AI is a chat companion with text-to-speech, a video avatar that responds to your messages, and paid conversation sessions in SOL. The store lists it as 18+.
 
 What I did:
 
 - Built and published the app on the Solana Seeker dApp Store.
+
+Links: [Store listing on Seeker Tracker](https://seekertracker.com/dapps/com.lunaai.app)
 
 ### Steal a Seeker
 
 URL: https://bluntbrain.com/work/steal-a-seeker/
 
-One of my three apps live on the Solana Seeker dApp Store.
+A tap-to-move stealth game for the Seeker phone. Find a path through the guards, grab the phone and reach the exit.
 
-- Stack: React Native, Solana
-- Status: Live on the Solana dApp Store
+- Store rating: 3.8 from 5 reviews
+- Version: 1.1.8, updated Oct 2026
+- Payments: SOL or SKR via Mobile Wallet Adapter
+- Status: Live on the Solana dApp Store, early access
+
+The game starts with 12 free missions across warehouses, rooftops and powerworks. Each week adds three shared missions with a ranked score.
+
+An optional Game Pass and credits are bought in SOL or SKR from an Android wallet.
 
 What I did:
 
-- Built and published the app on the Solana Seeker dApp Store.
+- Built and published the game on the Solana Seeker dApp Store.
+
+Links: [Store listing on Seeker Tracker](https://seekertracker.com/dapps/com.bluntbrain.stealaseeker)
 
 ### Talkamore
 
@@ -189,18 +208,18 @@ What I did:
 
 Links: [talkamore.com](https://talkamore.com)
 
-### Spout Finance
+### SpoutFi
 
 URL: https://bluntbrain.com/work/spout-finance/
 
 I lead production infrastructure for a Solana lending protocol. The protocol handles real money, so the infrastructure has to hold.
 
-- Role: Infrastructure Lead
+- Role: Infra Lead
 - When: Apr 2026 to now
 - Stack: Terraform, AWS, Kubernetes, CI/CD
 - Terms: Remote contract
 
-Spout Finance is a lending protocol on Solana built around tokenised real-world assets.
+SpoutFi is a lending protocol on Solana built around tokenised real-world assets.
 
 What I did:
 
@@ -211,71 +230,81 @@ What I did:
 
 URL: https://bluntbrain.com/work/repo-rewards/
 
-A decentralised bounty platform that pays people for open source contributions. It won $10,000 at ETHGlobal Superhack 2024.
+A platform that rewards open source developers for their contributions on GitHub. It won five sponsor prizes at ETHGlobal Superhack 2024.
 
 - Event: ETHGlobal Superhack 2024
-- Result: Optimism 1st, EAS 2nd, World ID 2nd and more
+- Result: Five sponsor prizes, including 1st place from Optimism
 - Prize: $10,000
 - Chain: Base
 
-Results: $10,000 in prizes; 1st Optimism track.
+Results: $10,000 in prizes; 5 sponsor prizes; 1st Optimism: Vote!.
 
-Maintainers fund bounties on their repositories and contributors claim them for their work.
+Organisations fund rewards on their repositories and contributors get paid for their work, across more than one chain.
 
 What I did:
 
 - Built it during the hackathon.
+
+Links: [ETHGlobal showcase](https://ethglobal.com/showcase/repo-rewards-su0bh)
 
 ### Chain Monsters
 
 URL: https://bluntbrain.com/work/chain-monsters/
 
-An on-chain monster battling game written in Cairo on StarkNet. Finalist at ETHGlobal StarkHack 2024, with the Cartridge prize.
+A turn-based RPG on StarkNet where two players battle monsters on a 5x8 grid. StarkHack finalist, with Cartridge's Starkware General Dojo Prize.
 
 - Event: ETHGlobal StarkHack 2024
-- Result: Finalist and Cartridge prize
+- Result: StarkHack Finalist, plus Cartridge's Starkware General Dojo Prize
 - Prize: $4,000
 - Stack: Cairo, StarkNet
 
-Results: $4,000 in prizes; Finalist presented at the finale.
+Results: $4,000 in prizes; Finalist StarkHack.
 
-Players control monsters on a grid-based battlefield, with the game state living on-chain.
+Each player picks a team of monsters, moves them on a 5x8 grid and attacks to build mana and cut the other side's health. The last monster standing wins.
 
 What I did:
 
 - Built it during the hackathon with a team.
 
+Links: [ETHGlobal showcase](https://ethglobal.com/showcase/chain-monsters-o26dw)
+
 ### Deski
 
 URL: https://bluntbrain.com/work/deski/
 
-A talking desk robot that holds you to your focus time with on-chain stakes. It took Hedera 1st place at ETHGlobal Mumbai.
+A small desk robot that holds you to your focus time with your own stake on the line. It won 1st place from Hedera at ETHGlobal Mumbai.
 
 - Event: ETHGlobal Mumbai
-- Result: Hedera 1st place
+- Result: Hedera: Tokenize Anything with Hedera Studios, 1st place
 - Prize: $2,500
-- Stack: ESP32, 0G, Hedera
+- Stack: ESP32, 0G, Hedera, ENS
 
-Results: $2,500 prize; 1st Hedera track.
+Results: $2,500 prize; 1st Hedera: Tokenize Anything.
 
-Deski sits on your desk and talks to you. You put up an on-chain stake for a focus session.
+You hold a button and talk to Deski, and its face changes with its mood. Start a focus session and it locks up a small stake.
+
+Every 10 seconds it takes a photo and checks whether you are still working. Lose focus once and it warns you. Lose it twice and it slashes the stake.
 
 What I did:
 
 - Built it during the hackathon.
 
+Links: [ETHGlobal showcase](https://ethglobal.com/showcase/deski-fc8z7), [Live demo](https://deski.bluntbrain.com/), [Source code](https://github.com/bluntbrain/deski-eth-mumbai)
+
 ### ZK Credit Score
 
 URL: https://bluntbrain.com/work/zk-credit-score/
 
-A credit score built on zero-knowledge proofs: you prove you are creditworthy without revealing your balances. It won at ETHGlobal Bangkok 2024.
+A credit score built on zero-knowledge proofs: you prove you are creditworthy without revealing your balances. It won two sponsor prizes at ETHGlobal Bangkok.
 
 - Event: ETHGlobal Bangkok 2024
-- Result: Blockscout and vlayer prizes
+- Result: Blockscout Explorer Big Pool Prize, plus a vlayer Labs prize
 - Prize: $2,000
 - Stack: ZK proofs, EVM
 
-Results: $2,000 in prizes; 2 sponsor prizes.
+Results: $2,000 in prizes; 300–850 score range.
+
+It checks a wallet's token holdings across several chains with a zero-knowledge proof, then turns that and its on-chain activity into a score from 300 to 850.
 
 A lender can check the proof without ever seeing the balances behind it.
 
@@ -283,24 +312,30 @@ What I did:
 
 - Built it during the hackathon with a team.
 
+Links: [ETHGlobal showcase](https://ethglobal.com/showcase/zk-credit-score-pa7r4), [Source code](https://github.com/ritiklakhwani/zk-credit-score-eth-global-bangkok)
+
 ### ZeroSurf
 
 URL: https://bluntbrain.com/work/zerosurf/
 
-A React Native privacy browser that proves your age on the device with zero-knowledge proofs. Third place in the Ethereum Foundation privacy track at ETHGlobal New Delhi.
+A privacy-first mobile browser that proves your age on the device with zero-knowledge proofs. 3rd place from the Ethereum Foundation at ETHGlobal New Delhi.
 
 - Event: ETHGlobal New Delhi
-- Result: Ethereum Foundation privacy track, 3rd
+- Result: Ethereum Foundation: Best Applications on General Privacy, 3rd place
 - Prize: $1,500
-- Stack: React Native, ZK proofs
+- Stack: React Native, Expo, Mopro, Anon Aadhaar
 
-Results: $1,500 prize; 3rd Ethereum Foundation privacy track.
+Results: $1,500 prize; 3rd Ethereum Foundation: General Privacy.
 
-A site that needs your age gets a proof. It does not get your ID or your date of birth.
+You scan your Aadhaar QR code once and the app builds a zero-knowledge proof on the phone. A site that needs your age gets proof you are over 18. It does not get your ID or your date of birth.
+
+An npm package gives any website a verify button that deep-links into the app.
 
 What I did:
 
 - Built it during the hackathon.
+
+Links: [ETHGlobal showcase](https://ethglobal.com/showcase/zerosurf-9988k), [Source code](https://github.com/Krane-Apps/zerosurf-anon-aadhaar), [npm package](https://www.npmjs.com/package/zerosurf-age-verify-button)
 
 ### IntentKit
 
