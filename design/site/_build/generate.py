@@ -140,7 +140,7 @@ def rail(d, current, full):
 </header>'''
 
 
-def page(path, title, desc, main, ld, current, full=False, og_type="website"):
+def page(path, title, desc, main, ld, current, full=False, og_type="website", og_title=None):
     d = depth_of(path)
     canon = SITE + "/" + path
     graph = json.dumps({"@context": "https://schema.org", "@graph": ld}, indent=1, ensure_ascii=False)
@@ -159,13 +159,13 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website"):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:title" content="{e(title)}">
+<meta property="og:title" content="{e(og_title or title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{SITE}/og/{(path.strip("/").replace("/", "-") or "home")}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@bluntbrain">
-<link rel="alternate" type="application/rss+xml" title="Ishan Lakhwani: Writing" href="{SITE}/writing/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Ishan Lakhwani: Writing" href="{SITE}/feed.xml">
 <link rel="stylesheet" href="{"../" * d}site.css">
 <script src="{"../" * d}haptics.js" defer></script>
 <script type="application/ld+json">
@@ -384,7 +384,7 @@ def project_page(i, p):
     icon = f'<img class="appicon" src="{asset(p["icon"], d)}" alt="{e(p["name"])} app icon" width="256" height="256">' if p.get("icon") else ""
     prv, nxt = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
     post = next((x for x in POSTS if x["project"] == p["slug"]), None)
-    wrote = (f'<p>Related writing: <a href="{href("writing/" + POSTS[0]["slug"] + "/", d)}">{e(post["title"])}</a> (sample title, opens the article template)</p>') if post else ""
+    wrote = (f'<p>Related writing: <a href="{href("writing/" + post["slug"] + "/", d)}">{e(post["title"])}</a> (in progress, not published yet)</p>') if post else ""
     hack = (f'<p>One of five winning ETHGlobal builds. <a href="{href("hackathons/", d)}">See all five</a>.</p>') if "hack" in p["cats"] else ""
     extra = f'<div class="prose">{wrote}{hack}</div>' if (wrote or hack) else ""
     main = f'''  {crumbs_html(trail, d)}

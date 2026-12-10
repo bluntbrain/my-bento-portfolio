@@ -337,16 +337,17 @@ CLIENTS = [
 HACKS = ["deski", "zerosurf", "repo-rewards", "zk-credit-score", "chain-monsters"]
 
 # ---------------------------------------------------------------- writing
-# Sample titles only. Nothing is written yet.
+# Titles, slugs and descriptions approved by Ishan. The bodies are not written yet,
+# so nothing here carries a publish date and every page says it is in progress.
 POSTS = [
+    dict(slug="solana-rpc-cost-design-problem", title="Why your Solana RPC bill is a design problem", topic="Infrastructure", cls="infra",
+         sum="A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.", project="helius-odometer"),
     dict(slug="ship-a-seeker-dapp-in-two-days", title="How I shipped a Solana Seeker dApp in two days", topic="Solana", cls="sol",
-         sum="What I cut, what I kept and what store review asked for.", project="nearme"),
-    dict(slug="offline-first-react-native-realm", title="Offline-first React Native with Realm", topic="React Native", cls="rn",
-         sum="Sync, conflicts and a 30% usability gain on bad networks.", project=None),
-    dict(slug="what-ethglobal-judges-look-for", title="What ETHGlobal judges look for", topic="Hackathons", cls="hack",
-         sum="Notes from five winning builds.", project="repo-rewards"),
-    dict(slug="react-native-performance-at-10m-users", title="React Native performance at 10 million users", topic="React Native", cls="rn",
-         sum="Where the 60% came from at Jar.", project="jar"),
-    dict(slug="x402-pay-per-call-apis", title="x402 and pay-per-call APIs", topic="Infrastructure", cls="infra",
-         sum="Charging for an RPC call with a prepaid USDC ledger.", project="helius-odometer"),
+         sum="What actually fits into 48 hours of a Solana Seeker dApp build, what eats the time, and the parts I would skip next time.", project="nearme"),
+    dict(slug="open-source-contributor", title="How to become a top contributor to someone else's repo", topic="Open source", cls="oss",
+         sum="How 45 merged pull requests made me the top outside contributor to a 6.5k-star agent framework, and the pattern behind them.", project="intentkit"),
+    dict(slug="read-a-solana-wallet", title="How to read a Solana wallet before you buy", topic="Solana", cls="sol",
+         sum="Holder concentration, pool age and liquidity tell you more than a price chart. How to read a Solana wallet in about a minute.", project=None),
+    dict(slug="react-native-at-scale", title="What 10M users changed in our React Native app", topic="React Native", cls="rn",
+         sum="The decisions that actually changed when our React Native app passed 10 million users, and the ones that did not matter at all.", project="jar"),
 ]

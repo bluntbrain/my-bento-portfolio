@@ -33,8 +33,8 @@ def build(g):
         return f'<a class="tile f {cls}" href="{href(p, d)}">{ph("Photo needed", small, ratio)}</a>'
 
     def post_card(p, d):
-        return (f'<a class="card f {p["cls"]}" href="{href("writing/" + POSTS[0]["slug"] + "/", d)}"><div class="thumb">{ph("Cover photo", "16:9")}</div>'
-                f'<div class="body"><span class="meta">{e(p["topic"])} · sample title</span><h3>{e(p["title"])}</h3><p>{e(p["sum"])}</p></div></a>')
+        return (f'<a class="card f {p["cls"]}" href="{href("writing/" + p["slug"] + "/", d)}"><div class="thumb">{ph("Cover photo", "16:9")}</div>'
+                f'<div class="body"><span class="meta">{e(p["topic"])} · in progress</span><h3>{e(p["title"])}</h3><p>{e(p["sum"])}</p></div></a>')
 
     def mile(j, d):
         m = j.get("milestone")
@@ -85,7 +85,7 @@ def build(g):
         tile_img("work/repo-rewards/", d, "hack", I + "achievements/superhack.png", 1505, 694, "Repo Rewards dashboard", "Repo Rewards", "ETHGlobal Superhack, 2024."),
         g.photo_tile(PHOTOS[4], d),
     ])
-    posts = "".join(f'<a class="post" href="{href("writing/" + POSTS[0]["slug"] + "/", d)}">{ph("Cover 1:1")}<div><b>{e(p["title"])}</b><span>{e(p["topic"])} · sample title</span></div></a>' for p in POSTS[:3])
+    posts = "".join(f'<a class="post" href="{href("writing/" + p["slug"] + "/", d)}">{ph("Cover 1:1")}<div><b>{e(p["title"])}</b><span>{e(p["topic"])} · in progress</span></div></a>' for p in POSTS[:3])
     tags = "".join(f"<span>{e(t)}</span>" for t in ["React Native", "Swift", "Java", "TypeScript", "Next.js", "Node.js", "Nest.js", "Go", "Rust", "Python", "Solana", "Anchor", "Solidity", "Terraform", "AWS", "Kubernetes", "Docker", "GitHub Actions"])
     main = f'''  <nav class="stories" aria-label="Albums">{st}</nav>
   <section class="sec" id="roll" aria-labelledby="h-roll">
@@ -144,8 +144,7 @@ def build(g):
     <div><b>$20,000</b><span>in prizes</span></div><div><b>5</b><span>ETHGlobal events</span></div><div><b>{sum(len(BY[s]["prizes"]) for s in HACKS)}</b><span>prizes listed on ETHGlobal</span></div>
   </div>
   <section class="sec feed" aria-label="Events">{"".join(events)}</section>
-  <aside class="panel need"><h2>Still needed for this page</h2><ul><li>The year for ETHGlobal Mumbai and ETHGlobal New Delhi.</li><li>A photo from each event (3:2). The Bangkok and StarkHack event photos are on their project pages.</li><li>Prize wording is from each ETHGlobal showcase page. Dollar amounts are from the resume, because the showcase pages do not list them.</li><li>Check the Bangkok date: the resume says 2024 and llms.txt says Dec 2023.</li></ul></aside>
-  <section class="sec" aria-labelledby="h-wr"><header><h2 id="h-wr">Writing about hackathons</h2><a href="{href("writing/", d)}">All posts</a></header><div class="posts">{post_card(POSTS[2], d)}</div></section>'''
+  <aside class="panel need"><h2>Still needed for this page</h2><ul><li>The year for ETHGlobal Mumbai and ETHGlobal New Delhi.</li><li>A photo from each event (3:2). The Bangkok and StarkHack event photos are on their project pages.</li><li>Prize wording is from each ETHGlobal showcase page. Dollar amounts are from the resume, because the showcase pages do not list them.</li><li>Check the Bangkok date: the resume says 2024 and llms.txt says Dec 2023.</li></ul></aside>'''
     ld = [{"@type": "CollectionPage", "@id": SITE_ + "/hackathons/", "url": SITE_ + "/hackathons/", "name": "Hackathon wins by Ishan Lakhwani", "about": {"@id": PID},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": BY[s]["name"], "url": f"{SITE_}/work/{s}/"} for i, s in enumerate(HACKS)]}},
           g.crumbs_ld(trail), g.ld_person()]
@@ -192,14 +191,13 @@ def build(g):
   <header class="hero">
     <span class="kicker">Writing</span>
     <h1>Notes on mobile, Solana and shipping fast</h1>
-    <p class="lede">Write-ups of things I have built and what I learned doing it. Nothing is published yet: the five titles below are samples to show the layout.</p>
+    <p class="lede">Write-ups of things I have built and what I learned doing it. Five posts are in progress. None of them is published yet.</p>
   </header>
   <section class="sec" aria-labelledby="h-posts">
-    <header><h2 id="h-posts">Posts</h2><a href="{SITE_}/writing/feed.xml">RSS</a></header>
-    {g.chips([("f-all", "All"), ("f-rn", "React Native"), ("f-sol", "Solana"), ("f-hack", "Hackathons"), ("f-infra", "Infrastructure")], "Filter posts by topic")}
+    <header><h2 id="h-posts">Posts</h2><a href="{SITE_}/feed.xml">RSS</a></header>
+    {g.chips([("f-all", "All"), ("f-sol", "Solana"), ("f-infra", "Infrastructure"), ("f-oss", "Open source"), ("f-rn", "React Native")], "Filter posts by topic")}
     <div class="posts">{"".join(post_card(p, d) for p in POSTS)}</div>
-  </section>
-  <aside class="panel"><h2>Topics</h2><p>Each topic gets its own page at /writing/topic/&lt;topic&gt;/ so related posts link to each other: React Native, Solana, Hackathons and Infrastructure.</p></aside>'''
+  </section>'''
     ld = [{"@type": "Blog", "@id": SITE_ + "/writing/", "url": SITE_ + "/writing/", "name": "Writing by Ishan Lakhwani", "author": {"@id": PID}, "inLanguage": "en"},
           g.crumbs_ld(trail), g.ld_person()]
     page("writing/", "Writing: React Native, Solana and hackathons | Ishan Lakhwani",
@@ -207,23 +205,30 @@ def build(g):
 
     # ---------------------------------------------------------------- article template
     d = 2
-    a = POSTS[0]
-    trail = [("Home", ""), ("Writing", "writing/"), (a["title"], f'writing/{a["slug"]}/')]
-    proj = BY[a["project"]]
-    main = f'''  {g.crumbs_html(trail, d)}
+    for n, a in enumerate(POSTS):
+        trail = [("Home", ""), ("Writing", "writing/"), (a["title"], f'writing/{a["slug"]}/')]
+        proj = BY[a["project"]] if a["project"] else None
+        plink = (f'<a href="{href("work/" + proj["slug"] + "/", d)}">{e(proj["name"])}</a>' if proj
+                 else f'<a href="{href("work/", d)}">the work page</a>')
+        built = (f'<aside class="panel" aria-label="Project in this article"><span class="kicker">Built in this article</span>'
+                 f'<h2><a href="{href("work/" + proj["slug"] + "/", d)}">{e(proj["name"])}</a></h2><p>{e(proj["line"])}</p></aside>') if proj else ""
+        others = [p for p in POSTS if p is not a]
+        prv, nxt = POSTS[n - 1], POSTS[(n + 1) % len(POSTS)]
+        main = f'''  {g.crumbs_html(trail, d)}
   <article class="feed">
   <header class="hero">
-    <span class="kicker">{e(a["topic"])} · article template</span>
-    <h1>{e(a["title"])}</h1>
-    <p class="lede">{e(a["sum"])} This page is the template. The body below is placeholder copy that explains each part.</p>
-    <div class="byline"><img src="{asset(g.PORTRAIT, d)}" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>Published <time datetime="{TODAY}">date to set</time></span><span>6 min read</span></div>
+        <span class="kicker">{e(a["topic"])} · in progress</span>
+        <h1>{e(a["title"])}</h1>
+        <p class="lede">{e(a["sum"])}</p>
+    <p class="srcnote">Not published yet. I am still writing this one. The body below is the page layout, not the article.</p>
+        <div class="byline"><img src="{asset(g.PORTRAIT, d)}" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>In progress, not published yet</span></div>
   </header>
   <figure class="cover">{ph("Cover photo needed", "16:9, 2400px wide. Also used as the share image.")}<figcaption>Every cover gets a caption that says what the photo shows.</figcaption></figure>
   <div class="article">
-    <div class="prose">
+        <div class="prose">
       <h2 id="result">Start with the result</h2>
       <p>The first paragraph says what happened and gives the number. A reader who stops here still gets the point, and so does a search result snippet.</p>
-      <p>Body text runs at about 65 characters a line. Links to project pages sit in the text, like this one to <a href="{href("work/" + proj["slug"] + "/", d)}">{e(proj["name"])}</a>.</p>
+      <p>Body text runs at about 65 characters a line. Links to project pages sit in the text, like this one to {plink}.</p>
       <h2 id="how">How it was built</h2>
       <p>Sections get plain headings that say what is in them. Each heading has an id, so the table of contents and other pages can link straight to it.</p>
       <ul><li>Lists for steps or parts.</li><li>One idea per item.</li></ul>
@@ -233,20 +238,20 @@ const tx = await wallet.signAndSendTransaction(transfer);</code></pre>
       <h2 id="learned">What I would do differently</h2>
       <blockquote>A pull quote for the one line worth remembering.</blockquote>
       <p>Close with what you would change next time. Then stop.</p>
-    </div>
-    <aside class="panel toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#result">Start with the result</a></li><li><a href="#how">How it was built</a></li><li><a href="#learned">What I would do differently</a></li></ol></aside>
+        </div>
+        <aside class="panel toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#result">Start with the result</a></li><li><a href="#how">How it was built</a></li><li><a href="#learned">What I would do differently</a></li></ol></aside>
   </div>
-  <aside class="panel" aria-label="Project in this article"><span class="kicker">Built in this article</span><h2><a href="{href("work/" + proj["slug"] + "/", d)}">{e(proj["name"])}</a></h2><p>{e(proj["line"])}</p></aside>
+  {built}
   <aside class="panel"><div class="author"><img src="{asset(g.PORTRAIT, d)}" alt="Ishan Lakhwani" width="72" height="72" loading="lazy"><div><h2>Ishan Lakhwani</h2><p>{BIO} <a href="{href("about/", d)}" style="color:var(--tint);font-weight:600">More about me</a></p></div></div></aside>
   </article>
-  <section class="sec" aria-labelledby="h-more"><header><h2 id="h-more">Keep reading</h2><a href="{href("writing/", d)}">All posts</a></header><div class="posts">{"".join(post_card(p, d) for p in POSTS[1:4])}</div></section>
-  <nav class="pager" aria-label="More posts"><a href="{href("writing/", d)}"><span>Previous</span><b>{e(POSTS[-1]["title"])}</b></a><a href="{href("writing/", d)}"><span>Next</span><b>{e(POSTS[1]["title"])}</b></a></nav>'''
-    url = f'{SITE_}/writing/{a["slug"]}/'
-    ld = [{"@type": "BlogPosting", "@id": url + "#post", "headline": a["title"], "description": a["sum"], "url": url, "mainEntityOfPage": url,
-           "image": f'{SITE_}/og/writing-{a["slug"]}.jpg', "datePublished": TODAY, "dateModified": TODAY, "author": {"@id": PID}, "publisher": {"@id": PID},
-           "articleSection": a["topic"], "inLanguage": "en", "wordCount": 1500, "about": {"@id": f'{SITE_}/work/{proj["slug"]}/#project'}, "isPartOf": {"@id": SITE_ + "/writing/"}},
-          g.crumbs_ld(trail), g.ld_person()]
-    page(f'writing/{a["slug"]}/', f'{a["title"]} | Ishan Lakhwani', a["sum"], main, ld, "Writing", og_type="article")
+  <section class="sec" aria-labelledby="h-more"><header><h2 id="h-more">Keep reading</h2><a href="{href("writing/", d)}">All posts</a></header><div class="posts">{"".join(post_card(p, d) for p in others[:3])}</div></section>
+  <nav class="pager" aria-label="More posts"><a href="{href("writing/" + prv["slug"] + "/", d)}"><span>Previous</span><b>{e(prv["title"])}</b></a><a href="{href("writing/" + nxt["slug"] + "/", d)}"><span>Next</span><b>{e(nxt["title"])}</b></a></nav>'''
+        url = f'{SITE_}/writing/{a["slug"]}/'
+        # No BlogPosting or dates until the post is actually out.
+        ld = [{"@type": "WebPage", "@id": url, "url": url, "name": a["title"], "description": a["sum"], "inLanguage": "en",
+               "author": {"@id": PID}, "isPartOf": {"@id": SITE_ + "/writing/"}},
+              g.crumbs_ld(trail), g.ld_person()]
+        page(f'writing/{a["slug"]}/', f'{a["title"]} | Ishan Lakhwani', a["sum"], main, ld, "Writing", og_type="article", og_title=a["title"])
 
     # ---------------------------------------------------------------- contact
     d = 1
@@ -304,6 +309,25 @@ def seo_files(g):
     sm = "\n".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in sorted(urls, key=lambda u: (u.count("/"), u)))
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
 
+    def x(s):
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    items = "\n".join(f'    <item>\n      <title>{x(p["title"])}</title>\n      <link>{SITE}/writing/{p["slug"]}/</link>\n'
+                      f'      <guid isPermaLink="true">{SITE}/writing/{p["slug"]}/</guid>\n      <description>{x(p["sum"])}</description>\n    </item>' for p in POSTS)
+    # RSS 2.0. No pubDate on the items: none of the posts is published yet.
+    open(os.path.join(OUT, "feed.xml"), "w").write(
+        f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Ishan Lakhwani: Writing</title>
+    <link>{SITE}/writing/</link>
+    <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Posts by Ishan Lakhwani on Solana, React Native, open source and infrastructure. The posts listed are in progress and not published yet.</description>
+    <language>en</language>
+{items}
+  </channel>
+</rss>
+''')
+
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
     open(os.path.join(OUT, "robots.txt"), "w").write(
         "# Everything is open, to search engines and to AI crawlers.\nUser-agent: *\nAllow: /\n\n" +
@@ -331,7 +355,8 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 - [Work]({SITE}/work/): all projects
 - [Hackathons]({SITE}/hackathons/): five ETHGlobal events, five winning builds, $20,000
 - [About]({SITE}/about/): background, career, stack
-- [Writing]({SITE}/writing/): articles
+- [Writing]({SITE}/writing/): five posts in progress, none published yet
+- [RSS feed]({SITE}/feed.xml)
 - [Contact]({SITE}/contact/)
 
 ## Apps
@@ -346,6 +371,10 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 
 {proj_lines("oss")}
 {proj_lines("infra")}
+
+## Writing (in progress, not published yet)
+
+''' + "\n".join(f'- [{p["title"]}]({SITE}/writing/{p["slug"]}/): {p["sum"]}' for p in POSTS) + f'''
 
 ## Career
 
