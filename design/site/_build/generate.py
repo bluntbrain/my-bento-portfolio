@@ -247,7 +247,11 @@ def card(p, d, lazy=True):
     if p.get("hidden") and not SHOW_PLACEHOLDERS:
         return ""
     cls = " ".join(p["cats"])
-    return (f'<a class="card f {cls}" href="{href("work/" + p["slug"] + "/", d)}">{thumb_html(p, d, lazy)}'
+    thumb = thumb_html(p, d, lazy)
+    # No visual yet: keep the card as text only and let it size to its text, so the
+    # grid does not stretch it into a block of empty card.
+    cls += "" if thumb else " noimg"
+    return (f'<a class="card f {cls}" href="{href("work/" + p["slug"] + "/", d)}">{thumb}'
             f'<div class="body"><span class="meta">{e(p["meta"])}</span><h3>{e(p["name"])}</h3><p>{e(p["line"])}</p>'
             + (f'<span class="src">Image: {e(p["src"])}</span>' if p.get("src") and p["thumb"][0] in ("img", "phones") else "") + '</div></a>')
 

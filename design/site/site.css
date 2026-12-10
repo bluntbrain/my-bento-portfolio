@@ -237,6 +237,7 @@ video{display:block;max-width:100%;border-radius:var(--r)}
 
 /* cards and rows */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cards>.card.noimg{align-self:start}
 .card{background:var(--card);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-width:0;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
 a.card:hover{transform:scale(1.015)}
 .card .thumb{aspect-ratio:4/3;overflow:hidden;position:relative;min-width:0;border-radius:var(--r) var(--r) 0 0;background:var(--ph-b)}
