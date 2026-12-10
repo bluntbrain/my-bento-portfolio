@@ -352,3 +352,31 @@ a.li:hover{background:var(--tint-soft)}
   .chips::-webkit-scrollbar{display:none}
   .chips::after{content:"";flex:0 0 28px}
 }
+
+/* ---------- phones ---------- */
+@media (max-width:560px){
+  /* camera roll: one tile per row, 4:5 photo, caption below on a plain background */
+  .grid{columns:1}
+  .tile>img,.tile.shot>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:var(--pos,50% 25%)}
+  .tile .cap{position:static;padding:11px 14px 13px;color:var(--ink);background:none}
+  .tile .cap b{font-size:17px}
+  .tile .cap span{font-size:13.5px;opacity:1;color:var(--mute)}
+  .tile.note b{font-size:clamp(30px,11vw,44px)}
+  /* screenshots: one cropped hero per project, never a strip */
+  .tile.phones,.tile.light.phones{display:block;padding:0;aspect-ratio:auto;background:var(--card)}
+  .tile.phones img{display:block;flex:none;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:0}
+  .tile.phones img+img,.card .thumb.phones img+img{display:none}
+  .tile>.crop{position:relative;overflow:hidden;aspect-ratio:4/5}
+  .tile>.crop>img,.card .thumb>img.strip{position:absolute;inset:0 auto auto 0;width:var(--zw);max-width:none;height:auto;aspect-ratio:auto;object-fit:fill;transform:translate(var(--zx),var(--zy))}
+  .card .thumb.phones,.card .thumb:has(>img.strip){aspect-ratio:4/5}
+  .card .thumb.phones{padding:16px 16px 0}
+  .card .thumb.phones img{max-width:100%}
+  /* writing: no grey cover wall, title first */
+  .posts .card .thumb:has(.ph){display:none}
+  /* inner pages: 44px bar with avatar, name and current section */
+  .mini{grid-template-columns:28px minmax(0,1fr) auto;gap:10px;height:44px;padding:0 12px;border-radius:14px}
+  .mini img{width:28px;height:28px;border-radius:50%}
+  .mini b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini span{display:none}
+  .mini .here{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--tint);white-space:nowrap}
+}
