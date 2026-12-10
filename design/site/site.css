@@ -209,6 +209,12 @@ video{display:block;max-width:100%;border-radius:var(--r)}
 .prose code{font-family:var(--mono);font-size:.92em}
 .prose :not(pre)>code{background:var(--card);padding:2px 6px;border-radius:6px}
 .prose figure{margin:6px 0;display:grid;gap:8px}
+/* tables: a card-shaped block, header row muted, rules between rows */
+.prose table{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px;background:var(--card);border-radius:14px;overflow:hidden}
+.prose th,.prose td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--hair)}
+.prose tr:last-child th,.prose tr:last-child td{border-bottom:0}
+.prose thead th{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.02em;white-space:nowrap}
+.prose caption{text-align:left;font-size:13.5px;color:var(--mute);padding:0 0 8px}
 .panel{background:var(--card);border-radius:var(--r);padding:20px;display:grid;gap:12px;align-content:start}
 .panel h2,.panel h3{font-size:20px}
 .panel ul{margin:0;padding-left:1.15em;display:grid;gap:8px;font-size:15.5px;line-height:1.5}

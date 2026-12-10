@@ -343,13 +343,13 @@ W = "design/site/assets/writing/"  # post covers, 1600x900, named by slug; also 
 # so nothing here carries a publish date and every page says it is in progress.
 POSTS = [
     dict(slug="solana-rpc-cost-design-problem", cover=W + "solana-rpc-cost-design-problem.png", title="Why your Solana RPC bill is a design problem", topic="Infrastructure", cls="infra",
-         sum="A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.", project="helius-odometer"),
+         sum="A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.", project="helius-odometer", date="2026-12-10"),
     dict(slug="ship-a-seeker-dapp-in-two-days", cover=W + "ship-a-seeker-dapp-in-two-days.png", title="How I shipped a Solana Seeker dApp in two days", topic="Solana", cls="sol",
-         sum="What actually fits into 48 hours of a Solana Seeker dApp build, what eats the time, and the parts I would skip next time.", project="nearme"),
+         sum="What actually fits into 48 hours of a Solana Seeker dApp build, what eats the time, and the parts I would skip next time.", project="nearme", date="2026-12-10"),
     dict(slug="open-source-contributor", cover=W + "open-source-contributor.png", title="How to become a top contributor to someone else's repo", topic="Open source", cls="oss",
-         sum="How 45 merged pull requests made me the top outside contributor to a 6.5k-star agent framework, and the pattern behind them.", project="intentkit"),
+         sum="How 45 merged pull requests made me the top outside contributor to a 6.5k-star agent framework, and the pattern behind them.", project="intentkit", date="2026-12-10"),
     dict(slug="read-a-solana-wallet", cover=W + "read-a-solana-wallet.png", title="How to read a Solana wallet before you buy", topic="Solana", cls="sol",
-         sum="Holder concentration, pool age and liquidity tell you more than a price chart. How to read a Solana wallet in about a minute.", project=None),
+         sum="Holder concentration, pool age and liquidity tell you more than a price chart. How to read a Solana wallet in about a minute.", project=None, date="2026-12-10"),
     dict(slug="react-native-at-scale", cover=W + "react-native-at-scale.png", title="What 10M users changed in our React Native app", topic="React Native", cls="rn",
-         sum="The decisions that actually changed when our React Native app passed 10 million users, and the ones that did not matter at all.", project="jar"),
+         sum="The decisions that actually changed when our React Native app passed 10 million users, and the ones that did not matter at all.", project="jar", date="2026-12-10"),
 ]

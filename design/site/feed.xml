@@ -4,37 +4,14 @@
     <title>Ishan Lakhwani: Writing</title>
     <link>https://bluntbrain.com/writing/</link>
     <atom:link href="https://bluntbrain.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Posts by Ishan Lakhwani on Solana, React Native, open source and infrastructure. The posts listed are in progress and not published yet.</description>
+    <description>Posts by Ishan Lakhwani on Solana, React Native, open source and infrastructure.</description>
     <language>en</language>
     <item>
       <title>Why your Solana RPC bill is a design problem</title>
       <link>https://bluntbrain.com/writing/solana-rpc-cost-design-problem/</link>
       <guid isPermaLink="true">https://bluntbrain.com/writing/solana-rpc-cost-design-problem/</guid>
       <description>A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.</description>
-    </item>
-    <item>
-      <title>How I shipped a Solana Seeker dApp in two days</title>
-      <link>https://bluntbrain.com/writing/ship-a-seeker-dapp-in-two-days/</link>
-      <guid isPermaLink="true">https://bluntbrain.com/writing/ship-a-seeker-dapp-in-two-days/</guid>
-      <description>What actually fits into 48 hours of a Solana Seeker dApp build, what eats the time, and the parts I would skip next time.</description>
-    </item>
-    <item>
-      <title>How to become a top contributor to someone else's repo</title>
-      <link>https://bluntbrain.com/writing/open-source-contributor/</link>
-      <guid isPermaLink="true">https://bluntbrain.com/writing/open-source-contributor/</guid>
-      <description>How 45 merged pull requests made me the top outside contributor to a 6.5k-star agent framework, and the pattern behind them.</description>
-    </item>
-    <item>
-      <title>How to read a Solana wallet before you buy</title>
-      <link>https://bluntbrain.com/writing/read-a-solana-wallet/</link>
-      <guid isPermaLink="true">https://bluntbrain.com/writing/read-a-solana-wallet/</guid>
-      <description>Holder concentration, pool age and liquidity tell you more than a price chart. How to read a Solana wallet in about a minute.</description>
-    </item>
-    <item>
-      <title>What 10M users changed in our React Native app</title>
-      <link>https://bluntbrain.com/writing/react-native-at-scale/</link>
-      <guid isPermaLink="true">https://bluntbrain.com/writing/react-native-at-scale/</guid>
-      <description>The decisions that actually changed when our React Native app passed 10 million users, and the ones that did not matter at all.</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>

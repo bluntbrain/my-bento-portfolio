@@ -1,8 +1,37 @@
 """Home, hackathons, about, writing, article template, contact, and the SEO files."""
-import json, os
+import datetime, json, os, re
 from data import *  # noqa: F403
 
 TODAY = "2026-12-10"
+
+# Post bodies live as plain HTML files next to this script, one per slug.
+# A post with a body file is published; a post without one keeps the layout
+# placeholder until its copy lands.
+BODIES = os.path.join(os.path.dirname(__file__), "bodies")
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+
+
+def body_of(p):
+    f = os.path.join(BODIES, p["slug"] + ".html")
+    return open(f, encoding="utf-8").read().strip() if os.path.exists(f) else ""
+
+
+def date_of(p):
+    y, m, dd = p["date"].split("-")
+    return f"{int(dd)} {MONTHS[int(m) - 1]} {y}"
+
+
+def toc_of(body):
+    heads = re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', body, re.S)
+    if not heads:
+        return ""
+    rows = "".join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t).strip()}</a></li>' for i, t in heads)
+    return f'<aside class="panel toc" aria-label="On this page"><h2>On this page</h2><ol>{rows}</ol></aside>'
+
+
+LIVE = [p for p in POSTS if body_of(p)]
+
 
 
 def build(g):
@@ -42,7 +71,7 @@ def build(g):
         pic = cover_img(p, d, lazy) or ph("Cover photo", "16:9")
         thumb = f'<div class="thumb">{pic}</div>' if pic else ""
         return (f'<a class="card f {p["cls"]}" href="{href("writing/" + p["slug"] + "/", d)}">{thumb}'
-                f'<div class="body"><span class="meta">{e(p["topic"])} · in progress</span><h3>{e(p["title"])}</h3><p>{e(p["sum"])}</p></div></a>')
+                f'<div class="body"><span class="meta">{e(p["topic"])} · {e(date_of(p)) if body_of(p) else "in progress"}</span><h3>{e(p["title"])}</h3><p>{e(p["sum"])}</p></div></a>')
 
     def mile(j, d):
         m = j.get("milestone")
@@ -93,7 +122,7 @@ def build(g):
         tile_img("work/repo-rewards/", d, "hack", I + "achievements/superhack.png", 1505, 694, "Repo Rewards dashboard", "Repo Rewards", "ETHGlobal Superhack, 2024."),
         g.photo_tile(PHOTOS[4], d),
     ])
-    posts = "".join(f'<a class="post" href="{href("writing/" + p["slug"] + "/", d)}">{cover_img(p, d) or ph("Cover 1:1")}<div><b>{e(p["title"])}</b><span>{e(p["topic"])} · in progress</span></div></a>' for p in POSTS[:3])
+    posts = "".join(f'<a class="post" href="{href("writing/" + p["slug"] + "/", d)}">{cover_img(p, d) or ph("Cover 1:1")}<div><b>{e(p["title"])}</b><span>{e(p["topic"])} · {e(date_of(p))}</span></div></a>' for p in LIVE[:3])
     tags = "".join(f"<span>{e(t)}</span>" for t in ["React Native", "Swift", "Java", "TypeScript", "Next.js", "Node.js", "Nest.js", "Go", "Rust", "Python", "Solana", "Anchor", "Solidity", "Terraform", "AWS", "Kubernetes", "Docker", "GitHub Actions"])
     main = f'''  <nav class="stories" aria-label="Albums">{st}</nav>
   <section class="sec" id="roll" aria-labelledby="h-roll">
@@ -205,12 +234,12 @@ def build(g):
   <header class="hero">
     <span class="kicker">Writing</span>
     <h1>Notes on mobile, Solana and shipping fast</h1>
-    <p class="lede">Write-ups of things I have built and what I learned doing it. Five posts are in progress. None of them is published yet.</p>
+    <p class="lede">Write-ups of things I have built and what I learned doing it.</p>
   </header>
   <section class="sec" aria-labelledby="h-posts">
     <header><h2 id="h-posts">Posts</h2><a href="{SITE_}/feed.xml">RSS</a></header>
     {g.chips([("f-all", "All"), ("f-sol", "Solana"), ("f-infra", "Infrastructure"), ("f-oss", "Open source"), ("f-rn", "React Native")], "Filter posts by topic")}
-    <div class="posts">{"".join(post_card(p, d, lazy=n > 0) for n, p in enumerate(POSTS))}</div>
+    <div class="posts">{"".join(post_card(p, d, lazy=n > 0) for n, p in enumerate(LIVE))}</div>
   </section>'''
     ld = [{"@type": "Blog", "@id": SITE_ + "/writing/", "url": SITE_ + "/writing/", "name": "Writing by Ishan Lakhwani", "author": {"@id": PID}, "inLanguage": "en"},
           g.crumbs_ld(trail), g.ld_person()]
@@ -226,25 +255,17 @@ def build(g):
                  else f'<a href="{href("work/", d)}">the work page</a>')
         built = (f'<aside class="panel" aria-label="Project in this article"><span class="kicker">Built in this article</span>'
                  f'<h2><a href="{href("work/" + proj["slug"] + "/", d)}">{e(proj["name"])}</a></h2><p>{e(proj["line"])}</p></aside>') if proj else ""
-        others = [p for p in POSTS if p is not a]
+        others = [p for p in LIVE if p is not a]
         _cover = cover_img(a, d, lazy=False)
         cover_fig = f'<figure class="cover">{_cover}</figure>' if _cover else ""
         # A labelled inline-image slot only while SHOW_PLACEHOLDERS is on.
         inline_fig = ('<figure>' + ph("Inline image", "3:2 screenshot or photo", "3/2") + '<figcaption>Inline images get a caption too.</figcaption></figure>') if SHOW_PLACEHOLDERS else ""
-        prv, nxt = POSTS[n - 1], POSTS[(n + 1) % len(POSTS)]
-        main = f'''  {g.crumbs_html(trail, d)}
-  <article class="feed">
-  <header class="hero">
-        <span class="kicker">{e(a["topic"])} · in progress</span>
-        <h1>{e(a["title"])}</h1>
-        <p class="lede">{e(a["sum"])}</p>
-    <p class="srcnote">Not published yet. I am still writing this one. The body below is the page layout, not the article.</p>
-        <div class="byline"><img src="{asset(g.PORTRAIT, d)}" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>In progress, not published yet</span></div>
-  </header>
-  {cover_fig}
-  <div class="article">
-        <div class="prose">
-      <h2 id="result">Start with the result</h2>
+        body = body_of(a)
+        pub = bool(body)
+        kicker = e(a["topic"]) if pub else e(a["topic"]) + " · in progress"
+        srcnote = "" if pub else '<p class="srcnote">Not published yet. I am still writing this one. The body below is the page layout, not the article.</p>'
+        byline_tail = e(date_of(a)) if pub else "In progress, not published yet"
+        ph_prose = f'''      <h2 id="result">Start with the result</h2>
       <p>The first paragraph says what happened and gives the number. A reader who stops here still gets the point, and so does a search result snippet.</p>
       <p>Body text runs at about 65 characters a line. Links to project pages sit in the text, like this one to {plink}.</p>
       <h2 id="how">How it was built</h2>
@@ -255,20 +276,51 @@ const tx = await wallet.signAndSendTransaction(transfer);</code></pre>
       {inline_fig}
       <h2 id="learned">What I would do differently</h2>
       <blockquote>A pull quote for the one line worth remembering.</blockquote>
-      <p>Close with what you would change next time. Then stop.</p>
+      <p>Close with what you would change next time. Then stop.</p>'''
+        ph_toc = '<aside class="panel toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#result">Start with the result</a></li><li><a href="#how">How it was built</a></li><li><a href="#learned">What I would do differently</a></li></ol></aside>'
+        prose = body if pub else ph_prose
+        toc = toc_of(body) if pub else ph_toc
+        pager = ""
+        if pub and len(LIVE) > 1:
+            k = [i for i, p in enumerate(LIVE) if p["slug"] == a["slug"]][0]
+            prv, nxt = LIVE[k - 1], LIVE[(k + 1) % len(LIVE)]
+            pager = (f'  <nav class="pager" aria-label="More posts"><a href="{href("writing/" + prv["slug"] + "/", d)}"><span>Previous</span><b>{e(prv["title"])}</b></a>'
+                     f'<a href="{href("writing/" + nxt["slug"] + "/", d)}"><span>Next</span><b>{e(nxt["title"])}</b></a></nav>')
+        more = (f'  <section class="sec" aria-labelledby="h-more"><header><h2 id="h-more">Keep reading</h2><a href="{href("writing/", d)}">All posts</a></header>'
+                f'<div class="posts">{"".join(post_card(p, d) for p in others[:3])}</div></section>') if others else ""
+        main = f'''  {g.crumbs_html(trail, d)}
+  <article class="feed">
+  <header class="hero">
+        <span class="kicker">{kicker}</span>
+        <h1>{e(a["title"])}</h1>
+        <p class="lede">{e(a["sum"])}</p>
+    {srcnote}
+        <div class="byline"><img src="{asset(g.PORTRAIT, d)}" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>{byline_tail}</span></div>
+  </header>
+  {cover_fig}
+  <div class="article">
+        <div class="prose">
+{prose}
         </div>
-        <aside class="panel toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#result">Start with the result</a></li><li><a href="#how">How it was built</a></li><li><a href="#learned">What I would do differently</a></li></ol></aside>
+        {toc}
   </div>
   {built}
   <aside class="panel"><div class="author"><img src="{asset(g.PORTRAIT, d)}" alt="Ishan Lakhwani" width="72" height="72" loading="lazy"><div><h2>Ishan Lakhwani</h2><p>{BIO} <a href="{href("about/", d)}" style="color:var(--tint);font-weight:600">More about me</a></p></div></div></aside>
   </article>
-  <section class="sec" aria-labelledby="h-more"><header><h2 id="h-more">Keep reading</h2><a href="{href("writing/", d)}">All posts</a></header><div class="posts">{"".join(post_card(p, d) for p in others[:3])}</div></section>
-  <nav class="pager" aria-label="More posts"><a href="{href("writing/" + prv["slug"] + "/", d)}"><span>Previous</span><b>{e(prv["title"])}</b></a><a href="{href("writing/" + nxt["slug"] + "/", d)}"><span>Next</span><b>{e(nxt["title"])}</b></a></nav>'''
+{more}
+{pager}'''
         url = f'{SITE_}/writing/{a["slug"]}/'
-        # No BlogPosting or dates until the post is actually out.
-        ld = [{"@type": "WebPage", "@id": url, "url": url, "name": a["title"], "description": a["sum"], "inLanguage": "en",
-               "author": {"@id": PID}, "isPartOf": {"@id": SITE_ + "/writing/"}},
-              g.crumbs_ld(trail), g.ld_person()]
+        ld0 = {"@type": "BlogPosting", "@id": url, "url": url, "name": a["title"], "headline": a["title"],
+               "description": a["sum"], "inLanguage": "en", "author": {"@id": PID},
+               "isPartOf": {"@id": SITE_ + "/writing/"}} if pub else {
+              "@type": "WebPage", "@id": url, "url": url, "name": a["title"], "description": a["sum"], "inLanguage": "en",
+              "author": {"@id": PID}, "isPartOf": {"@id": SITE_ + "/writing/"}}
+        if pub:
+            ld0["datePublished"] = a["date"]
+            ld0["dateModified"] = a["date"]
+            if a.get("cover") and g.have(a["cover"]):
+                ld0["image"] = SITE_ + "/" + a["cover"].split("design/site/", 1)[-1]
+        ld = [ld0, g.crumbs_ld(trail), g.ld_person()]
         page(f'writing/{a["slug"]}/', f'{a["title"]} | Ishan Lakhwani', a["sum"], main, ld, "Writing", og_type="article", og_title=a["title"],
              og_image=(a["cover"], 1600, 900) if a.get("cover") and g.have(a["cover"]) else None)
 
@@ -330,9 +382,11 @@ def seo_files(g):
 
     def x(s):
         return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    def rfc822(iso):
+        return datetime.datetime.fromisoformat(iso).replace(tzinfo=datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
     items = "\n".join(f'    <item>\n      <title>{x(p["title"])}</title>\n      <link>{SITE}/writing/{p["slug"]}/</link>\n'
-                      f'      <guid isPermaLink="true">{SITE}/writing/{p["slug"]}/</guid>\n      <description>{x(p["sum"])}</description>\n    </item>' for p in POSTS)
-    # RSS 2.0. No pubDate on the items: none of the posts is published yet.
+                      f'      <guid isPermaLink="true">{SITE}/writing/{p["slug"]}/</guid>\n      <description>{x(p["sum"])}</description>\n'
+                      f'      <pubDate>{rfc822(p["date"])}</pubDate>\n    </item>' for p in LIVE)
     open(os.path.join(OUT, "feed.xml"), "w").write(
         f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -340,7 +394,7 @@ def seo_files(g):
     <title>Ishan Lakhwani: Writing</title>
     <link>{SITE}/writing/</link>
     <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Posts by Ishan Lakhwani on Solana, React Native, open source and infrastructure. The posts listed are in progress and not published yet.</description>
+    <description>Posts by Ishan Lakhwani on Solana, React Native, open source and infrastructure.</description>
     <language>en</language>
 {items}
   </channel>
@@ -374,7 +428,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 - [Work]({SITE}/work/): all projects
 - [Hackathons]({SITE}/hackathons/): five ETHGlobal events, five winning builds, $20,000
 - [About]({SITE}/about/): background, career, stack
-- [Writing]({SITE}/writing/): five posts in progress, none published yet
+- [Writing]({SITE}/writing/): articles on React Native, Solana mobile apps, hackathons and infrastructure
 - [RSS feed]({SITE}/feed.xml)
 - [Contact]({SITE}/contact/)
 
@@ -391,9 +445,9 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 {proj_lines("oss")}
 {proj_lines("infra")}
 
-## Writing (in progress, not published yet)
+## Writing
 
-''' + "\n".join(f'- [{p["title"]}]({SITE}/writing/{p["slug"]}/): {p["sum"]}' for p in POSTS) + f'''
+''' + "\n".join(f'- [{p["title"]}]({SITE}/writing/{p["slug"]}/), {date_of(p)}: {p["sum"]}' for p in LIVE) + f'''
 
 ## Career
 

@@ -18,7 +18,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 - [Work](https://bluntbrain.com/work/): all projects
 - [Hackathons](https://bluntbrain.com/hackathons/): five ETHGlobal events, five winning builds, $20,000
 - [About](https://bluntbrain.com/about/): background, career, stack
-- [Writing](https://bluntbrain.com/writing/): five posts in progress, none published yet
+- [Writing](https://bluntbrain.com/writing/): articles on React Native, Solana mobile apps, hackathons and infrastructure
 - [RSS feed](https://bluntbrain.com/feed.xml)
 - [Contact](https://bluntbrain.com/contact/)
 
@@ -47,13 +47,9 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 - [React Messenger Library](https://bluntbrain.com/work/react-messenger-library/): Real-time chat on a map, as a drop-in React Native SDK.
 - [SpoutFi](https://bluntbrain.com/work/spout-finance/): Production infrastructure for a Solana lending protocol.
 
-## Writing (in progress, not published yet)
+## Writing
 
-- [Why your Solana RPC bill is a design problem](https://bluntbrain.com/writing/solana-rpc-cost-design-problem/): A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.
-- [How I shipped a Solana Seeker dApp in two days](https://bluntbrain.com/writing/ship-a-seeker-dapp-in-two-days/): What actually fits into 48 hours of a Solana Seeker dApp build, what eats the time, and the parts I would skip next time.
-- [How to become a top contributor to someone else's repo](https://bluntbrain.com/writing/open-source-contributor/): How 45 merged pull requests made me the top outside contributor to a 6.5k-star agent framework, and the pattern behind them.
-- [How to read a Solana wallet before you buy](https://bluntbrain.com/writing/read-a-solana-wallet/): Holder concentration, pool age and liquidity tell you more than a price chart. How to read a Solana wallet in about a minute.
-- [What 10M users changed in our React Native app](https://bluntbrain.com/writing/react-native-at-scale/): The decisions that actually changed when our React Native app passed 10 million users, and the ones that did not matter at all.
+- [Why your Solana RPC bill is a design problem](https://bluntbrain.com/writing/solana-rpc-cost-design-problem/), 10 December 2026: A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.
 
 ## Career
 

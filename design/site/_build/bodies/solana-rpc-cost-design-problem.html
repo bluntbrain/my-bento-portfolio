@@ -1,0 +1,18 @@
+<h2 id="result">Your RPC bill is a symptom, not the problem</h2>
+<p>If your Solana RPC bill is climbing, the number is not the problem. The problem is that nobody ever decided what "landed" means for your app, so you pay the most expensive price for every transaction and hope.</p>
+<p>I wanted a number instead of an opinion, so I wrote down a fixed decision rule first and then ran 700 real mainnet transactions against it, 100 operations per landing path. No simulation, no devnet, actual SOL spent.</p>
+
+<h2 id="how">What the run showed</h2>
+<p>Three things mattered and one did not.</p>
+<ul>
+<li><strong>Paying more did not land faster.</strong> Sender Max at 0.001 SOL did not land more often or more quickly than SWQOS-only at 0.000005 SOL. Same outcome, roughly fifty times the cost per landed transaction.</li>
+<li><strong>Starting cheap and stepping up won.</strong> The ladder arm landed every operation at about two percent of Max's cost, and it never even needed to step up.</li>
+<li><strong>The nonce guard held.</strong> 113 nonce families ended up with more than one version submitted, and not one of them landed twice.</li>
+</ul>
+<p>In the race arm, where every path was fired at once, the split was Jito 53, plain RPC 28, Sender 19. Useful if you want to know who wins when you stop choosing, but the cheaper lesson is that racing is a way of not deciding.</p>
+
+<h2 id="learned">What I would do differently</h2>
+<p>The honest limits: these were memo payloads, in one region, and it is not a contention benchmark. A busy pair trading against itself on the same account behaves differently, which is the obvious next run.</p>
+<p>The part I would keep is the shape of the experiment, not the numbers. Write the rule down before you spend, run enough operations that a coin flip cannot fool you, re-verify every transaction against the chain afterwards, and reconcile the actual SOL that left the wallet. Most of what people believe about landing is a feeling built on twenty transactions.</p>
+<blockquote>You are not buying speed. You are buying a lottery ticket you did not need.</blockquote>
+<p>If your bill is the thing that scared you, the fix is usually a policy, not a provider: pick the cheapest path that meets your latency budget, escalate only on evidence, and make the escalation cost something you can see in a dashboard.</p>
