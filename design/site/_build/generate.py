@@ -212,8 +212,10 @@ def chips(items, label):
 
 
 def person(p, d=0):
-    def dd(v):
-        return f"<dd>{e(v)}</dd>" if v else '<dd class="tbc">To confirm</dd>'
+    def row(label, v):
+        if not v and not SHOW_PLACEHOLDERS:
+            return ""
+        return f"<div><dt>{label}</dt>" + (f"<dd>{e(v)}</dd>" if v else '<dd class="tbc">To confirm</dd>') + "</div>"
     name = e(p["name"]) + (f' <span class="known">({e(p["aka"])})</span>' if p["aka"] else "")
     pic = (f'<img src="{asset(p["photo"], d)}" alt="{e(p["alt"])}"{dims(p["photo"])} loading="lazy">' if p["photo"] and have(p["photo"])
            else ph(p["slot"], "4:5 portrait, 1600px wide"))
@@ -221,14 +223,14 @@ def person(p, d=0):
     known = e(p["known"]) if p["known"] else "<i>What they are known for: to confirm</i>"
     year = " ".join(x for x in [p["date"], p["year"]] if x) or None
     return (f'<article class="person"><figure class="pic">{pic}</figure><div class="who"><h3>{name}</h3><p class="known">{known}</p>'
-            f'<dl><div><dt>Event</dt>{dd(p["event"])}</div><div><dt>City</dt>{dd(p["city"])}</div>'
-            f'<div><dt>{"Date" if p["date"] and not p["year"] else "Year"}</dt>{dd(year)}</div></dl>{source}</div></article>')
+            f'<dl>{row("Event", p["event"])}{row("City", p["city"])}'
+            f'{row("Date" if p["date"] and not p["year"] else "Year", year)}</dl>{source}</div></article>')
 
 
 def people_section(d, heading="In the room", link=True):
     more = f'<a href="{href("about/", d)}#in-the-room">All photos</a>' if link else ""
     return (f'<section class="sec" id="in-the-room" aria-labelledby="h-room"><header><h2 id="h-room">{heading}</h2>{more}</header>'
-            f'<div class="people">{"".join(person(p, d) for p in PEOPLE)}</div></section>')
+            f'<div class="people">{"".join(person(p, d) for p in PEOPLE if SHOW_PLACEHOLDERS or (p["photo"] and have(p["photo"])))}</div></section>')
 
 
 COVER_CAP = "Project cover, from the ETHGlobal showcase page"

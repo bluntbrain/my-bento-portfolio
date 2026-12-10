@@ -22,6 +22,13 @@ STATS = [("10M+", "users at Jar"), ("$20K", "hackathon prizes"), ("100K", "Fleek
 # lands; the block shows a labelled placeholder slot. Use None for any detail
 # that is not confirmed yet and the page prints "To confirm".
 P = "design/site/assets/photos/"
+# Labelled placeholder slots that wait on a photo or detail from Ishan.
+# False hides them on the built pages: the empty camera roll tiles, the Fleek
+# "screenshots needed" tile, people in "In the room" with no photo yet, and any
+# "To confirm" row on a person card. The data stays below. Set True and run
+# generate.py to bring all of them back at once.
+SHOW_PLACEHOLDERS = False
+
 ROLE = "Infra Lead at SpoutFi, member of Superteam, previously SendAI"
 PEOPLE = [
     dict(name="Anatoly Yakovenko", aka="Toly", known="Co-founder of Solana and CEO of Solana Labs",

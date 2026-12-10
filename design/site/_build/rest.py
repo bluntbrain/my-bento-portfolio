@@ -25,6 +25,8 @@ def build(g):
         return f'<a class="tile f {cls} note{" tint" if tint else ""}" href="{href(p, d)}"><b>{e(big)}</b><h3>{e(title)}</h3><p>{e(text)}</p></a>'
 
     def tile_ph(p, d, cls, small, ratio):
+        if not SHOW_PLACEHOLDERS:
+            return ""
         return f'<a class="tile f {cls}" href="{href(p, d)}">{ph("Photo needed", small, ratio)}</a>'
 
     def post_card(p, d):
@@ -74,7 +76,7 @@ def build(g):
         g.photo_tile(PHOTOS[3], d),
         tile_img("work/steal-a-seeker/", d, "apps", BY["steal-a-seeker"]["thumb"][1], 1200, 1200, "Steal a Seeker store art", "Steal a Seeker", "Solana dApp Store, 2026."),
         tile_ph("work/deski/", d, "hack", "Deski robot, ETHGlobal Mumbai · 4:5", "4/5"),
-        tile_note("work/fleek/", d, "apps", "100K", "Fleek", "Flagship React Native app, built from scratch. Screenshots needed (portrait)."),
+        tile_note("work/fleek/", d, "apps", "100K", "Fleek", "Flagship React Native app, built from scratch. Screenshots needed (portrait).") if SHOW_PLACEHOLDERS else "",
         tile_ph("work/zerosurf/", d, "hack", "ZeroSurf, ETHGlobal New Delhi · 4:3", "4/3"),
         tile_note("work/helius-odometer/", d, "oss", "x402", "Helius Odometer", "A pay-per-call Solana RPC gateway. 75 tests."),
         tile_img("work/repo-rewards/", d, "hack", I + "achievements/superhack.png", 1505, 694, "Repo Rewards dashboard", "Repo Rewards", "ETHGlobal Superhack, 2024."),
@@ -148,6 +150,8 @@ def build(g):
          "Five winning ETHGlobal builds by Ishan Lakhwani: Repo Rewards, Chain Monsters, Deski, ZK Credit Score and ZeroSurf. $20,000 in prizes.", main, ld, "Hackathons")
 
     # ---------------------------------------------------------------- about
+    room_note = ('<aside class="panel need"><h2>How the In the room block works</h2><ul><li>One entry per person in data.py: name, what they are known for, event, city, year, photo. Add an entry and a block appears; there is no limit.</li><li>Toly: the city for the Breakpoint photo.</li><li>Kyle: surname, what he is known for, photo, event, city and year.</li><li>Illia: please confirm this is Illia Polosukhin, plus photo, event, city and year.</li></ul></aside>'
+                 if SHOW_PLACEHOLDERS else "")
     trail = [("Home", ""), ("About", "about/")]
     stack = "".join(f'<div><b>{e(k)}</b><div class="tags">{"".join(f"<span>{e(x)}</span>" for x in v)}</div></div>' for k, v in STACK)
     main = f'''  {g.crumbs_html(trail, d)}
@@ -168,7 +172,7 @@ def build(g):
   </div>
   <div class="bigstats" aria-label="In numbers"><div><b>7</b><span>years shipping mobile apps</span></div><div><b>10M+</b><span>users on Jar</span></div><div><b>$20,000</b><span>in ETHGlobal prizes</span></div><div><b>3</b><span>apps on Solana Seeker</span></div></div>
   {g.people_section(d, link=False)}
-  <aside class="panel need"><h2>How the In the room block works</h2><ul><li>One entry per person in data.py: name, what they are known for, event, city, year, photo. Add an entry and a block appears; there is no limit.</li><li>Toly: photo confirmed (17 Nov). I still need the file, the year, the event and the city.</li><li>Vitalik: photo, event, city and year.</li><li>Kyle: surname, what he is known for, photo, event, city and year.</li><li>Illia: please confirm this is Illia Polosukhin, plus photo, event, city and year.</li></ul></aside>
+{room_note}
   <section class="sec" aria-labelledby="h-car"><header><h2 id="h-car">Career</h2><a href="{href("work/", d)}">All work</a></header>
     <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">{job_rows(d, True)}</div>
     <p style="margin-top:14px;color:var(--mute);font-size:15px">Earlier: {e(EARLIER)} {e(EDUCATION)}</p>
