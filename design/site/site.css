@@ -324,3 +324,4 @@ a.li:hover{background:var(--tint-soft)}
 .mile .ph{max-width:340px;width:100%}
 .mile figcaption{display:grid;gap:3px;font-size:13.5px;color:var(--ink)}
 .rail .role{font-weight:600;color:var(--ink);font-size:15px;line-height:1.35}
+.tile.people{display:block}
