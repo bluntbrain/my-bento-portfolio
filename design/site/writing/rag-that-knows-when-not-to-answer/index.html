@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The hard part of RAG is knowing when not to answer | Ishan Lakhwani</title>
+<meta name="description" content="A support agent that routes between vector search, live web search and a direct answer, and why the routing decision matters more than the embeddings.">
+<link rel="canonical" href="https://bluntbrain.com/writing/rag-that-knows-when-not-to-answer/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The hard part of RAG is knowing when not to answer">
+<meta property="og:description" content="A support agent that routes between vector search, live web search and a direct answer, and why the routing decision matters more than the embeddings.">
+<meta property="og:url" content="https://bluntbrain.com/writing/rag-that-knows-when-not-to-answer/">
+<meta property="og:image" content="https://bluntbrain.com/assets/writing/rag-that-knows-when-not-to-answer.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:image" content="https://bluntbrain.com/assets/writing/rag-that-knows-when-not-to-answer.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@bluntbrain">
+<link rel="alternate" type="application/rss+xml" title="Ishan Lakhwani: Writing" href="https://bluntbrain.com/feed.xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../haptics.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://bluntbrain.com/writing/rag-that-knows-when-not-to-answer/",
+   "url": "https://bluntbrain.com/writing/rag-that-knows-when-not-to-answer/",
+   "name": "The hard part of RAG is knowing when not to answer",
+   "headline": "The hard part of RAG is knowing when not to answer",
+   "description": "A support agent that routes between vector search, live web search and a direct answer, and why the routing decision matters more than the embeddings.",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://bluntbrain.com/#ishan"
+   },
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "isPartOf": {
+    "@id": "https://bluntbrain.com/writing/"
+   },
+   "image": "https://bluntbrain.com/assets/writing/rag-that-knows-when-not-to-answer.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://bluntbrain.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://bluntbrain.com/writing/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The hard part of RAG is knowing when not to answer",
+     "item": "https://bluntbrain.com/writing/rag-that-knows-when-not-to-answer/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://bluntbrain.com/#ishan",
+   "name": "Ishan Lakhwani",
+   "url": "https://bluntbrain.com/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="shell">
+<header class="rail compact">
+  <a class="mini" href="../../index.html">
+    <img src="../../../../src/assets/images/newdp.png" alt="" width="64" height="64">
+    <div><b>Ishan Lakhwani</b><span>Mobile engineer and crypto builder</span></div>
+    <em class="here">Writing</em>
+  </a>
+  <nav class="railnav" aria-label="Main"><a href="../../index.html">Home <span></span></a><a href="../../work/index.html">Work <span>apps and builds</span></a><a href="../../hackathons/index.html">Hackathons <span>5 events</span></a><a href="../../about/index.html">About <span>7 years</span></a><a href="../../writing/index.html" aria-current="page">Writing <span>soon</span></a><a href="../../contact/index.html">Contact <span>→</span></a></nav>
+  <div class="btns"><a class="btn go" href="mailto:ishan.lakhwani@gmail.com">Email me</a><a class="btn" href="https://t.me/bluntbrainsol">Telegram</a><a class="btn" href="https://github.com/bluntbrain">GitHub</a></div>
+</header>
+<main class="feed">
+  <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../../writing/index.html">Writing</a></li><li aria-current="page">The hard part of RAG is knowing when not to answer</li></ol></nav>
+  <article class="feed">
+  <header class="hero">
+        <span class="kicker">Open source</span>
+        <h1>The hard part of RAG is knowing when not to answer</h1>
+        <p class="lede">A support agent that routes between vector search, live web search and a direct answer, and why the routing decision matters more than the embeddings.</p>
+        <div class="byline"><img src="../../../../src/assets/images/newdp.png" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>10 December 2026</span></div>
+  </header>
+  <figure class="cover"><img src="../../assets/writing/rag-that-knows-when-not-to-answer.png" alt="" width="1600" height="900"></figure>
+  <div class="article">
+        <div class="prose">
+<h2 id="result">Retrieval is easy. Deciding to retrieve is not</h2>
+<p>The first version of every RAG system does the same thing: embed the question, pull the five nearest chunks, and answer from them whether or not they are relevant. It works in the demo because the demo question is always in the index.</p>
+<p>In production the questions that hurt are the ones that are not in your documents. A support bot that answers a billing question out of a shipping policy is worse than one that says it does not know.</p>
+
+<h2 id="how">What I built</h2>
+<p>A support agent on TypeScript, Express and the Vercel AI SDK, with three tools and a routing decision in front of them:</p>
+<ul>
+<li><strong>Knowledge-base retrieval</strong> over Supabase with pgvector, for anything that is about the product.</li>
+<li><strong>Web search</strong> for general or current questions, so it does not invent an answer about the outside world.</li>
+<li><strong>A direct answer</strong> when neither is needed, because forcing a retrieval for "hi" wastes time and money.</li>
+</ul>
+<p>Every response carries which tool was used and the sources it came from, so a wrong answer is traceable to a document rather than to the model's mood. Documents upload, chunk automatically and get embedded; deletes are handled explicitly rather than left to drift.</p>
+<p>The retrieval settings were deliberately boring: 500 character chunks with 50 characters of overlap, 1536-dimension embeddings, cosine similarity, top 5 documents above a threshold. Nothing exotic, because the routing was the interesting part.</p>
+
+<h2 id="learned">What I would do differently</h2>
+<p>These are learning projects, not production systems, and I would say so before anyone asked. There is no evaluation set, which means there is no honest number for how often it is right. That is the first thing I would build next time: a fixed set of questions with known correct answers, run on every change.</p>
+<p>Second: log the routing decision, not just the answer. When a bot is wrong, the useful question is almost never "was the embedding good". It is "why did it think this was a product question".</p>
+<blockquote>A confident answer to the wrong question is the most expensive thing a support bot can produce.</blockquote>
+        </div>
+        <aside class="panel toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#result">Retrieval is easy. Deciding to retrieve is not</a></li><li><a href="#how">What I built</a></li><li><a href="#learned">What I would do differently</a></li></ol></aside>
+  </div>
+  
+  <aside class="panel"><div class="author"><img src="../../../../src/assets/images/newdp.png" alt="Ishan Lakhwani" width="72" height="72" loading="lazy"><div><h2>Ishan Lakhwani</h2><p>Mobile engineer and crypto builder. React Native, Solana, and the infrastructure under both. <a href="../../about/index.html" style="color:var(--tint);font-weight:600">More about me</a></p></div></div></aside>
+  </article>
+  <section class="sec" aria-labelledby="h-more"><header><h2 id="h-more">Keep reading</h2><a href="../../writing/index.html">All posts</a></header><div class="posts"><a class="card f infra" href="../../writing/solana-rpc-cost-design-problem/index.html"><div class="thumb"><img src="../../assets/writing/solana-rpc-cost-design-problem.png" alt="" width="1600" height="900" loading="lazy"></div><div class="body"><span class="meta">Infrastructure · 10 December 2026</span><h3>Why your Solana RPC bill is a design problem</h3><p>A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.</p></div></a><a class="card f sol" href="../../writing/ship-a-seeker-dapp-in-two-days/index.html"><div class="thumb"><img src="../../assets/writing/ship-a-seeker-dapp-in-two-days.png" alt="" width="1600" height="900" loading="lazy"></div><div class="body"><span class="meta">Solana · 10 December 2026</span><h3>How I shipped a Solana Seeker dApp in two days</h3><p>What actually fits into 48 hours of a Solana Seeker dApp build, what eats the time, and the parts I would skip next time.</p></div></a><a class="card f oss" href="../../writing/open-source-contributor/index.html"><div class="thumb"><img src="../../assets/writing/open-source-contributor.png" alt="" width="1600" height="900" loading="lazy"></div><div class="body"><span class="meta">Open source · 10 December 2026</span><h3>How to become a top contributor to someone else&#x27;s repo</h3><p>How 45 merged pull requests made me the top outside contributor to a 6.5k-star agent framework, and the pattern behind them.</p></div></a></div></section>
+  <nav class="pager" aria-label="More posts"><a href="../../writing/ai-memory-with-receipts/index.html"><span>Previous</span><b>Giving an AI a memory it cannot lie about</b></a><a href="../../writing/solana-rpc-cost-design-problem/index.html"><span>Next</span><b>Why your Solana RPC bill is a design problem</b></a></nav>
+  <footer><span>© Ishan Lakhwani · bluntbrain.com</span><span><a href="../../work/index.html">Work</a> · <a href="../../hackathons/index.html">Hackathons</a> · <a href="../../about/index.html">About</a> · <a href="../../writing/index.html">Writing</a> · <a href="../../contact/index.html">Contact</a> · <a href="https://x.com/bluntbrain">X</a> · <a href="https://linkedin.com/in/ishanl">LinkedIn</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../../sitemap.xml">Sitemap</a></span></footer>
+</main>
+</div>
+<nav class="tabs" aria-label="Main"><a href="../../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="../../work/index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Work</span></a><a href="../../about/index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>About</span></a><a href="../../writing/index.html" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span>Writing</span></a><a href="../../contact/index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Contact</span></a></nav>
+</body>
+</html>

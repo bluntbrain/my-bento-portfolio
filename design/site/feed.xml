@@ -41,5 +41,40 @@
       <description>The decisions that actually changed when our React Native app passed 10 million users, and the ones that did not matter at all.</description>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
     </item>
+    <item>
+      <title>Verifying Ethereum state on a chain that is not Ethereum</title>
+      <link>https://bluntbrain.com/writing/verifiable-ethereum-state-on-another-chain/</link>
+      <guid isPermaLink="true">https://bluntbrain.com/writing/verifiable-ethereum-state-on-another-chain/</guid>
+      <description>A light client that verifies Ethereum account, storage and log proofs on Logos LEZ, and what the gas actually looks like when you run it.</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>What if an AI agent paid for its own RPC calls</title>
+      <link>https://bluntbrain.com/writing/pay-per-call-rpc-for-ai-agents/</link>
+      <guid isPermaLink="true">https://bluntbrain.com/writing/pay-per-call-rpc-for-ai-agents/</guid>
+      <description>An agent tops up once in USDC, then pays per RPC call from a ledger. What it takes to bill something you cannot send an invoice to.</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>A desk robot that charges you for getting distracted</title>
+      <link>https://bluntbrain.com/writing/desk-robot-that-stakes-attention/</link>
+      <guid isPermaLink="true">https://bluntbrain.com/writing/desk-robot-that-stakes-attention/</guid>
+      <description>An ESP32-S3 robot that stakes money on your focus, warns you before it takes it, and refuses to guess when its model is offline.</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Giving an AI a memory it cannot lie about</title>
+      <link>https://bluntbrain.com/writing/ai-memory-with-receipts/</link>
+      <guid isPermaLink="true">https://bluntbrain.com/writing/ai-memory-with-receipts/</guid>
+      <description>An MCP server that keeps a personal wiki for an AI to read, where every claim carries a dated receipt and nothing gets silently deleted.</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>The hard part of RAG is knowing when not to answer</title>
+      <link>https://bluntbrain.com/writing/rag-that-knows-when-not-to-answer/</link>
+      <guid isPermaLink="true">https://bluntbrain.com/writing/rag-that-knows-when-not-to-answer/</guid>
+      <description>A support agent that routes between vector search, live web search and a direct answer, and why the routing decision matters more than the embeddings.</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
   </channel>
 </rss>

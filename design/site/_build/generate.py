@@ -410,8 +410,10 @@ def project_page(i, p):
                   f'<p class="srcnote">Wording from the <a href="{p["showcase"]}">ETHGlobal showcase page</a>. The dollar amount is from my own records. The showcase page does not list amounts.</p></section>')
     icon = f'<img class="appicon" src="{asset(p["icon"], d)}" alt="{e(p["name"])} app icon" width="256" height="256">' if p.get("icon") else ""
     prv, nxt = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
-    post = next((x for x in POSTS if x["project"] == p["slug"]), None)
-    wrote = (f'<p>Related writing: <a href="{href("writing/" + post["slug"] + "/", d)}">{e(post["title"])}</a> · {e(post_date(post))}</p>') if post else ""
+    rel = [x for x in POSTS if x.get("project") == p["slug"]]
+    wrote = "".join(
+        f'<p>Related writing: <a href="{href("writing/" + x["slug"] + "/", d)}">{e(x["title"])}</a> · {e(post_date(x))}</p>'
+        for x in reversed(rel))
     hack = (f'<p>One of five winning ETHGlobal builds. <a href="{href("hackathons/", d)}">See all five</a>.</p>') if "hack" in p["cats"] else ""
     extra = f'<div class="prose">{wrote}{hack}</div>' if (wrote or hack) else ""
     main = f'''  {crumbs_html(trail, d)}

@@ -1,0 +1,18 @@
+<h2 id="result">The problem with AI memory is that the AI writes it</h2>
+<p>Ask a model to remember something and it will tell you what it remembered. That sentence is generated text, not a record. When it is wrong, you find out later, and you have no way to tell whether the fact was never saved, was saved and lost, or was saved correctly and then narrated badly.</p>
+<p>So I built the memory as a separate service with its own storage, and made the model's only job to file things into it.</p>
+
+<h2 id="how">How it works</h2>
+<p>It is a remote MCP server exposing three tools: save, search and read. Behind them is a persistent, cross-linked wiki, not a vector soup. A maintainer process files what the user says, and each claim carries the date it was made.</p>
+<ul>
+<li><strong>Receipts.</strong> Every claim is dated, so "you told me this in March" is checkable rather than asserted.</li>
+<li><strong>Append-only.</strong> Human edits are preserved. Corrections are added, not written over, so the history of a belief survives.</li>
+<li><strong>What the tool reports is what happened.</strong> The save result describes the writes that were actually executed, not what the model intended to do. That one rule removes the entire class of "it said it saved it".</li>
+<li><strong>Nothing is deleted for being old.</strong> Overflow moves older material into a linked archive, so capacity pressure never quietly destroys a fact.</li>
+</ul>
+<p>I tested those guarantees by replaying incidents rather than by trusting the design: take a real failure, feed it back through, confirm the receipt and the archive behave.</p>
+
+<h2 id="learned">What I would do differently</h2>
+<p>I would make the tool's return value the source of truth from day one. Early on it is tempting to let the model summarise the result for the user, because it reads better. It also means the user is reading fiction with a confident tone, and you cannot tell the difference from the outside.</p>
+<p>The other lesson: a memory that only grows becomes useless. Cross-links and an archive matter as much as the storage itself, because retrieval quality is what the user actually experiences.</p>
+<blockquote>If the model is the only thing that knows what was saved, nothing was saved.</blockquote>

@@ -1,0 +1,18 @@
+<h2 id="result">Retrieval is easy. Deciding to retrieve is not</h2>
+<p>The first version of every RAG system does the same thing: embed the question, pull the five nearest chunks, and answer from them whether or not they are relevant. It works in the demo because the demo question is always in the index.</p>
+<p>In production the questions that hurt are the ones that are not in your documents. A support bot that answers a billing question out of a shipping policy is worse than one that says it does not know.</p>
+
+<h2 id="how">What I built</h2>
+<p>A support agent on TypeScript, Express and the Vercel AI SDK, with three tools and a routing decision in front of them:</p>
+<ul>
+<li><strong>Knowledge-base retrieval</strong> over Supabase with pgvector, for anything that is about the product.</li>
+<li><strong>Web search</strong> for general or current questions, so it does not invent an answer about the outside world.</li>
+<li><strong>A direct answer</strong> when neither is needed, because forcing a retrieval for "hi" wastes time and money.</li>
+</ul>
+<p>Every response carries which tool was used and the sources it came from, so a wrong answer is traceable to a document rather than to the model's mood. Documents upload, chunk automatically and get embedded; deletes are handled explicitly rather than left to drift.</p>
+<p>The retrieval settings were deliberately boring: 500 character chunks with 50 characters of overlap, 1536-dimension embeddings, cosine similarity, top 5 documents above a threshold. Nothing exotic, because the routing was the interesting part.</p>
+
+<h2 id="learned">What I would do differently</h2>
+<p>These are learning projects, not production systems, and I would say so before anyone asked. There is no evaluation set, which means there is no honest number for how often it is right. That is the first thing I would build next time: a fixed set of questions with known correct answers, run on every change.</p>
+<p>Second: log the routing decision, not just the answer. When a bot is wrong, the useful question is almost never "was the embedding good". It is "why did it think this was a product question".</p>
+<blockquote>A confident answer to the wrong question is the most expensive thing a support bot can produce.</blockquote>

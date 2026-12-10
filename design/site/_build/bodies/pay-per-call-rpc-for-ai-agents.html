@@ -1,0 +1,17 @@
+<h2 id="result">Agents do not have credit cards</h2>
+<p>An agent that needs to read a chain hits the same wall every time: API keys are issued to humans, billed monthly, and rate limited per key. An autonomous agent cannot sign up for one, cannot top it up, and has no way to pay for the tenth call it actually needs.</p>
+<p>So I built a version where the agent pays per call, in USDC, from a balance it topped up itself.</p>
+
+<h2 id="how">The shape of it</h2>
+<ul>
+<li><strong>One on-chain top-up, then per-call billing.</strong> The agent funds a balance once, and every RPC call after that is debited from a ledger.</li>
+<li><strong>Tiers.</strong> Economy, standard and fast, routed to a public RPC or to Helius depending on what was paid for, with a public fallback when the paid path is unavailable.</li>
+<li><strong>Only what was served is billed.</strong> The ledger reserves before the call and commits after it. If upstream delivery fails, the reservation is released and the call is not charged.</li>
+<li><strong>Replay-safe by construction.</strong> The debit and its replay receipt commit in the same transaction, so a retried request cannot be charged twice.</li>
+<li><strong>Identity without accounts.</strong> Sign in with Solana gives the agent a durable identity that is not an email address.</li>
+</ul>
+<p>The demo I care about is small and boring: one top-up, five calls, spread across all three tiers, each charged the right amount.</p>
+
+<h2 id="learned">What I would do differently</h2>
+<p>Two things are load-bearing and easy to get wrong. Reconciliation is not optional: without a way to compare the ledger against what actually left the wallet, you find out about bugs from your users. And permission is not a technical problem. This is a working prototype, not a live service, it is not taking deposits, and it is explicitly independent of Helius and not endorsed by them. A commercial launch is gated on written permission and an approved pilot, which is the correct order and the one people skip.</p>
+<blockquote>If an agent is going to spend money on its own, the ledger has to be able to explain every cent without asking the agent.</blockquote>

@@ -1,0 +1,17 @@
+<h2 id="result">Willpower is a bad interface</h2>
+<p>Every focus app asks you to promise. You set a timer, you break it, nothing happens. A stake changes the shape of the promise, because now breaking it costs something.</p>
+<p>This was a team build: an ESP32-S3 desk robot that runs focus sessions and takes your money if you look away. Built with Lovish and Yash, so treat it as a team project rather than mine.</p>
+
+<h2 id="how">What it actually does</h2>
+<ul>
+<li>You talk to it. Speech, chat and vision all run through 0G.</li>
+<li>Starting a session stakes one ATTN on Hedera.</li>
+<li>Every ten seconds it checks whether you are still on task. It warns you first, and only then slashes.</li>
+<li>Three neck rotations at the end returns the stake.</li>
+<li>Every model call is logged to 0G Storage with its request ID, so the session has a receipt you can audit afterwards.</li>
+</ul>
+
+<h2 id="learned">What I would do differently</h2>
+<p>The best decision in the whole build was a refusal: there is no fallback model. If 0G is unreachable, the robot pauses the timer and shows OFFLINE instead of guessing. A focus device that silently degrades into a different model is a focus device you cannot trust about anything.</p>
+<p>The honest gaps: the hardware and the focus loop ran on two breadboards, the board-level ENS lookup was never tested end to end, and the USDC side of the stake is disabled until the testnet funds arrive. If you build one, put the state machine on the device and the money logic as far away from it as you can.</p>
+<blockquote>A device that punishes you has to be a device you can audit.</blockquote>

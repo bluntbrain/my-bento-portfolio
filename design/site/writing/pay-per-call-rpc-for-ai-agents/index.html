@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What if an AI agent paid for its own RPC calls | Ishan Lakhwani</title>
+<meta name="description" content="An agent tops up once in USDC, then pays per RPC call from a ledger. What it takes to bill something you cannot send an invoice to.">
+<link rel="canonical" href="https://bluntbrain.com/writing/pay-per-call-rpc-for-ai-agents/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What if an AI agent paid for its own RPC calls">
+<meta property="og:description" content="An agent tops up once in USDC, then pays per RPC call from a ledger. What it takes to bill something you cannot send an invoice to.">
+<meta property="og:url" content="https://bluntbrain.com/writing/pay-per-call-rpc-for-ai-agents/">
+<meta property="og:image" content="https://bluntbrain.com/assets/writing/pay-per-call-rpc-for-ai-agents.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:image" content="https://bluntbrain.com/assets/writing/pay-per-call-rpc-for-ai-agents.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@bluntbrain">
+<link rel="alternate" type="application/rss+xml" title="Ishan Lakhwani: Writing" href="https://bluntbrain.com/feed.xml">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../haptics.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://bluntbrain.com/writing/pay-per-call-rpc-for-ai-agents/",
+   "url": "https://bluntbrain.com/writing/pay-per-call-rpc-for-ai-agents/",
+   "name": "What if an AI agent paid for its own RPC calls",
+   "headline": "What if an AI agent paid for its own RPC calls",
+   "description": "An agent tops up once in USDC, then pays per RPC call from a ledger. What it takes to bill something you cannot send an invoice to.",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://bluntbrain.com/#ishan"
+   },
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "isPartOf": {
+    "@id": "https://bluntbrain.com/writing/"
+   },
+   "image": "https://bluntbrain.com/assets/writing/pay-per-call-rpc-for-ai-agents.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://bluntbrain.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://bluntbrain.com/writing/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "What if an AI agent paid for its own RPC calls",
+     "item": "https://bluntbrain.com/writing/pay-per-call-rpc-for-ai-agents/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://bluntbrain.com/#ishan",
+   "name": "Ishan Lakhwani",
+   "url": "https://bluntbrain.com/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="shell">
+<header class="rail compact">
+  <a class="mini" href="../../index.html">
+    <img src="../../../../src/assets/images/newdp.png" alt="" width="64" height="64">
+    <div><b>Ishan Lakhwani</b><span>Mobile engineer and crypto builder</span></div>
+    <em class="here">Writing</em>
+  </a>
+  <nav class="railnav" aria-label="Main"><a href="../../index.html">Home <span></span></a><a href="../../work/index.html">Work <span>apps and builds</span></a><a href="../../hackathons/index.html">Hackathons <span>5 events</span></a><a href="../../about/index.html">About <span>7 years</span></a><a href="../../writing/index.html" aria-current="page">Writing <span>soon</span></a><a href="../../contact/index.html">Contact <span>→</span></a></nav>
+  <div class="btns"><a class="btn go" href="mailto:ishan.lakhwani@gmail.com">Email me</a><a class="btn" href="https://t.me/bluntbrainsol">Telegram</a><a class="btn" href="https://github.com/bluntbrain">GitHub</a></div>
+</header>
+<main class="feed">
+  <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../../writing/index.html">Writing</a></li><li aria-current="page">What if an AI agent paid for its own RPC calls</li></ol></nav>
+  <article class="feed">
+  <header class="hero">
+        <span class="kicker">Infrastructure</span>
+        <h1>What if an AI agent paid for its own RPC calls</h1>
+        <p class="lede">An agent tops up once in USDC, then pays per RPC call from a ledger. What it takes to bill something you cannot send an invoice to.</p>
+        <div class="byline"><img src="../../../../src/assets/images/newdp.png" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>10 December 2026</span></div>
+  </header>
+  <figure class="cover"><img src="../../assets/writing/pay-per-call-rpc-for-ai-agents.png" alt="" width="1600" height="900"></figure>
+  <div class="article">
+        <div class="prose">
+<h2 id="result">Agents do not have credit cards</h2>
+<p>An agent that needs to read a chain hits the same wall every time: API keys are issued to humans, billed monthly, and rate limited per key. An autonomous agent cannot sign up for one, cannot top it up, and has no way to pay for the tenth call it actually needs.</p>
+<p>So I built a version where the agent pays per call, in USDC, from a balance it topped up itself.</p>
+
+<h2 id="how">The shape of it</h2>
+<ul>
+<li><strong>One on-chain top-up, then per-call billing.</strong> The agent funds a balance once, and every RPC call after that is debited from a ledger.</li>
+<li><strong>Tiers.</strong> Economy, standard and fast, routed to a public RPC or to Helius depending on what was paid for, with a public fallback when the paid path is unavailable.</li>
+<li><strong>Only what was served is billed.</strong> The ledger reserves before the call and commits after it. If upstream delivery fails, the reservation is released and the call is not charged.</li>
+<li><strong>Replay-safe by construction.</strong> The debit and its replay receipt commit in the same transaction, so a retried request cannot be charged twice.</li>
+<li><strong>Identity without accounts.</strong> Sign in with Solana gives the agent a durable identity that is not an email address.</li>
+</ul>
+<p>The demo I care about is small and boring: one top-up, five calls, spread across all three tiers, each charged the right amount.</p>
+
+<h2 id="learned">What I would do differently</h2>
+<p>Two things are load-bearing and easy to get wrong. Reconciliation is not optional: without a way to compare the ledger against what actually left the wallet, you find out about bugs from your users. And permission is not a technical problem. This is a working prototype, not a live service, it is not taking deposits, and it is explicitly independent of Helius and not endorsed by them. A commercial launch is gated on written permission and an approved pilot, which is the correct order and the one people skip.</p>
+<blockquote>If an agent is going to spend money on its own, the ledger has to be able to explain every cent without asking the agent.</blockquote>
+        </div>
+        <aside class="panel toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#result">Agents do not have credit cards</a></li><li><a href="#how">The shape of it</a></li><li><a href="#learned">What I would do differently</a></li></ol></aside>
+  </div>
+  <aside class="panel" aria-label="Project in this article"><span class="kicker">Built in this article</span><h2><a href="../../work/helius-odometer/index.html">Helius Odometer</a></h2><p>A pay-per-call Solana RPC gateway.</p></aside>
+  <aside class="panel"><div class="author"><img src="../../../../src/assets/images/newdp.png" alt="Ishan Lakhwani" width="72" height="72" loading="lazy"><div><h2>Ishan Lakhwani</h2><p>Mobile engineer and crypto builder. React Native, Solana, and the infrastructure under both. <a href="../../about/index.html" style="color:var(--tint);font-weight:600">More about me</a></p></div></div></aside>
+  </article>
+  <section class="sec" aria-labelledby="h-more"><header><h2 id="h-more">Keep reading</h2><a href="../../writing/index.html">All posts</a></header><div class="posts"><a class="card f infra" href="../../writing/solana-rpc-cost-design-problem/index.html"><div class="thumb"><img src="../../assets/writing/solana-rpc-cost-design-problem.png" alt="" width="1600" height="900" loading="lazy"></div><div class="body"><span class="meta">Infrastructure · 10 December 2026</span><h3>Why your Solana RPC bill is a design problem</h3><p>A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.</p></div></a><a class="card f sol" href="../../writing/ship-a-seeker-dapp-in-two-days/index.html"><div class="thumb"><img src="../../assets/writing/ship-a-seeker-dapp-in-two-days.png" alt="" width="1600" height="900" loading="lazy"></div><div class="body"><span class="meta">Solana · 10 December 2026</span><h3>How I shipped a Solana Seeker dApp in two days</h3><p>What actually fits into 48 hours of a Solana Seeker dApp build, what eats the time, and the parts I would skip next time.</p></div></a><a class="card f oss" href="../../writing/open-source-contributor/index.html"><div class="thumb"><img src="../../assets/writing/open-source-contributor.png" alt="" width="1600" height="900" loading="lazy"></div><div class="body"><span class="meta">Open source · 10 December 2026</span><h3>How to become a top contributor to someone else&#x27;s repo</h3><p>How 45 merged pull requests made me the top outside contributor to a 6.5k-star agent framework, and the pattern behind them.</p></div></a></div></section>
+  <nav class="pager" aria-label="More posts"><a href="../../writing/verifiable-ethereum-state-on-another-chain/index.html"><span>Previous</span><b>Verifying Ethereum state on a chain that is not Ethereum</b></a><a href="../../writing/desk-robot-that-stakes-attention/index.html"><span>Next</span><b>A desk robot that charges you for getting distracted</b></a></nav>
+  <footer><span>© Ishan Lakhwani · bluntbrain.com</span><span><a href="../../work/index.html">Work</a> · <a href="../../hackathons/index.html">Hackathons</a> · <a href="../../about/index.html">About</a> · <a href="../../writing/index.html">Writing</a> · <a href="../../contact/index.html">Contact</a> · <a href="https://x.com/bluntbrain">X</a> · <a href="https://linkedin.com/in/ishanl">LinkedIn</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../../sitemap.xml">Sitemap</a></span></footer>
+</main>
+</div>
+<nav class="tabs" aria-label="Main"><a href="../../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="../../work/index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Work</span></a><a href="../../about/index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>About</span></a><a href="../../writing/index.html" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span>Writing</span></a><a href="../../contact/index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Contact</span></a></nav>
+</body>
+</html>

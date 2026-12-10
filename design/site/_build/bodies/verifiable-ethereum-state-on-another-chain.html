@@ -1,0 +1,17 @@
+<h2 id="result">The problem with bridges is that you have to trust them</h2>
+<p>Every bridge asks the same question in a different accent: do you believe me? A light client replaces belief with arithmetic. Instead of trusting a set of signers, you check a proof against a header you already accept.</p>
+<p>I built one for Logos LEZ that reads Ethereum state, and the interesting part was not the cryptography. It was everything around it.</p>
+
+<h2 id="how">How it works</h2>
+<p>The design follows Ethereum's sync committee from a weak-subjectivity checkpoint. From there it verifies account proofs, storage proofs, log inclusion and plain ETH transfer inclusion against finalized headers. A consumer then writes a predicate over that state, and the system returns a verified statement rather than a raw number.</p>
+<ul>
+<li>Proofs are checked against real mainnet fixtures and the official consensus test vectors, not just self-generated data.</li>
+<li>38 tests in the workspace, plus 5 against LEZ itself.</li>
+<li>The test suite deliberately includes attack cases that must be refused, because a verifier that accepts everything also passes every happy-path test.</li>
+</ul>
+<p>The economics are the part people skip. Verifying privately on LEZ came out at roughly 0.49 million gas per update, which the README puts at 25 to 30 times cheaper than verifying the same thing publicly. A private receipt came to 222,668 bytes and took 8.3 minutes to produce on a 4-vCPU VM.</p>
+
+<h2 id="learned">What I would do differently</h2>
+<p>I would decide the trust story before writing a line. Half the design questions here are really questions about who is allowed to lie to whom, and they do not get easier if you leave them until the end.</p>
+<p>It is a prototype. It is not deployed to the LEZ testnet, and the README says so plainly along with its known limitations. That honesty is worth more than a demo that pretends otherwise, because the first person to read it seriously will find those gaps in about four minutes.</p>
+<blockquote>A proof only moves the trust somewhere else. The job is to make sure it lands somewhere you can see.</blockquote>

@@ -54,6 +54,11 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 - [How to become a top contributor to someone else's repo](https://bluntbrain.com/writing/open-source-contributor/), 10 December 2026: How 45 merged pull requests made me the top outside contributor to a 6.5k-star agent framework, and the pattern behind them.
 - [How to read a Solana wallet before you buy](https://bluntbrain.com/writing/read-a-solana-wallet/), 10 December 2026: Holder concentration, pool age and liquidity tell you more than a price chart. How to read a Solana wallet in about a minute.
 - [What 10M users changed in our React Native app](https://bluntbrain.com/writing/react-native-at-scale/), 10 December 2026: The decisions that actually changed when our React Native app passed 10 million users, and the ones that did not matter at all.
+- [Verifying Ethereum state on a chain that is not Ethereum](https://bluntbrain.com/writing/verifiable-ethereum-state-on-another-chain/), 10 December 2026: A light client that verifies Ethereum account, storage and log proofs on Logos LEZ, and what the gas actually looks like when you run it.
+- [What if an AI agent paid for its own RPC calls](https://bluntbrain.com/writing/pay-per-call-rpc-for-ai-agents/), 10 December 2026: An agent tops up once in USDC, then pays per RPC call from a ledger. What it takes to bill something you cannot send an invoice to.
+- [A desk robot that charges you for getting distracted](https://bluntbrain.com/writing/desk-robot-that-stakes-attention/), 10 December 2026: An ESP32-S3 robot that stakes money on your focus, warns you before it takes it, and refuses to guess when its model is offline.
+- [Giving an AI a memory it cannot lie about](https://bluntbrain.com/writing/ai-memory-with-receipts/), 10 December 2026: An MCP server that keeps a personal wiki for an AI to read, where every claim carries a dated receipt and nothing gets silently deleted.
+- [The hard part of RAG is knowing when not to answer](https://bluntbrain.com/writing/rag-that-knows-when-not-to-answer/), 10 December 2026: A support agent that routes between vector search, live web search and a direct answer, and why the routing decision matters more than the embeddings.
 
 ## Career
 
