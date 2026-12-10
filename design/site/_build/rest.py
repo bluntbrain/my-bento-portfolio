@@ -59,7 +59,7 @@ def build(g):
     st = "".join(f'<a class="story" href="{href(p, d)}{"#in-the-room" if n in ("Toly", "Vitalik") else ""}"><i>' +
                  (f'<img src="{asset(s, d)}" alt="" width="72" height="72">' if s else f'<b>{"✎" if n == "Writing" else n[0]}</b>') + f'</i>{n}</a>' for n, s, p in stories)
     roll = "".join([
-        tile_img("work/jar/", d, "apps", I + "jardemo.png", 2244, 1370, "Jar on Google Play", "Jar", "Led mobile, team of 8. Google Play listing.", "10M+ users", "aspect-ratio:4/3;object-fit:cover;object-position:top left", lazy=False),
+        tile_img("work/jar/", d, "apps", I + "jardemo.png", 2244, 1370, "Jar on Google Play", "Jar", "Mobile team lead, team of 8. Image: Google Play listing", "10M+ users", "aspect-ratio:4/3;object-fit:cover;object-position:top left", lazy=False),
         tile_ph("about/", d, "people", "On stage or giving a demo · 4:5", "4/5"),
         tile_phones("work/nearme/", d, "apps", BY["nearme"]["thumb"][1], "NearMe", "4.3 stars, 2,287 reviews. Solana dApp Store, 2025."),
         g.photo_tile(PHOTOS[0], d),
@@ -69,12 +69,12 @@ def build(g):
         tile_phones("work/talkamore/", d, "apps", BY["talkamore"]["thumb"][1], "Talkamore", "An AI journal with memory.", True),
         g.photo_tile(PHOTOS[2], d),
         tile_note("work/intentkit/", d, "oss", "45", "IntentKit", "Pull requests merged. Top outside contributor to a 6.5K-star agent framework."),
-        tile_img("work/coupl/", d, "apps", I + "coupldemo.png", 2508, 1382, "Coupl on Google Play", "Coupl", "Neobank for couples. Google Play listing.", None, "aspect-ratio:4/3;object-fit:cover;object-position:top left"),
+        tile_img("work/coupl/", d, "apps", I + "coupldemo.png", 2508, 1382, "Coupl on Google Play", "Coupl", "Neobank for couples. Image: Google Play listing", None, "aspect-ratio:4/3;object-fit:cover;object-position:top left"),
         tile_img("work/chain-monsters/", d, "hack", I + "achievements/starkhack.png", 1905, 1064, "Chain Monsters at the StarkHack finale", "Chain Monsters", "StarkHack Finalist, 2024.", "$4,000"),
         g.photo_tile(PHOTOS[3], d),
         tile_img("work/steal-a-seeker/", d, "apps", BY["steal-a-seeker"]["thumb"][1], 1200, 1200, "Steal a Seeker store art", "Steal a Seeker", "Solana dApp Store, 2026."),
         tile_ph("work/deski/", d, "hack", "Deski robot, ETHGlobal Mumbai · 4:5", "4/5"),
-        tile_note("work/fleek/", d, "apps", "100K", "Fleek", "Flagship React Native app, built from scratch. Screenshots needed (9:19.5)."),
+        tile_note("work/fleek/", d, "apps", "100K", "Fleek", "Flagship React Native app, built from scratch. Screenshots needed (portrait)."),
         tile_ph("work/zerosurf/", d, "hack", "ZeroSurf, ETHGlobal New Delhi · 4:3", "4/3"),
         tile_note("work/helius-odometer/", d, "oss", "x402", "Helius Odometer", "A pay-per-call Solana RPC gateway. 75 tests."),
         tile_img("work/repo-rewards/", d, "hack", I + "achievements/superhack.png", 1505, 694, "Repo Rewards dashboard", "Repo Rewards", "ETHGlobal Superhack, 2024."),
@@ -116,8 +116,8 @@ def build(g):
         p = BY[s]
         f = dict(p["facts"])
         t = p["thumb"]
-        pic = (f'<img src="{asset(t[1], d)}" alt="{e(t[4])}" width="{t[2]}" height="{t[3]}" loading="lazy">' if t[0] == "img"
-               else ph("Photo needed", f'{p["name"]} at {f["Event"]} · 3:2'))
+        pic = g.cover_html(p, d, f'{p["name"]} cover, from ethglobal.com/showcase', None)
+        has_cover = bool(p.get("cover") and g.have(p["cover"][0]))
         events.append(f'''<article class="event">
       <div class="pic">{pic}</div>
       <div class="body">
@@ -125,7 +125,7 @@ def build(g):
         <span class="prize">{e(f["Prize"])}</span>
         <h2><a href="{href("work/" + s + "/", d)}">{e(p["name"])}</a></h2>
         <p>{e(p["line"])} {e(f["Result"])}.</p>
-        {'<p class="src">Image: ' + e(p["src"]) + '</p>' if p.get("src") and t[0] == "img" else ""}
+        {'<p class="src">Image: ETHGlobal showcase</p>' if has_cover else ""}
         <div class="actions"><a class="btn go" href="{href("work/" + s + "/", d)}">Read about {e(p["name"])}</a></div>
       </div>
     </article>''')
@@ -139,7 +139,7 @@ def build(g):
     <div><b>$20,000</b><span>in prizes</span></div><div><b>5</b><span>ETHGlobal events</span></div><div><b>{sum(len(BY[s]["prizes"]) for s in HACKS)}</b><span>prizes listed on ETHGlobal</span></div>
   </div>
   <section class="sec feed" aria-label="Events">{"".join(events)}</section>
-  <aside class="panel need"><h2>Still needed for this page</h2><ul><li>The year for ETHGlobal Mumbai and ETHGlobal New Delhi.</li><li>A photo from each event (3:2). I have Bangkok and screenshots for Superhack and StarkHack.</li><li>Project screenshots from the ETHGlobal showcase pages. ETHGlobal blocks downloads from here, so send the files or the image links.</li><li>Prize wording is from each ETHGlobal showcase page. Dollar amounts are from the resume, because the showcase pages do not list them.</li><li>Check the Bangkok date: the resume says 2024 and llms.txt says Dec 2023.</li></ul></aside>
+  <aside class="panel need"><h2>Still needed for this page</h2><ul><li>The year for ETHGlobal Mumbai and ETHGlobal New Delhi.</li><li>The cover image from each of the five ETHGlobal showcase pages: the files or their direct image links. ETHGlobal blocks downloads from here, so the rows above stay as labelled slots.</li><li>A photo from each event (3:2). The Bangkok and StarkHack event photos are on their project pages.</li><li>Prize wording is from each ETHGlobal showcase page. Dollar amounts are from the resume, because the showcase pages do not list them.</li><li>Check the Bangkok date: the resume says 2024 and llms.txt says Dec 2023.</li></ul></aside>
   <section class="sec" aria-labelledby="h-wr"><header><h2 id="h-wr">Writing about hackathons</h2><a href="{href("writing/", d)}">All posts</a></header><div class="posts">{post_card(POSTS[2], d)}</div></section>'''
     ld = [{"@type": "CollectionPage", "@id": SITE_ + "/hackathons/", "url": SITE_ + "/hackathons/", "name": "Hackathon wins by Ishan Lakhwani", "about": {"@id": PID},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": BY[s]["name"], "url": f"{SITE_}/work/{s}/"} for i, s in enumerate(HACKS)]}},

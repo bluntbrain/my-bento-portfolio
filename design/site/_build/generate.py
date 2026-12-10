@@ -227,9 +227,22 @@ def people_section(d, heading="In the room", link=True):
             f'<div class="people">{"".join(person(p, d) for p in PEOPLE)}</div></section>')
 
 
+def cover_html(p, d, small="", ratio="16/9"):
+    """ETHGlobal showcase cover. Stays a labelled slot until the real file is in the repo: no event photo stands in for it."""
+    c = p.get("cover")
+    if c and have(c[0]):
+        return f'<img src="{asset(c[0], d)}" alt="{e(c[1])}"{dims(c[0])}>'
+    return ph("ETHGlobal showcase image needed", small or f'{p["name"]} cover, from its ETHGlobal showcase page', ratio)
+
+
 def media_html(p, d):
     out = []
     first = True
+    if p["schema"] == "hack":
+        c = p.get("cover")
+        cap = f'<figcaption>{e(p["name"])} cover image. Source: ETHGlobal showcase.</figcaption>' if c and have(c[0]) else ""
+        out.append(f'<div class="shots wide"><figure>{cover_html(p, d)}{cap}</figure></div>')
+        first = False
     for m in p["media"]:
         lz = "" if first else ' loading="lazy"'
         first = False

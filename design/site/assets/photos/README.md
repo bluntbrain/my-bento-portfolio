@@ -1,7 +1,7 @@
 # Photos
 
-Drop these files here with these exact names, then run `python3 design/site/_build/generate.py`.
-Until a file is here, its card shows a labelled slot with the credit line and source link.
+These are the photos from Ishan's posts, saved from the image links he supplied.
+If a file is missing, its card shows a labelled slot with the credit line and source link.
 
 | File | Where it shows |
 | --- | --- |
