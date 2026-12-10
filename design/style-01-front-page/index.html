@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishan Lakhwani, mobile engineer and crypto builder</title>
+<meta name="description" content="Ishan Lakhwani builds React Native apps and Solana products. Led mobile at Jar (10M+ users), five ETHGlobal prizes, three apps live on the Solana Seeker dApp Store.">
+<link rel="canonical" href="https://bluntbrain.com/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ishan Lakhwani","alternateName":"bluntbrain","url":"https://bluntbrain.com","jobTitle":"Senior Mobile Engineer","worksFor":{"@type":"Organization","name":"Spout Finance"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Nirma University"},"knowsAbout":["React Native","Solana","TypeScript","iOS","Android","Solidity"],"sameAs":["https://github.com/bluntbrain","https://x.com/bluntbrain","https://linkedin.com/in/ishanl"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,800;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* STYLE 01 · FRONT PAGE
+   Layout idea: a broadsheet. Masthead, a lead story with one big press photo,
+   then ruled columns of photo stories with captions. No cards, no shadows. */
+:root{
+  --paper:#fbfaf7; --ink:#141414; --mute:#5c5a55; --rule:#141414; --hair:#cfcbc2; --red:#c8102e;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--serif)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.label{font:800 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.red{color:var(--red)}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}
+
+/* masthead */
+.top{display:flex;justify-content:space-between;gap:16px;padding:10px 0;font:600 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.mast{border-top:1px solid var(--rule);border-bottom:4px double var(--rule);text-align:center;padding:14px 0 10px}
+.mast a{text-decoration:none;font:800 clamp(44px,9.4vw,128px)/.9 var(--serif);letter-spacing:-.035em;display:block}
+nav.sections{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;padding:10px 0;border-bottom:1px solid var(--rule)}
+nav.sections a{font:800 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+
+/* lead */
+.lead{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,.8fr);gap:28px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.lead h1{font-size:clamp(38px,5vw,68px);margin:10px 0 16px}
+.deck{font-size:21px;line-height:1.35;font-style:italic;color:#2b2a27}
+.body{margin-top:18px;columns:1;font-size:16.5px}
+.body p+p{text-indent:1.4em}
+.body p:first-child::first-letter{font:800 64px/.82 var(--serif);float:left;padding:6px 8px 0 0}
+figure{margin:0}
+figcaption{font:400 12.5px/1.4 var(--sans);color:var(--mute);padding-top:7px}
+figcaption b{color:var(--ink);font-weight:800}
+.lead .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:grayscale(.15) contrast(1.05)}
+.brief{border-left:1px solid var(--hair);padding-left:22px}
+.brief dl{margin:10px 0 0}
+.brief div{padding:12px 0;border-top:1px solid var(--hair)}
+.brief dt{font:800 40px/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.brief dd{margin:4px 0 0;font:400 13px/1.35 var(--sans);color:var(--mute)}
+
+/* section head */
+.sec{padding:26px 0;border-bottom:1px solid var(--rule)}
+.sec>header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--hair);padding-bottom:8px;margin-bottom:20px}
+.sec>header h2{font-size:30px}
+.sec>header a{font:800 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+
+/* placeholder */
+.ph{display:grid;place-items:center;text-align:center;padding:14px;border:1.5px dashed var(--ink);
+  background:repeating-linear-gradient(135deg,#efede7 0 10px,#e6e3db 10px 20px);font:800 11px/1.45 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.ph small{display:block;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--mute);margin-top:4px;font-size:12px}
+
+/* people */
+.people{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px}
+.people figure+figure{border-left:1px solid var(--hair);padding-left:24px}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 24px}
+.story h3{font-size:25px;margin:12px 0 6px}
+.story p{font-size:15.5px;color:#2b2a27}
+.story .label{margin-top:12px;display:block}
+.story img,.story .ph{width:100%}
+.s-a{grid-column:span 6}.s-b{grid-column:span 3}.s-c{grid-column:span 4}
+.s-a h3{font-size:38px}
+.s-a img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#ece9e2;padding:10px}
+.shots img{aspect-ratio:9/16;object-fit:cover;object-position:top}
+.s-c img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.work .story{border-top:1px solid var(--hair);padding-top:16px}
+.work .story:nth-child(-n+3){border-top:0;padding-top:0}
+
+/* results */
+.results{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:400 14px/1.35 var(--sans);font-variant-numeric:tabular-nums}
+th{font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:left;border-bottom:2px solid var(--ink);padding:6px 10px 6px 0}
+td{padding:11px 10px 11px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+td:last-child,th:last-child{text-align:right;padding-right:0}
+td b{font:800 17px/1.2 var(--serif);display:block}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pics img,.pics .ph{width:100%;aspect-ratio:3/2;object-fit:cover}
+.pics figure:first-child{grid-column:span 2}
+
+/* career + writing */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}
+.two>*+*{border-left:1px solid var(--hair);padding-left:40px}
+.job{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--hair)}
+.job:first-of-type{border-top:0}
+.job time{font:600 12px/1.5 var(--sans);color:var(--mute)}
+.job h3{font-size:21px}
+.job p{font-size:15px;color:#2b2a27;margin-top:3px}
+.post{padding:14px 0;border-top:1px solid var(--hair)}
+.post:first-of-type{border-top:0}
+.post h3{font-size:22px;margin:5px 0}
+.post p{font-size:15px;color:var(--mute)}
+.post a{text-decoration:none}
+.stack{margin-top:18px;font:400 13.5px/1.6 var(--sans);color:#2b2a27}
+.stack b{font-weight:800}
+
+/* contact */
+.classified{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}
+.classified a{padding:18px;text-decoration:none;border-left:1px solid var(--ink)}
+.classified a:first-child{border-left:0}
+.classified b{display:block;font:800 22px/1.1 var(--serif);margin-top:6px;overflow-wrap:anywhere}
+footer{padding:22px 0 40px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;font:400 12.5px/1.5 var(--sans);color:var(--mute)}
+
+@media (max-width:980px){
+  .lead{grid-template-columns:1fr 1fr}.brief{grid-column:span 2;border-left:0;padding-left:0}
+  .brief dl{display:grid;grid-template-columns:repeat(4,1fr);gap:0 18px}
+  .s-a{grid-column:span 12}.s-b{grid-column:span 6}.s-c{grid-column:span 6}
+  .work .story:nth-child(-n+3){border-top:1px solid var(--hair);padding-top:16px}.work .story:first-child{border-top:0;padding-top:0}
+  .results,.two{grid-template-columns:1fr}.two>*+*{border-left:0;padding-left:0}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .top span:nth-child(2){display:none}
+  nav.sections{justify-content:flex-start;gap:10px 18px}
+  .lead{grid-template-columns:1fr;gap:20px}.brief{grid-column:auto}
+  .brief dl{grid-template-columns:1fr 1fr}
+  .lead .photo{order:-1}
+  .people{grid-template-columns:1fr}.people figure+figure{border-left:0;padding-left:0}
+  .s-a,.s-b,.s-c{grid-column:span 12}.s-a h3{font-size:30px}
+  .classified{grid-template-columns:1fr 1fr}.classified a:nth-child(3){border-left:0}.classified a:nth-child(n+3){border-top:1px solid var(--ink)}
+  .job{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>Gurugram, India · Remote</span><span>Seven years shipping</span><span>bluntbrain.com</span></div>
+  <header class="mast"><a href="/">Ishan Lakhwani</a></header>
+  <nav class="sections" aria-label="Sections">
+    <a href="/work">Work</a><a href="/work#hackathons">Hackathons</a><a href="/about">About</a><a href="/writing">Writing</a><a href="/contact">Contact</a>
+  </nav>
+
+  <main>
+  <section class="lead">
+    <figure class="photo">
+      <img src="../../src/assets/images/newdp.png" alt="Portrait of Ishan Lakhwani" width="800" height="801" fetchpriority="high">
+      <figcaption><b>Ishan Lakhwani.</b> Mobile engineer, Gurugram. Swap for a new 4:5 portrait at 1600px or wider.</figcaption>
+    </figure>
+    <article>
+      <span class="label red">Mobile · Solana · Infrastructure</span>
+      <h1>He led mobile for 10 million savers. Then he started winning hackathons.</h1>
+      <p class="deck">Ishan Lakhwani builds React Native apps from first commit to store release, and has taken prizes at five ETHGlobal events along the way.</p>
+      <div class="body">
+        <p>I have shipped mobile apps for seven years. At Jar I led a team of 8 on a savings app with more than 10 million users and made it 60% faster. At Fleek I built the flagship app from scratch and watched it reach 100K downloads within months.</p>
+        <p>Since then I have published three apps on the Solana Seeker dApp Store, co-founded a studio of 10 that built for web3 and fintech startups, and merged 45 pull requests into IntentKit as its top outside contributor. Today I lead infrastructure for a Solana lending protocol at Spout Finance.</p>
+      </div>
+    </article>
+    <aside class="brief" aria-label="In numbers">
+      <span class="label">In numbers</span>
+      <dl>
+        <div><dt>10M+</dt><dd>users on Jar while I led its mobile team</dd></div>
+        <div><dt>$20,000</dt><dd>in prizes across five ETHGlobal events</dd></div>
+        <div><dt>3</dt><dd>apps live on the Solana Seeker dApp Store</dd></div>
+        <div><dt>45</dt><dd>pull requests merged into IntentKit</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="sec" aria-labelledby="h-people">
+    <header><h2 id="h-people">In the room</h2><a href="/about#people">More photos</a></header>
+    <div class="people">
+      <figure><div class="ph" style="aspect-ratio:3/2">Photo needed · with Vitalik Buterin<small>3:2 landscape, 2400px wide</small></div><figcaption><b>With Vitalik Buterin.</b> Event, city and year go here.</figcaption></figure>
+      <figure><div class="ph" style="aspect-ratio:4/5">Photo needed · with Anatoly Yakovenko<small>4:5 portrait</small></div><figcaption><b>With Toly.</b> Event and year.</figcaption></figure>
+      <figure><div class="ph" style="aspect-ratio:4/5">Photo needed · on stage or at a demo<small>4:5 portrait</small></div><figcaption><b>Demo day.</b> Pitching to judges.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-work">
+    <header><h2 id="h-work">Work</h2><a href="/work">All projects</a></header>
+    <div class="work">
+      <article class="story s-a">
+        <a href="/work/jar"><img src="../../public/images/jardemo.png" alt="Jar app listing on Google Play" width="2244" height="1370" loading="lazy"></a>
+        <span class="label red">Team lead · 2022 to 2023</span>
+        <h3><a href="/work/jar">Jar: a savings app for 10 million people, made 60% faster</a></h3>
+        <p>Led a team of 8 on iOS and Android. Ran 100+ code reviews, mentored 7 engineers and was named Employee of the Month.</p>
+      </article>
+      <article class="story s-b">
+        <a href="/work/nearme" class="shots"><img src="../../public/images/nearme1.jpeg" alt="NearMe listing on the Solana dApp Store" width="575" height="1280" loading="lazy"><img src="../../public/images/nearme2.jpeg" alt="NearMe reviews, 4.2 stars" width="575" height="1280" loading="lazy"></a>
+        <span class="label red">Solana Seeker · 2025</span>
+        <h3><a href="/work/nearme">NearMe, built in two days</a></h3>
+        <p>A map of merchants that take SOL. 20K+ downloads, 10K+ merchants, 4.2 stars from 1.1K reviews.</p>
+      </article>
+      <article class="story s-b">
+        <a href="/work/talkamore" class="shots"><img src="../../public/images/talkamore/6406.png" alt="Talkamore home screen" width="1170" height="2532" loading="lazy"><img src="../../public/images/talkamore/6408.png" alt="Talkamore journal collection" width="1170" height="2532" loading="lazy"></a>
+        <span class="label red">Own product</span>
+        <h3><a href="/work/talkamore">Talkamore, a journal that remembers</a></h3>
+        <p>An AI journaling app with memory. I built the app, the server and the release pipeline.</p>
+      </article>
+      <article class="story s-c">
+        <a href="/work/coupl"><img src="../../public/images/coupldemo.png" alt="Coupl joint banking app on Google Play" width="2508" height="1382" loading="lazy"></a>
+        <span class="label red">Krane Apps · 2023</span>
+        <h3><a href="/work/coupl">Coupl: a neobank for couples</a></h3>
+        <p>Led the React Native app from inception to launch. 10,000+ users in two months.</p>
+      </article>
+      <article class="story s-c">
+        <a href="/work/fleek"><div class="ph" style="aspect-ratio:16/10">Screenshots needed · Fleek app<small>3 phone screens, 9:19.5 each</small></div></a>
+        <span class="label red">2020 to 2022</span>
+        <h3><a href="/work/fleek">Fleek: zero to 100K downloads</a></h3>
+        <p>Built the flagship React Native app from scratch, then a PWA.</p>
+      </article>
+      <article class="story s-c">
+        <a href="/work/spout"><div class="ph" style="aspect-ratio:16/10">Image needed · Spout Finance<small>16:10 product or dashboard shot</small></div></a>
+        <span class="label red">Now</span>
+        <h3><a href="/work/spout">Spout Finance: infrastructure for a lending protocol</a></h3>
+        <p>Terraform, AWS, Kubernetes and CI/CD for a Solana protocol that carries real money.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="hackathons" aria-labelledby="h-hack">
+    <header><h2 id="h-hack">Hackathon results</h2><a href="/work#hackathons">All five builds</a></header>
+    <div class="results">
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Event</th><th>Build</th><th>Result</th><th>Prize</th></tr></thead>
+        <tbody>
+          <tr><td>ETHGlobal Superhack 2024</td><td><b><a href="/work/repo-rewards">Repo Rewards</a></b>Bounties for open source</td><td>Optimism 1st, EAS 2nd, World ID 2nd</td><td>$10,000</td></tr>
+          <tr><td>ETHGlobal StarkHack 2024</td><td><b><a href="/work/chain-monsters">Chain Monsters</a></b>On-chain battling game</td><td>Finalist, Cartridge prize</td><td>$4,000</td></tr>
+          <tr><td>ETHGlobal Mumbai</td><td><b><a href="/work/deski">Deski</a></b>A talking desk robot</td><td>Hedera 1st</td><td>$2,500</td></tr>
+          <tr><td>ETHGlobal Bangkok 2024</td><td><b><a href="/work/zk-credit-score">ZK Credit Score</a></b>Credit proofs, no balances shown</td><td>Blockscout, vlayer</td><td>$2,000</td></tr>
+          <tr><td>ETHGlobal New Delhi</td><td><b><a href="/work/zerosurf">ZeroSurf</a></b>Privacy browser with ZK age proofs</td><td>Ethereum Foundation 3rd</td><td>$1,500</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="pics">
+        <figure><img src="../../public/images/achievements/ethbangkok.png" alt="Ishan with teammates at ETHGlobal Bangkok" width="2048" height="2048" loading="lazy"><figcaption><b>Bangkok, 2024.</b> With the ZK Credit Score team on the hacking floor.</figcaption></figure>
+        <figure><div class="ph">Photo needed · Mumbai<small>3:2, Deski on the table</small></div></figure>
+        <figure><div class="ph">Photo needed · New Delhi<small>3:2, prize moment</small></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec two">
+    <div aria-labelledby="h-career">
+      <header style="border-bottom:1px solid var(--hair);padding-bottom:8px;margin-bottom:8px"><h2 id="h-career" style="font-size:30px">Career</h2></header>
+      <div class="job"><time>Apr 2026 – now</time><div><h3>Spout Finance, Infrastructure Lead</h3><p>Production infrastructure for a Solana lending protocol.</p></div></div>
+      <div class="job"><time>Sep 2025 – Mar 2026</time><div><h3>SendAI, Senior Software Engineer</h3><p>Consumer mobile apps combining Solana and AI.</p></div></div>
+      <div class="job"><time>Feb 2023 – Aug 2025</time><div><h3>Krane Apps, Co-founder</h3><p>Led 10 people. Coupl, WizCommerce, Rigi, Glitter Finance, DxSale.</p></div></div>
+      <div class="job"><time>Feb 2022 – Feb 2023</time><div><h3>Jar, Team Lead, Mobile</h3><p>Team of 8, 10M+ users, 60% faster.</p></div></div>
+      <div class="job"><time>Jan 2020 – Feb 2022</time><div><h3>Fleek, Software Engineer</h3><p>Flagship app from scratch to 100K downloads.</p></div></div>
+      <p class="stack"><b>Works in</b> React Native, Swift, Java, TypeScript, Next.js, Node.js, Nest.js, Go, Rust, Python, Anchor, Solidity, Terraform, AWS, Kubernetes. <a href="/about">Full background</a></p>
+    </div>
+    <div aria-labelledby="h-writing">
+      <header style="border-bottom:1px solid var(--hair);padding-bottom:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline"><h2 id="h-writing" style="font-size:30px">Writing</h2><a class="label" href="/writing">All posts</a></header>
+      <article class="post"><span class="label red">Solana · sample title</span><h3><a href="/writing/ship-a-seeker-dapp-in-two-days">How I shipped a Solana Seeker dApp in two days</a></h3><p>What I cut, what I kept and what the store review asked for.</p></article>
+      <article class="post"><span class="label red">React Native · sample title</span><h3><a href="/writing/offline-first-react-native-realm">Offline-first React Native with Realm</a></h3><p>Sync, conflicts and the 30% usability gain on bad networks.</p></article>
+      <article class="post"><span class="label red">Hackathons · sample title</span><h3><a href="/writing/what-ethglobal-judges-look-for">What ETHGlobal judges look for</a></h3><p>Notes from five prize-winning builds.</p></article>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-contact" style="border-bottom:0">
+    <header><h2 id="h-contact">Get in touch</h2><a href="/contact">Contact page</a></header>
+    <div class="classified">
+      <a href="mailto:ishan.lakhwani@gmail.com"><span class="label red">Email</span><b>ishan.lakhwani@gmail.com</b></a>
+      <a href="https://t.me/bluntbrainsol"><span class="label red">Telegram</span><b>@bluntbrainsol</b></a>
+      <a href="https://github.com/bluntbrain"><span class="label red">GitHub</span><b>bluntbrain</b></a>
+      <a href="https://x.com/bluntbrain"><span class="label red">X</span><b>@bluntbrain</b></a>
+    </div>
+  </section>
+  </main>
+
+  <footer><span>© Ishan Lakhwani</span><span><a href="/work">Work</a> · <a href="/about">About</a> · <a href="/writing">Writing</a> · <a href="/contact">Contact</a> · <a href="/llms.txt">llms.txt</a></span></footer>
+</div>
+</body>
+</html>

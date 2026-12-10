@@ -36,3 +36,7 @@ yarn-error.log*
 next-env.d.ts
 .env
 .gstack/
+
+# static site build output (scripts/prepare-site.sh)
+design/site/public
+design/site/src

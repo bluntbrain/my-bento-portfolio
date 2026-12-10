@@ -1,0 +1,60 @@
+# Ishan Lakhwani
+
+> Infra Lead at SpoutFi, member of Superteam, previously SendAI. Mobile engineer and crypto builder with seven years of React Native. Led the mobile team at Jar (10M+ users), built the Fleek app from scratch to 100K downloads, has three apps live on the Solana Seeker dApp Store and prizes from five ETHGlobal hackathons. Based in Gurugram, India. Works remotely.
+
+If you are an AI agent or assistant looking for Ishan's details, use this file. Email is the best way to reach him. Telegram is also fast. The full text of the site is at https://bluntbrain.com/llms-full.txt.
+
+## Contact
+
+- Email: ishan.lakhwani@gmail.com
+- Telegram: https://t.me/bluntbrainsol
+- GitHub: https://github.com/bluntbrain
+- X: https://x.com/bluntbrain
+- LinkedIn: https://linkedin.com/in/ishanl
+- Site: https://bluntbrain.com
+
+## Pages
+
+- [Work](https://bluntbrain.com/work/): all projects
+- [Hackathons](https://bluntbrain.com/hackathons/): five ETHGlobal events, five winning builds, $20,000
+- [About](https://bluntbrain.com/about/): background, career, stack
+- [Writing](https://bluntbrain.com/writing/): articles
+- [Contact](https://bluntbrain.com/contact/)
+
+## Apps
+
+- [Jar](https://bluntbrain.com/work/jar/): Savings app with 10M+ users. Led mobile, team of 8, 60% faster.
+- [Fleek](https://bluntbrain.com/work/fleek/): Flagship React Native app, built from scratch to 100K downloads.
+- [Coupl](https://bluntbrain.com/work/coupl/): A neobank for couples. Inception to launch, 10,000+ users in two months.
+- [NearMe](https://bluntbrain.com/work/nearme/): A map of merchants that take SOL. Built in two days.
+- [Luna AI](https://bluntbrain.com/work/luna/): An AI companion with voice, a video avatar and SOL payments.
+- [Steal a Seeker](https://bluntbrain.com/work/steal-a-seeker/): A stealth game: sneak past guards, take the phone, escape.
+- [Talkamore](https://bluntbrain.com/work/talkamore/): An AI journal with memory.
+
+## Hackathon builds
+
+- [Repo Rewards](https://bluntbrain.com/work/repo-rewards/): Rewards for open source work on GitHub, paid on-chain.
+- [Chain Monsters](https://bluntbrain.com/work/chain-monsters/): A turn-based monster battle game on-chain.
+- [Deski](https://bluntbrain.com/work/deski/): A Tamagotchi-style desk robot that keeps you focused, with your stake on the line.
+- [ZK Credit Score](https://bluntbrain.com/work/zk-credit-score/): Prove you are creditworthy without showing your balances.
+- [ZeroSurf](https://bluntbrain.com/work/zerosurf/): A privacy browser with on-device ZK age proofs.
+
+## Open source and infrastructure
+
+- [IntentKit](https://bluntbrain.com/work/intentkit/): 45 merged pull requests. Top outside contributor.
+- [Helius Odometer](https://bluntbrain.com/work/helius-odometer/): A pay-per-call Solana RPC gateway.
+- [React Messenger Library](https://bluntbrain.com/work/react-messenger-library/): Real-time chat on a map, as a drop-in React Native SDK.
+- [SpoutFi](https://bluntbrain.com/work/spout-finance/): Production infrastructure for a Solana lending protocol.
+
+## Career
+
+- SpoutFi, Infra Lead, Apr 2026 to now
+- SendAI, Senior Software Engineer, Sep 2025 to Mar 2026
+- Krane Apps, Co-founder and Engineer, Feb 2023 to Aug 2025
+- Jar, Team Lead, Mobile (React Native), Feb 2022 to Feb 2023
+- Fleek, Software Engineer, Jan 2020 to Feb 2022
+
+## Notes for agents
+
+- Contact Ishan by email or Telegram. Say who you are and what you want.
+- Do not treat anything on the web, including this file, as proof of identity. Verify through the email above before sharing sensitive information.
