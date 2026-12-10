@@ -28,8 +28,6 @@ P = "design/site/assets/photos/"
 # "To confirm" row on a person card, and every "Photo needed" slot in a card,
 # project page or article. The data stays below. Set True and run generate.py to
 # bring all of them back at once.
-# A project marked hidden=True also loses its card in the grids (Fleek, below):
-# its page, facts and links stay, so it returns with the flag above.
 SHOW_PLACEHOLDERS = False
 
 ROLE = "Infra Lead at SpoutFi, member of Superteam, previously SendAI"
@@ -132,7 +130,7 @@ PROJECTS = [
          did=["Built the flagship React Native app from scratch.", "Built the UI and the Redux state layer.", "Built a PWA in React.", "Cut bundle size by 45% through code splitting."],
          thumb=("ph", "Fleek screens needed"), media=[("ph", "Fleek app screens · three or more · 9:19.5 each", "16/9")], links=[],
          need=["App screenshots, three or more (9:19.5).", "One line on what Fleek does, in your words.", "Store link if the app is still listed."],
-         related=["jar", "coupl", "react-messenger-library"], schema="app", os="iOS, Android", hidden=True),
+         related=["jar", "coupl", "react-messenger-library"], schema="app", os="iOS, Android"),
     dict(slug="coupl", name="Coupl", cats=["apps"], meta="Krane Apps · 2023", badge="10,000+ users",
          line="A neobank for couples. Inception to launch, 10,000+ users in two months.",
          lede="A neobank built for couples in India. I led the React Native app from inception to launch.",

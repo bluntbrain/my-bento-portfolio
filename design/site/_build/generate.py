@@ -242,10 +242,6 @@ def thumb_html(p, d, lazy=True):
 
 
 def card(p, d, lazy=True):
-    # A card whose only visual would be a placeholder is dropped from the grids while
-    # SHOW_PLACEHOLDERS is off. The project keeps its page, data and links.
-    if p.get("hidden") and not SHOW_PLACEHOLDERS:
-        return ""
     cls = " ".join(p["cats"])
     thumb = thumb_html(p, d, lazy)
     # No visual yet: keep the card as text only and let it size to its text, so the
