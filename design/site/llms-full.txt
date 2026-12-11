@@ -4,11 +4,11 @@ Source: https://bluntbrain.com. Generated from the same data as the pages.
 
 ## About
 
-I am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead at SpoutFi. Member of Superteam. Previously at SendAI. I take an app from first commit to store release. I speak English, Hindi and Gujarati.
+I am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi. Member of Superteam. Previously at SendAI. I take an app from first commit to store release. I speak English, Hindi and Gujarati.
 
 ## Career
 
-### SpoutFi: Infra Lead (Apr 2026 to now)
+### SpoutFi: Infra Lead and Staff Backend Engineer (Apr 2026 to now)
 
 - Lead production infrastructure for a Solana lending protocol.
 - Terraform, AWS, Kubernetes and CI/CD.
@@ -214,7 +214,7 @@ URL: https://bluntbrain.com/work/spout-finance/
 
 I lead production infrastructure for a Solana lending protocol. The protocol handles real money, so the infrastructure has to hold.
 
-- Role: Infra Lead
+- Role: Infra Lead and Staff Backend Engineer
 - When: Apr 2026 to now
 - Stack: Terraform, AWS, Kubernetes, CI/CD
 - Terms: Remote contract

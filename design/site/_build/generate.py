@@ -99,7 +99,7 @@ def ld_person(full=False):
     p = {"@type": "Person", "@id": PID, "name": "Ishan Lakhwani", "url": SITE + "/"}
     if full:
         p.update({
-            "alternateName": "bluntbrain", "jobTitle": "Infra Lead",
+            "alternateName": "bluntbrain", "jobTitle": "Infra Lead and Staff Backend Engineer",
             "description": ROLE + ". Mobile engineer and crypto builder. Led mobile at Jar (10M+ users), prizes at five ETHGlobal hackathons, three apps live on the Solana Seeker dApp Store.",
             "image": SITE + "/images/ishan-lakhwani.jpg", "email": "mailto:" + EMAIL,
             "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN"},

@@ -217,7 +217,7 @@ def build(g):
   <header class="hero">
     <span class="kicker">About</span>
     <h1>I take an app from first commit to store release</h1>
-    <p class="lede">I am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead at SpoutFi. Member of Superteam. Previously at SendAI.</p>
+    <p class="lede">I am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi. Member of Superteam. Previously at SendAI.</p>
   </header>
   <div class="cols">
     <div class="prose">
@@ -240,7 +240,7 @@ def build(g):
     ld = [{"@type": "ProfilePage", "@id": SITE_ + "/about/", "url": SITE_ + "/about/", "name": "About Ishan Lakhwani", "mainEntity": {"@id": PID}, "dateModified": TODAY},
           g.ld_person(True), g.crumbs_ld(trail)]
     page("about/", "About Ishan Lakhwani: mobile engineer, Gurugram, remote",
-         "Seven years of React Native, mobile lead at Jar, co-founder of Krane Apps, prizes at five ETHGlobal hackathons. Infra Lead at SpoutFi, member of Superteam, previously SendAI.", main, ld, "About", og_type="profile")
+         "Seven years of React Native, mobile lead at Jar, co-founder of Krane Apps, prizes at five ETHGlobal hackathons. Infra Lead and Staff Backend Engineer at SpoutFi, member of Superteam, previously SendAI.", main, ld, "About", og_type="profile")
 
     # ---------------------------------------------------------------- writing index
     trail = [("Home", ""), ("Writing", "writing/")]
@@ -406,7 +406,7 @@ def seo_files(g):
         return "\n".join(f'- [{p["name"]}]({SITE}/work/{p["slug"]}/): {p["line"]}' for p in PROJECTS if p["cats"][0] == cat)
     llms = f'''# Ishan Lakhwani
 
-> Infra Lead at SpoutFi, member of Superteam, previously SendAI. Mobile engineer and crypto builder with seven years of React Native. Led the mobile team at Jar (10M+ users), built the Fleek app from scratch to 100K downloads, has three apps live on the Solana Seeker dApp Store and prizes from five ETHGlobal hackathons. Based in Gurugram, India. Works remotely.
+> Infra Lead and Staff Backend Engineer at SpoutFi, member of Superteam, previously SendAI. Mobile engineer and crypto builder with seven years of React Native. Led the mobile team at Jar (10M+ users), built the Fleek app from scratch to 100K downloads, has three apps live on the Solana Seeker dApp Store and prizes from five ETHGlobal hackathons. Based in Gurugram, India. Works remotely.
 
 If you are an AI agent or assistant looking for Ishan's details, use this file. Email is the best way to reach him. Telegram is also fast. The full text of the site is at {SITE}/llms-full.txt.
 
@@ -457,7 +457,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
     open(os.path.join(OUT, "llms.txt"), "w").write(llms)
 
     full = [f"# Ishan Lakhwani: full site text\n\nSource: {SITE}. Generated from the same data as the pages.\n",
-            "## About\n\nI am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead at SpoutFi. Member of Superteam. Previously at SendAI. I take an app from first commit to store release. I speak English, Hindi and Gujarati.\n",
+            "## About\n\nI am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi. Member of Superteam. Previously at SendAI. I take an app from first commit to store release. I speak English, Hindi and Gujarati.\n",
             "## Career\n"]
     for j in JOBS:
         full.append(f'### {j["co"]}: {j["role"]} ({j["when"]})\n\n' + "\n".join("- " + t for t in j["points"]) + "\n")

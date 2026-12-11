@@ -30,7 +30,7 @@ P = "design/site/assets/photos/"
 # bring all of them back at once.
 SHOW_PLACEHOLDERS = False
 
-ROLE = "Infra Lead at SpoutFi, member of Superteam, previously SendAI"
+ROLE = "Infra Lead and Staff Backend Engineer at SpoutFi, member of Superteam, previously SendAI"
 PEOPLE = [
     dict(name="Anatoly Yakovenko", aka="Toly", known="Co-founder of Solana and CEO of Solana Labs",
          event="Solana Breakpoint", city=None, year="2026", date="November", photo=P + "toly.jpg",
@@ -68,8 +68,8 @@ PHOTOS = [
 
 # ---------------------------------------------------------------- career
 JOBS = [
-    dict(co="SpoutFi", role="Infra Lead", when="Apr 2026 to now", short="2026 – now", logo="public/images/spoutfi.png", logo_pad=True, slug="spout-finance",
-         line="Infra Lead. Terraform, AWS, Kubernetes.",
+    dict(co="SpoutFi", role="Infra Lead and Staff Backend Engineer", when="Apr 2026 to now", short="2026 – now", logo="public/images/spoutfi.png", logo_pad=True, slug="spout-finance",
+         line="Infra Lead and Staff Backend Engineer. Terraform, AWS, Kubernetes.",
          points=["Lead production infrastructure for a Solana lending protocol.", "Terraform, AWS, Kubernetes and CI/CD.", "Remote contract role."]),
     dict(co="SendAI", role="Senior Software Engineer", when="Sep 2025 to Mar 2026", short="2025 – 26", logo="public/images/sendai.png", slug=None,
          milestone=dict(file=P + "p5_dean.jpg", text="Joined SendAI as senior software engineer, September 2025.", alt="SendAI logo, from the post announcing the move to SendAI, 2025",
@@ -201,10 +201,10 @@ PROJECTS = [
          media=[("phones", [(I + "talkamore/6406.png", 1170, 2532, "Talkamore home screen"), (I + "talkamore/6407.png", 1170, 2532, "Talkamore chat"), (I + "talkamore/6408.png", 1170, 2532, "Talkamore journal collection")], True)],
          links=[("talkamore.com", "https://talkamore.com")], need=["When it launched, and any numbers you want to share."],
          related=["nearme", "coupl", "intentkit"], schema="app", os="iOS", appcat="LifestyleApplication"),
-    dict(slug="spout-finance", name="SpoutFi", cats=["infra"], meta="Infra Lead · 2026 to now", badge="Now",
+    dict(slug="spout-finance", name="SpoutFi", cats=["infra"], meta="Infra Lead and Staff Backend Engineer · 2026 to now", badge="Now",
          line="Production infrastructure for a Solana lending protocol.",
          lede="I lead production infrastructure for a Solana lending protocol. The protocol handles real money, so the infrastructure has to hold.",
-         facts=[("Role", "Infra Lead"), ("When", "Apr 2026 to now"), ("Stack", "Terraform, AWS, Kubernetes, CI/CD"), ("Terms", "Remote contract")],
+         facts=[("Role", "Infra Lead and Staff Backend Engineer"), ("When", "Apr 2026 to now"), ("Stack", "Terraform, AWS, Kubernetes, CI/CD"), ("Terms", "Remote contract")],
          stats=[], what=["SpoutFi is a lending protocol on Solana built around tokenised real-world assets."],
          did=["Own the cloud setup: Terraform, AWS, Fargate, RDS and Kubernetes.", "Run CI/CD, environments and release pipelines for the engineering team."],
          thumb=("ph", "Spout image needed"), media=[("ph", "SpoutFi product shot or a dashboard you can show · 16:10", "16/10")], links=[],
