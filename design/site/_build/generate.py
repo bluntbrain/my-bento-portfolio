@@ -196,6 +196,7 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website", og
 <script src="{"../" * d}haptics.js" defer></script>
 <script src="{"../" * d}glightbox/glightbox.min.js" defer></script>
 <script src="{"../" * d}lightbox.js" defer></script>
+<script src="{"../" * d}motion.js" defer></script>
 <script type="application/ld+json">
 {graph}
 </script>
