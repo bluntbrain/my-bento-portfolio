@@ -124,15 +124,23 @@ def crumbs_html(trail, d):
 
 
 NAV = [("Home", ""), ("Work", "work/"), ("Hackathons", "hackathons/"), ("About", "about/"), ("Writing", "writing/"), ("Contact", "contact/")]
-NAV_NOTE = {"Work": "apps and builds", "Hackathons": "5 events", "About": "7 years", "Writing": "soon", "Contact": "→", "Home": ""}
+NAV_NOTE = {"Work": "apps and builds", "Hackathons": "5 events", "About": "7 years", "Writing": "", "Contact": "→", "Home": ""}
 
 
 def rail(d, current, full):
     nav = "".join(
-        f'<a href="{href(p, d)}"{CUR if n == current else ""}>{n} <span>{NAV_NOTE[n]}</span></a>'
+        f'<a href="{href(p, d)}"{CUR if n == current else ""}>{n}{f" <span>{NAV_NOTE[n]}</span>" if NAV_NOTE[n] else ""}</a>'
         for n, p in NAV if not (full and n == "Home"))
-    btns = (f'<div class="btns"><a class="btn go" href="mailto:{EMAIL}">Email me</a>'
-            f'<a class="btn" href="{SOCIAL["Telegram"]}">Telegram</a><a class="btn" href="{SOCIAL["GitHub"]}">GitHub</a></div>')
+    btns = (f'<div class="btns">'
+            f'<button class="btn go copy" type="button" data-copy="{EMAIL}">'
+            '<svg class="ic-copy" viewBox="0 0 20 20" aria-hidden="true" focusable="false">'
+            '<rect x="7.25" y="7.25" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+            '<path d="M12.75 7.25V6a2 2 0 0 0-2-2h-5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h1.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+            '<svg class="ic-tick" viewBox="0 0 20 20" aria-hidden="true" focusable="false">'
+            '<path d="M4.5 10.5 8 14l7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            '<span class="copy-label">Copy email</span></button>'
+            f'<a class="btn" href="{SOCIAL["Telegram"]}">Telegram</a><a class="btn" href="{SOCIAL["GitHub"]}">GitHub</a>'
+            f'<a class="mailalt" href="mailto:{EMAIL}">{EMAIL}</a></div>')
     if full:
         stats = "".join(f"<div><b>{v}</b><span>{l}</span></div>" for v, l in STATS)
         return f'''<header class="rail">
@@ -197,6 +205,7 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website", og
 <script src="{"../" * d}glightbox/glightbox.min.js" defer></script>
 <script src="{"../" * d}lightbox.js" defer></script>
 <script src="{"../" * d}motion.js" defer></script>
+<script src="{"../" * d}copy.js" defer></script>
 <script type="application/ld+json">
 {graph}
 </script>

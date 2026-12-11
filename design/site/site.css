@@ -470,3 +470,13 @@ details.job[open]>.jbody{animation:jobfade var(--dur) var(--ease)}
 @keyframes vtin{from{opacity:0}}
 /* photo viewer: same easing as everything else */
 .glightbox-container .goverlay,.glightbox-container .gslide,.glightbox-container .gbtn{transition-duration:var(--dur)!important;transition-timing-function:var(--ease)!important}
+
+/* copy email button: icon turns into a tick once the address is on the clipboard */
+.btn.copy{display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:15px;border:0;cursor:pointer}
+.btn.copy svg{width:18px;height:18px;flex:none}
+.btn.copy .ic-tick{display:none}
+.btn.copy.copied{background:var(--ok)}
+.btn.copy.copied .ic-tick{display:block}
+.btn.copy.copied .ic-copy{display:none}
+.mailalt{grid-column:span 2;text-align:center;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:2px;padding:2px 0 0;transition:color var(--dur) var(--ease)}
+.mailalt:hover{color:var(--ink)}
