@@ -227,7 +227,7 @@ def build(g):
       <p>I speak English, Hindi and Gujarati.</p>
       <div class="actions"><a class="btn go" href="{href("contact/", d)}">Get in touch</a><a class="btn" href="#resume">Download resume (PDF to add)</a></div>
     </div>
-    <figure class="shots">{g.lb(f"""<img src="{asset("src/assets/images/face.jpeg", d)}" alt="Ishan Lakhwani at an event, wearing a conference lanyard" width="666" height="666" style="border-radius:var(--r);width:100%" fetchpriority="high">""", "src/assets/images/face.jpeg", d, title="Ishan Lakhwani", gallery="about")}<figcaption>At an event. Swap for a 4:5 portrait at 1600px.</figcaption></figure>
+    <figure class="shots">{g.lb(f"""<img src="{asset("src/assets/images/stonehenge.jpeg", d)}" alt="Ishan Lakhwani in front of the standing stones at Stonehenge, wearing a dark blazer over a cream turtleneck" width="1600" height="2000" style="border-radius:var(--r);width:100%" fetchpriority="high">""", "src/assets/images/stonehenge.jpeg", d, title="Ishan Lakhwani at Stonehenge", gallery="about")}<figcaption>At an event.</figcaption></figure>
   </div>
   <div class="bigstats" aria-label="In numbers"><div><b>7</b><span>years shipping mobile apps</span></div><div><b>10M+</b><span>users on Jar</span></div><div><b>$20,000</b><span>in ETHGlobal prizes</span></div><div><b>3</b><span>apps on Solana Seeker</span></div></div>
   {g.people_section(d, link=False)}
