@@ -69,12 +69,12 @@ PHOTOS = [
 # ---------------------------------------------------------------- career
 JOBS = [
     dict(co="SpoutFi", role="Infra Lead and Staff Backend Engineer", when="Apr 2026 to now", short="2026 – now", logo="public/images/spoutfi.png", logo_pad=True, slug="spout-finance",
-         line="Infra Lead and Staff Backend Engineer. Terraform, AWS, Kubernetes.",
+         line="Infra Lead and Staff Backend Engineer.", line_full="Infra Lead and Staff Backend Engineer. Terraform, AWS, Kubernetes.",
          points=["Lead production infrastructure for a Solana lending protocol.", "Terraform, AWS, Kubernetes and CI/CD.", "Remote contract role."]),
     dict(co="SendAI", role="Senior Software Engineer", when="Sep 2025 to Mar 2026", short="2025 – 26", logo="public/images/sendai.png", slug=None,
          milestone=dict(file=P + "p5_dean.jpg", text="Joined SendAI as senior software engineer, September 2025.", alt="SendAI logo, from the post announcing the move to SendAI, 2025",
                         source="https://x.com/bluntbrain/status/1967094981577109817"),
-         line="Senior Software Engineer. Solana and AI apps.",
+         line="Senior Software Engineer. Solana and AI.", line_full="Senior Software Engineer. Solana and AI apps.",
          points=["Built consumer mobile apps combining Solana and AI.", "Covered the app, the backend and the blockchain integrations."]),
     dict(co="Krane Apps", role="Co-founder and Engineer", when="Feb 2023 to Aug 2025", short="2023 – 25", logo="public/images/kraneapps.png", slug="coupl",
          line="Co-founder, team of 10.",
@@ -88,7 +88,7 @@ JOBS = [
          points=["Led a team of 8 on a consumer savings app with 10M+ users, live on iOS and Android.", "Improved app performance by 60%.",
                  "Ran 100+ code reviews and mentored 7+ engineers.", "Employee of the Month."]),
     dict(co="Fleek", role="Software Engineer", when="Jan 2020 to Feb 2022", short="2020 – 22", logo="public/images/fleek.png", slug="fleek",
-         line="Software Engineer. Zero to 100K downloads.",
+         line="Software Engineer. 100K downloads.", line_full="Software Engineer. Zero to 100K downloads.",
          points=["Built the flagship React Native app from scratch, UI and Redux state.", "It reached 100K downloads within months of launch.", "Also built a PWA."]),
 ]
 EARLIER = "System Engineer at Infosys, and internships at Perpule and Snaxsmart."
