@@ -72,6 +72,8 @@ def photo_tile(x, d):
     pos = f' style="--pos:{PHOTO_POS[name]}"' if name in PHOTO_POS else ""
     pic = (f'<img src="{asset(x["file"], d)}" alt="{e(x["alt"])}"{dims(x["file"])}{pos} loading="lazy">' if have(x["file"])
            else ph("Photo supplied, file not in the repo yet", name, "4/3"))
+    if have(x["file"]):
+        pic = lb(pic, x["file"], d, title=x["credit"], gallery="camera-roll")
     return (f'<figure class="tile f people shot">{pic}<figcaption><span>{e(x["credit"])}</span>'
             f'<a href="{x["source"]}">Source: post on X</a></figcaption></figure>')
 
@@ -84,6 +86,13 @@ def ph(label, small="", ratio=None, cls=""):
     style = f' style="aspect-ratio:{ratio}"' if ratio else ""
     sm = f"<small>{e(small)}</small>" if small else ""
     return f'<div class="ph {cls}"{style}>{e(label)}{sm}</div>'
+
+
+def lb(img, src, d, title="", gallery=""):
+    """Wrap an image in a link that opens the full-size file in the lightbox viewer."""
+    t = f' data-title="{e(title)}"' if title else ""
+    gal = f' data-gallery="{e(gallery)}"' if gallery else ""
+    return f'<a class="lb" href="{asset(src, d)}"{t}{gal}>{img}</a>'
 
 
 def ld_person(full=False):
@@ -182,8 +191,11 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website", og
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@bluntbrain">
 <link rel="alternate" type="application/rss+xml" title="Ishan Lakhwani: Writing" href="{SITE}/feed.xml">
+<link rel="stylesheet" href="{"../" * d}glightbox/glightbox.min.css">
 <link rel="stylesheet" href="{"../" * d}site.css">
 <script src="{"../" * d}haptics.js" defer></script>
+<script src="{"../" * d}glightbox/glightbox.min.js" defer></script>
+<script src="{"../" * d}lightbox.js" defer></script>
 <script type="application/ld+json">
 {graph}
 </script>
@@ -272,6 +284,8 @@ def person(p, d=0):
     name = e(p["name"]) + (f' <span class="known">({e(p["aka"])})</span>' if p["aka"] else "")
     pic = (f'<img src="{asset(p["photo"], d)}" alt="{e(p["alt"])}"{dims(p["photo"])} loading="lazy">' if p["photo"] and have(p["photo"])
            else ph(p["slot"], "4:5 portrait, 1600px wide"))
+    if p["photo"] and have(p["photo"]):
+        pic = lb(pic, p["photo"], d, title=p["name"] + (f' ({p["aka"]})' if p["aka"] else ""), gallery="in-the-room")
     source = f'<a class="srclink" href="{p["source"]}">Source: post on X</a>' if p.get("source") else ""
     known = e(p["known"]) if p["known"] else "<i>What they are known for: to confirm</i>"
     year = " ".join(x for x in [p["date"], p["year"]] if x) or None
@@ -308,6 +322,8 @@ def media_html(p, d):
     if p["schema"] == "hack":
         c = p.get("cover")
         cov = cover_html(p, d)
+        if cov and c and have(c[0]):
+            cov = lb(cov, c[0], d, title=p["name"], gallery=p["slug"])
         if cov:
             cap = f'<figcaption>{cover_cap(p)}</figcaption>' if c and have(c[0]) else ""
             out.append(f'<div class="shots wide"><figure class="coverfig">{cov}{cap}</figure></div>')
@@ -316,12 +332,13 @@ def media_html(p, d):
         lz = "" if first else ' loading="lazy"'
         first = False
         if m[0] == "phones":
-            imgs = "".join(f'<img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}"{lz}>' for s, w, h, a in m[1])
+            imgs = "".join(lb(f'<img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}"{lz}>', s, d, title=a, gallery=p["slug"])
+                           for s, w, h, a in m[1])
             cap = f'<figcaption>{e(p["src"])}</figcaption>' if p.get("src") else ""
             out.append(f'<figure class="shotfig"><div class="shots phones{" light" if m[2] else ""}">{imgs}</div>{cap}</figure>')
         elif m[0] == "wide":
             s, w, h, a, c = m[1]
-            out.append(f'<div class="shots wide"><figure><img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}"{lz}><figcaption>{e(c)}{" " + e(p["src"]) + "." if p.get("src") else ""}</figcaption></figure></div>')
+            out.append(f'<div class="shots wide"><figure>{lb(f"""<img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}"{lz}>""", s, d, title=a, gallery=p["slug"])}<figcaption>{e(c)}{" " + e(p["src"]) + "." if p.get("src") else ""}</figcaption></figure></div>')
         elif m[0] == "slots":
             slots = "".join(ph("Screenshot needed", t) for t in m[1])
             if slots:

@@ -401,3 +401,16 @@ a.li:hover{background:var(--tint-soft)}
   .mini span{display:none}
   .mini .here{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--tint);white-space:nowrap}
 }
+
+/* ---- photo viewer (GLightbox, vendored in glightbox/) ---- */
+/* Any photo opens full screen. The caption sits in a dark bar at the bottom of the
+   screen, and tall screenshots are capped so the caption never lands on top of one. */
+.lb{display:block;cursor:zoom-in}
+/* the camera-roll tiles size their image as a direct child, so mirror that for the viewer link */
+.tile.shot>.lb>img{display:block;width:100%;height:auto}
+@media (max-width:560px){.tile.shot>.lb>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:var(--pos,50% 25%)}}
+.lb img{border-radius:inherit}
+.glightbox-container .gslide-description{position:fixed;top:auto;bottom:0;left:0;right:0;background:rgba(6,14,26,.94);padding:12px 24px 16px;z-index:3}
+.glightbox-container .gslide-title{color:#fff;font-size:14px;line-height:1.45;margin:0;max-width:80ch;font-weight:500}
+.glightbox-container .gslide-image img{max-height:calc(100vh - 170px)!important;width:auto!important;max-width:100%!important}
+@media (max-width:560px){.glightbox-container .gslide-image img{max-height:calc(100vh - 190px)!important}}
