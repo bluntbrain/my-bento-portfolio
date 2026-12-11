@@ -217,15 +217,15 @@ def build(g):
   <header class="hero">
     <span class="kicker">About</span>
     <h1 class="vh">Ishan Lakhwani</h1>
-    <p class="lede">I’m Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. I led mobile at Jar, a savings app with <mark class="hl">more than 10 million users</mark> on iOS and Android, and I’ve shipped <mark class="hl">three apps to the Solana Seeker dApp Store</mark>.</p>
+    <p class="lede">I’m Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. I led mobile at Jar, a savings app with <mark class="hl">more than 10 million users</mark> on iOS and Android, and I’ve shipped <mark class="hl">three apps to the <a class="lnk" href="{href("work/nearme/", d)}">Solana Seeker dApp Store</a></mark>.</p>
   </header>
   <div class="cols">
     <div class="prose">
       <p><mark class="hl">Seven years of React Native</mark>, a long time building in crypto, and currently <mark class="hl">Infra Lead and Staff Backend Engineer</mark> at SpoutFi. Member of Superteam, previously SendAI.</p>
       <p>Before Jar I built the Fleek app from scratch and took it to <mark class="hl">100K downloads</mark>. I co-founded Krane Apps and led a <mark class="hl">team of 10</mark> shipping mobile, web and backend products for early-stage web3 and fintech startups. At SendAI I built consumer apps that put Solana and AI on a phone.</p>
-      <p>Those three Seeker apps are NearMe, Luna AI and Steal a Seeker. I’ve won prizes at <mark class="hl">five ETHGlobal hackathons</mark>, and I’m the top outside contributor to IntentKit, with <mark class="hl">45 merged pull requests</mark>.</p>
+      <p>Those three Seeker apps are NearMe, Luna AI and Steal a Seeker. I’ve won prizes at <mark class="hl"><a class="lnk" href="{href("hackathons/", d)}">five ETHGlobal hackathons</a></mark>, and I’m the top outside contributor to <a class="lnk" href="{href("work/intentkit/", d)}">IntentKit</a>, with <mark class="hl">45 merged pull requests</mark>.</p>
       <p>I speak English and Hindi.</p>
-      <div class="actions"><a class="btn go" href="{href("contact/", d)}">Get in touch</a><a class="btn" href="#resume">Download resume (PDF to add)</a></div>
+      <div class="actions"><a class="btn go" href="{href("contact/", d)}">Get in touch</a><a class="btn" href="{asset("design/site/resume/Ishan-Lakhwani-Resume.pdf", d)}" type="application/pdf" download>Download resume (PDF)</a></div>
     </div>
     <figure class="shots">{g.lb(f"""<img src="{asset("src/assets/images/stonehenge.jpeg", d)}" alt="Ishan Lakhwani in front of the standing stones at Stonehenge, wearing a dark blazer over a cream turtleneck" width="1600" height="2000" style="border-radius:var(--r);width:100%" fetchpriority="high">""", "src/assets/images/stonehenge.jpeg", d, title="Ishan Lakhwani at Stonehenge", gallery="about")}<figcaption>At an event.</figcaption></figure>
   </div>

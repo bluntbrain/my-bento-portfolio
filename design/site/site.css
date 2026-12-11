@@ -12,7 +12,6 @@
   --hair:#dbe2ea;
   --tint:#1447c8;
   --tint-soft:#dfe8fb;
-  --hl:#cfe0fb;
   --on-tint:#ffffff;
   --on-tint-mute:#d6e0fb;
   --ok:#0c6a49;
@@ -210,8 +209,12 @@ video{display:block;max-width:100%;border-radius:var(--r)}
 .prose h2{font-size:26px;margin-top:14px}
 .prose h3{font-size:20px;margin-top:8px}
 .prose a:not(.btn){color:var(--tint);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-/* Keyword highlight in body copy: a soft tint behind the words and a touch more weight. No link blue, no hyperlink underline. */
-.hl,.lede .hl,.prose .hl{background:linear-gradient(180deg,transparent 45%,var(--hl) 45%);color:var(--ink);font-weight:600;padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* Keyword emphasis in body copy: heavier weight plus a real underline. On words that are not links the underline is
+   muted, so emphasis never reads as a hyperlink. On the words that are links the same underline is the affordance,
+   with a pointer and a colour change on hover and focus so nothing gets a second, competing underline. */
+.hl{background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.hl a,.prose a.lnk,.lede a.lnk{color:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.hl a:hover,.hl a:focus-visible,.prose a.lnk:hover,.prose a.lnk:focus-visible,.lede a.lnk:hover,.lede a.lnk:focus-visible{color:var(--tint);text-decoration-color:currentColor}
 .prose ul,.prose ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
 .prose blockquote{margin:6px 0;padding:4px 0 4px 18px;border-left:4px solid var(--tint);font-size:21px;line-height:1.4;font-weight:600;letter-spacing:-.01em}
 .prose pre{margin:0;padding:16px;border-radius:16px;background:var(--phone-a);color:var(--on-tint);overflow-x:auto;font:400 14px/1.55 var(--mono)}
