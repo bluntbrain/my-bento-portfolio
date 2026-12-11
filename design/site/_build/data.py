@@ -68,7 +68,7 @@ PHOTOS = [
 
 # ---------------------------------------------------------------- career
 JOBS = [
-    dict(co="SpoutFi", role="Infra Lead", when="Apr 2026 to now", short="2026 – now", logo=None, slug="spout-finance",
+    dict(co="SpoutFi", role="Infra Lead", when="Apr 2026 to now", short="2026 – now", logo="public/images/spoutfi.png", logo_pad=True, slug="spout-finance",
          line="Infra Lead. Terraform, AWS, Kubernetes.",
          points=["Lead production infrastructure for a Solana lending protocol.", "Terraform, AWS, Kubernetes and CI/CD.", "Remote contract role."]),
     dict(co="SendAI", role="Senior Software Engineer", when="Sep 2025 to Mar 2026", short="2025 – 26", logo="public/images/sendai.png", slug=None,

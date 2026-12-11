@@ -83,16 +83,26 @@ def build(g):
             pic = g.lb(pic, m["file"], d, title=m["text"], gallery="milestones")
         return f'<figure class="mile">{pic}<figcaption><span>{e(m["text"])}</span><a href="{m["source"]}">Source: post on X</a></figcaption></figure>'
 
-    def job_rows(d, detailed=False):
+    def job_rows(d, open_first=False):
+        # One compact line per role, like a LinkedIn profile. Clicking a row opens the work.
         out = []
-        for j in JOBS:
-            logo = f'<img src="{asset(j["logo"], d)}" alt="" width="44" height="44" loading="lazy">' if j["logo"] else f'<i>{j["co"][0]}</i>'
-            if detailed:
-                pts = "".join(f"<li>{e(t)}</li>" for t in j["points"])
-                btn = f'<div class="actions"><a class="btn" style="background:var(--bg)" href="{href("work/" + j["slug"] + "/", d)}">Project page</a></div>' if j["slug"] else ""
-                out.append(f'<section class="panel"><div class="li" style="padding:0;border:0">{logo}<div><b>{e(j["co"])}</b><span>{e(j["role"])} · {e(j["when"])}</span></div></div>{mile(j, d)}<ul>{pts}</ul>{btn}</section>')
-            else:
-                out.append(f'<div class="li">{logo}<div><b>{e(j["co"])}</b><span>{e(j["line"])}</span></div><time>{j["short"]}</time></div>{mile(j, d)}')
+        for i, j in enumerate(JOBS):
+            cls = ' class="plogo"' if j.get("logo_pad") else ""
+            logo = (f'<img{cls} src="{asset(j["logo"], d)}" alt="" width="44" height="44" loading="lazy">'
+                    if j["logo"] else f'<i>{e(j["co"][0])}</i>')
+            pts = "".join(f"<li>{e(t)}</li>" for t in j["points"])
+            m = j.get("milestone")
+            src = (f'<p class="jsrc">{e(m["text"])} <a href="{m["source"]}">Source: post on X</a></p>' if m else "")
+            btn = (f'<div class="actions"><a class="btn" style="background:var(--bg)" href="{href("work/" + j["slug"] + "/", d)}">Project page</a></div>' if j["slug"] else "")
+            op = " open" if (open_first and i == 0) else ""
+            out.append(
+                f'<details class="job"{op}><summary>{logo}'
+                f'<span class="jtext"><b>{e(j["co"])}</b><span>{e(j["line"])}</span></span>'
+                f'<time>{e(j["short"])}</time>'
+                '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false">'
+                '<path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" '
+                'stroke-linecap="round" stroke-linejoin="round"/></svg></summary>'
+                f'<div class="jbody"><ul>{pts}</ul>{src}{btn}</div></details>')
         return "".join(out)
 
     # ---------------------------------------------------------------- home
@@ -136,7 +146,7 @@ def build(g):
   <div class="two">
     <section class="sec" id="career" aria-labelledby="h-career">
       <header><h2 id="h-career">Career</h2><a href="{href("about/", d)}">About</a></header>
-      <div class="list">{job_rows(d)}</div>
+      <div class="jobs">{job_rows(d)}</div>
     </section>
     <section class="sec" id="writing" aria-labelledby="h-writing">
       <header><h2 id="h-writing">Writing</h2><a href="{href("writing/", d)}">All posts</a></header>
@@ -223,7 +233,7 @@ def build(g):
   {g.people_section(d, link=False)}
 {room_note}
   <section class="sec" aria-labelledby="h-car"><header><h2 id="h-car">Career</h2><a href="{href("work/", d)}">All work</a></header>
-    <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">{job_rows(d, True)}</div>
+    <div class="jobs">{job_rows(d, open_first=True)}</div>
     <p style="margin-top:14px;color:var(--mute);font-size:15px">Earlier: {e(EARLIER)} {e(EDUCATION)}</p>
   </section>
   <section class="sec" id="stack" aria-labelledby="h-st"><header><h2 id="h-st">Stack</h2></header><div class="stackrows">{stack}</div></section>'''

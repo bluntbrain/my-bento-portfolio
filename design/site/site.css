@@ -414,3 +414,28 @@ a.li:hover{background:var(--tint-soft)}
 .glightbox-container .gslide-title{color:#fff;font-size:14px;line-height:1.45;margin:0;max-width:80ch;font-weight:500}
 .glightbox-container .gslide-image img{max-height:calc(100vh - 170px)!important;width:auto!important;max-width:100%!important}
 @media (max-width:560px){.glightbox-container .gslide-image img{max-height:calc(100vh - 190px)!important}}
+
+/* ---- career: one line per role, click to open the work (LinkedIn style) ---- */
+.jobs{background:var(--card);border-radius:var(--r);overflow:hidden}
+.job{border-top:1px solid var(--hair)}
+.job:first-child{border-top:0}
+.job>summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto 18px;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none}
+.job>summary::-webkit-details-marker{display:none}
+.job>summary:hover{background:var(--tint-soft)}
+.job>summary:focus-visible{outline:2px solid var(--tint);outline-offset:-2px}
+.job img.plogo{object-fit:contain;padding:7px;background:#fff}
+.job img,.job i{width:44px;height:44px;border-radius:12px;object-fit:cover;background:var(--logo);display:grid;place-items:center;color:var(--on-tint);font-style:normal;font-weight:700}
+.job b{display:block;font-size:16px}
+.job .jtext span{font-size:14px;color:var(--mute);display:block;line-height:1.35}
+.job time{font-size:13px;color:var(--mute);white-space:nowrap;text-align:right}
+.job .chev{width:18px;height:18px;color:var(--mute);transition:transform .18s ease}
+.job[open] .chev{transform:rotate(180deg)}
+.job .jbody{padding:0 16px 16px 74px;display:grid;gap:10px}
+.job .jbody ul{margin:0;padding-left:1.15em;display:grid;gap:8px;font-size:15.5px;line-height:1.5}
+.job .jsrc{font-size:13px;color:var(--mute);margin:0}
+.job .jsrc a{color:var(--tint);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:560px){
+  .job>summary{gap:12px;grid-template-columns:44px minmax(0,1fr) auto 16px;padding:13px 14px}
+  .job .jbody{padding:0 14px 16px}
+  .job time{font-size:12.5px}
+}
