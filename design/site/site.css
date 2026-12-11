@@ -12,6 +12,7 @@
   --hair:#dbe2ea;
   --tint:#1447c8;
   --tint-soft:#dfe8fb;
+  --hl:#cfe0fb;
   --on-tint:#ffffff;
   --on-tint-mute:#d6e0fb;
   --ok:#0c6a49;
@@ -46,6 +47,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--ui)}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 a:focus-visible,label:focus-within{outline:3px solid var(--tint);outline-offset:2px;border-radius:12px}
+/* Visually hidden but read out: the About page has no visible headline, so its h1 sits here. */
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
 p{margin:0}
 body{overflow-x:clip}
@@ -207,6 +210,8 @@ video{display:block;max-width:100%;border-radius:var(--r)}
 .prose h2{font-size:26px;margin-top:14px}
 .prose h3{font-size:20px;margin-top:8px}
 .prose a:not(.btn){color:var(--tint);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* Keyword highlight in body copy: a soft tint behind the words and a touch more weight. No link blue, no hyperlink underline. */
+.hl,.lede .hl,.prose .hl{background:linear-gradient(180deg,transparent 45%,var(--hl) 45%);color:var(--ink);font-weight:600;padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .prose ul,.prose ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
 .prose blockquote{margin:6px 0;padding:4px 0 4px 18px;border-left:4px solid var(--tint);font-size:21px;line-height:1.4;font-weight:600;letter-spacing:-.01em}
 .prose pre{margin:0;padding:16px;border-radius:16px;background:var(--phone-a);color:var(--on-tint);overflow-x:auto;font:400 14px/1.55 var(--mono)}

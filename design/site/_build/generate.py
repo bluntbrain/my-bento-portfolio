@@ -107,7 +107,7 @@ def ld_person(full=False):
             "memberOf": {"@type": "Organization", "name": "Superteam", "sameAs": "https://x.com/superteam"},
             "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nirma University"},
             "knowsAbout": ["React Native", "TypeScript", "iOS", "Android", "Solana", "Anchor", "Solidity", "Terraform", "AWS", "Kubernetes"],
-            "knowsLanguage": ["en", "hi", "gu"],
+            "knowsLanguage": ["en", "hi"],
             "sameAs": list(SOCIAL.values()),
         })
     return p

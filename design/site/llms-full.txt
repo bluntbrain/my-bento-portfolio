@@ -4,7 +4,15 @@ Source: https://bluntbrain.com. Generated from the same data as the pages.
 
 ## About
 
-I am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi. Member of Superteam. Previously at SendAI. I take an app from first commit to store release. I speak English, Hindi and Gujarati.
+I’m Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. I led mobile at Jar, a savings app with more than 10 million users on iOS and Android, and I’ve shipped three apps to the Solana Seeker dApp Store.
+
+Seven years of React Native, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi. Member of Superteam, previously SendAI.
+
+Before Jar I built the Fleek app from scratch and took it to 100K downloads. I co-founded Krane Apps and led a team of 10 shipping mobile, web and backend products for early-stage web3 and fintech startups. At SendAI I built consumer apps that put Solana and AI on a phone.
+
+Those three Seeker apps are NearMe, Luna AI and Steal a Seeker. I’ve won prizes at five ETHGlobal hackathons, and I’m the top outside contributor to IntentKit, with 45 merged pull requests.
+
+I speak English and Hindi.
 
 ## Career
 

@@ -15,10 +15,10 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 ## Summary
 
 - Name: Ishan Lakhwani (also goes by bluntbrain online)
-- Role: Infrastructure Lead at Spout Finance (Solana lending protocol)
+- Role: Infra Lead and Staff Backend Engineer at Spout Finance (Solana lending protocol)
 - Earlier: led the mobile frontend team at Jar (10M+ users), built consumer apps on Solana at SendAI
 - Experience: 7 years, teams of 8 to 10
-- Languages spoken: English, Hindi, Gujarati
+- Languages spoken: English, Hindi
 - Work preference: remote, open to relocating for the right role
 
 ## Skills

@@ -216,15 +216,15 @@ def build(g):
     main = f'''  {g.crumbs_html(trail, d)}
   <header class="hero">
     <span class="kicker">About</span>
-    <h1>I take an app from first commit to store release</h1>
-    <p class="lede">I am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi. Member of Superteam. Previously at SendAI.</p>
+    <h1 class="vh">Ishan Lakhwani</h1>
+    <p class="lede">I’m Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. I led mobile at Jar, a savings app with <mark class="hl">more than 10 million users</mark> on iOS and Android, and I’ve shipped <mark class="hl">three apps to the Solana Seeker dApp Store</mark>.</p>
   </header>
   <div class="cols">
     <div class="prose">
-      <p>I led the mobile team at Jar, a savings app with more than 10 million users on iOS and Android. Before that I built the Fleek app from scratch and saw it reach 100K downloads.</p>
-      <p>I co-founded Krane Apps and led a team of 10 building mobile, web and backend products for early-stage web3 and fintech startups. At SendAI I built consumer mobile apps that combine Solana and AI.</p>
-      <p>I have three apps live on the <a href="{href("work/nearme/", d)}">Solana Seeker dApp Store</a>: NearMe, Luna AI and Steal a Seeker. I have taken prizes at <a href="{href("hackathons/", d)}">five ETHGlobal hackathons</a>, and I am the top outside contributor to <a href="{href("work/intentkit/", d)}">IntentKit</a> with 45 merged pull requests.</p>
-      <p>I speak English, Hindi and Gujarati.</p>
+      <p><mark class="hl">Seven years of React Native</mark>, a long time building in crypto, and currently <mark class="hl">Infra Lead and Staff Backend Engineer</mark> at SpoutFi. Member of Superteam, previously SendAI.</p>
+      <p>Before Jar I built the Fleek app from scratch and took it to <mark class="hl">100K downloads</mark>. I co-founded Krane Apps and led a <mark class="hl">team of 10</mark> shipping mobile, web and backend products for early-stage web3 and fintech startups. At SendAI I built consumer apps that put Solana and AI on a phone.</p>
+      <p>Those three Seeker apps are NearMe, Luna AI and Steal a Seeker. I’ve won prizes at <mark class="hl">five ETHGlobal hackathons</mark>, and I’m the top outside contributor to IntentKit, with <mark class="hl">45 merged pull requests</mark>.</p>
+      <p>I speak English and Hindi.</p>
       <div class="actions"><a class="btn go" href="{href("contact/", d)}">Get in touch</a><a class="btn" href="#resume">Download resume (PDF to add)</a></div>
     </div>
     <figure class="shots">{g.lb(f"""<img src="{asset("src/assets/images/stonehenge.jpeg", d)}" alt="Ishan Lakhwani in front of the standing stones at Stonehenge, wearing a dark blazer over a cream turtleneck" width="1600" height="2000" style="border-radius:var(--r);width:100%" fetchpriority="high">""", "src/assets/images/stonehenge.jpeg", d, title="Ishan Lakhwani at Stonehenge", gallery="about")}<figcaption>At an event.</figcaption></figure>
@@ -338,7 +338,7 @@ def build(g):
     <a class="way go" href="mailto:{EMAIL}"><span>Email</span><b>{EMAIL}</b><small>Best for anything that needs a proper answer.</small></a>
     {ways}
   </div>
-  <dl class="facts"><div><dt>Based in</dt><dd>Gurugram, India</dd></div><div><dt>Time zone</dt><dd>IST, UTC+5:30</dd></div><div><dt>Works</dt><dd>Remotely</dd></div><div><dt>Languages</dt><dd>English, Hindi, Gujarati</dd></div></dl>
+  <dl class="facts"><div><dt>Based in</dt><dd>Gurugram, India</dd></div><div><dt>Time zone</dt><dd>IST, UTC+5:30</dd></div><div><dt>Works</dt><dd>Remotely</dd></div><div><dt>Languages</dt><dd>English, Hindi</dd></div></dl>
   <div class="cols">
     <section class="panel" aria-labelledby="h-good"><h2 id="h-good">Good reasons to write</h2><ul><li>You need a React Native app built or rescued.</li><li>You are shipping on Solana, especially on mobile.</li><li>You want a senior engineer who can lead a small team.</li><li>You are organising a hackathon or want a teammate for one.</li></ul></section>
     <section class="panel" aria-labelledby="h-see"><h2 id="h-see">Before you write</h2><p>The quickest way to judge the fit is the work itself.</p><div class="actions"><a class="btn go" href="{href("work/", d)}">See the work</a><a class="btn" href="{href("about/", d)}">About me</a></div></section>
@@ -457,7 +457,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
     open(os.path.join(OUT, "llms.txt"), "w").write(llms)
 
     full = [f"# Ishan Lakhwani: full site text\n\nSource: {SITE}. Generated from the same data as the pages.\n",
-            "## About\n\nI am Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. Seven years of React Native, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi. Member of Superteam. Previously at SendAI. I take an app from first commit to store release. I speak English, Hindi and Gujarati.\n",
+            "## About\n\nI’m Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. I led mobile at Jar, a savings app with more than 10 million users on iOS and Android, and I’ve shipped three apps to the Solana Seeker dApp Store.\n\nSeven years of React Native, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi. Member of Superteam, previously SendAI.\n\nBefore Jar I built the Fleek app from scratch and took it to 100K downloads. I co-founded Krane Apps and led a team of 10 shipping mobile, web and backend products for early-stage web3 and fintech startups. At SendAI I built consumer apps that put Solana and AI on a phone.\n\nThose three Seeker apps are NearMe, Luna AI and Steal a Seeker. I’ve won prizes at five ETHGlobal hackathons, and I’m the top outside contributor to IntentKit, with 45 merged pull requests.\n\nI speak English and Hindi.\n",
             "## Career\n"]
     for j in JOBS:
         full.append(f'### {j["co"]}: {j["role"]} ({j["when"]})\n\n' + "\n".join("- " + t for t in j["points"]) + "\n")
