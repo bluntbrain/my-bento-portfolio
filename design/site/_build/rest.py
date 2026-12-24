@@ -1,5 +1,5 @@
 """Home, hackathons, about, writing, article template, contact, and the SEO files."""
-import datetime, json, os, re
+import datetime, hashlib, json, os, re
 from data import *  # noqa: F403
 
 TODAY = "2026-12-10"
@@ -354,31 +354,56 @@ def build(g):
     seo_files(g)
 
 
+LASTMOD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lastmod.json")
+
+
+def lastmod_of(g, urls):
+    """The day a page's HTML last changed, not the day the site was last built.
+    Every build hashes each page and compares it with the hash recorded when
+    that page last changed: a rebuild that edits nothing keeps the old dates,
+    and an edit moves only the pages it touched."""
+    state = json.load(open(LASTMOD, encoding="utf-8")) if os.path.exists(LASTMOD) else {}
+    today = datetime.date.today().isoformat()
+    out, dirty = {}, False
+    for u in urls:
+        rel = u[len(SITE):].strip("/")
+        f = os.path.join(g.OUT, rel, "index.html") if rel else os.path.join(g.OUT, "index.html")
+        try:
+            h = hashlib.sha256(open(f, "rb").read()).hexdigest()
+        except OSError:
+            h = None
+        prev = state.get(rel)
+        date = prev["date"] if prev and prev.get("hash") == h else today
+        if prev != {"hash": h, "date": date}:
+            dirty = True
+        state[rel] = {"hash": h, "date": date}
+        out[u] = date
+    if dirty:
+        with open(LASTMOD, "w", encoding="utf-8") as f:
+            json.dump(state, f, indent=1, sort_keys=True)
+            f.write("\n")
+    return out
+
+
 def seo_files(g):
     OUT = g.OUT
     urls = [SITE + "/" + p for p in g.WRITTEN]
 
-    # redirects from the current site. GitHub Pages has no server redirects,
-    # so each old path is a tiny page: canonical + meta refresh + a link.
-    REDIRECTS = {"mobile/": "work/", "frontend/": "work/", "solana/": "work/", "ethereum/": "work/", "seeker/": "work/nearme/", "opensource/": "work/intentkit/"}
-    for old, new in REDIRECTS.items():
-        d = 1
-        os.makedirs(os.path.join(OUT, old), exist_ok=True)
-        open(os.path.join(OUT, old, "index.html"), "w").write(f'''<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Moved to /{new}</title>
-<link rel="canonical" href="{SITE}/{new}">
-<meta name="robots" content="noindex, follow">
-<meta http-equiv="refresh" content="0; url={g.href(new, d)}">
-<link rel="stylesheet" href="../site.css">
-</head>
-<body><main class="shell" style="display:block"><p>This page moved. <a href="{g.href(new, d)}" style="color:var(--tint);font-weight:600">Go to /{new}</a></p></main></body>
-</html>
-''')
+    # Old section URLs from the GitHub Pages days. Each used to be a tiny page
+    # with a meta refresh, which answers 200, so Google reads it as a soft 404
+    # and the old URL keeps the ranking instead of passing it on. Netlify can
+    # answer with a real 301, so the equity moves to the page that replaced it.
+    # The stub pages are gone from the tree; the "!" keeps the rule winning even
+    # if something ever reappears at that path.
+    REDIRECTS = [("mobile/", "work/"), ("frontend/", "work/"), ("solana/", "work/"),
+                 ("ethereum/", "work/"), ("seeker/", "work/nearme/"), ("opensource/", "work/intentkit/")]
+    red = ["# Old section URLs, answered with a real 301 so the ranking moves with them.",
+           "# Written by _build/rest.py: edit REDIRECTS there, not this file."]
+    red += [f"/{p}  /{new}  301!" for old, new in REDIRECTS for p in (old, old.rstrip("/"))]
+    open(os.path.join(OUT, "_redirects"), "w").write("\n".join(red) + "\n")
 
-    sm = "\n".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in sorted(urls, key=lambda u: (u.count("/"), u)))
+    lm = lastmod_of(g, urls)
+    sm = "\n".join(f"  <url><loc>{u}</loc><lastmod>{lm[u]}</lastmod></url>" for u in sorted(urls, key=lambda u: (u.count("/"), u)))
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
 
     def x(s):

@@ -1,0 +1,14 @@
+# Old section URLs, answered with a real 301 so the ranking moves with them.
+# Written by _build/rest.py: edit REDIRECTS there, not this file.
+/mobile/  /work/  301!
+/mobile  /work/  301!
+/frontend/  /work/  301!
+/frontend  /work/  301!
+/solana/  /work/  301!
+/solana  /work/  301!
+/ethereum/  /work/  301!
+/ethereum  /work/  301!
+/seeker/  /work/nearme/  301!
+/seeker  /work/nearme/  301!
+/opensource/  /work/intentkit/  301!
+/opensource  /work/intentkit/  301!

@@ -192,6 +192,7 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website", og
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf1f5">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
@@ -203,6 +204,11 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website", og
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@bluntbrain">
 <link rel="alternate" type="application/rss+xml" title="Ishan Lakhwani: Writing" href="{SITE}/feed.xml">
+<link rel="icon" href="{"../" * d}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{"../" * d}favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{"../" * d}favicon-16.png">
+<link rel="apple-touch-icon" href="{"../" * d}apple-touch-icon.png">
+<link rel="manifest" href="{"../" * d}site.webmanifest">
 <link rel="stylesheet" href="{"../" * d}glightbox/glightbox.min.css">
 <link rel="stylesheet" href="{"../" * d}site.css">
 <script src="{"../" * d}haptics.js" defer></script>
