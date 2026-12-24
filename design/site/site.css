@@ -511,3 +511,8 @@ details.job[open]>.jbody{animation:jobfade var(--dur) var(--ease)}
    the image escaped its 4:3 box and the caption printed over it. */
 .tile>.crop{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;border-radius:var(--r) var(--r) 0 0}
 .tile>.crop>img.strip{position:absolute;inset:0 auto auto 0;width:var(--zw);max-width:none;height:auto;aspect-ratio:auto;object-fit:fill;transform:translate(var(--zx),var(--zy))}
+
+/* Writing covers are flat #EDF1F5 panels, the same value as the page
+   background, so each cover read as empty space floating above its card. A
+   hairline gives the image area an edge so it sits on the card. */
+.posts .card .thumb{border:1px solid rgba(18,20,26,.09);border-bottom:0;background:var(--card)}
