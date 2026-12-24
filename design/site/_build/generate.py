@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from data import *  # noqa: E402,F403
 
 OUT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-PORTRAIT = "src/assets/images/newdp.png"
+PORTRAIT = "src/assets/images/newdp.webp"
 PID = SITE + "/#ishan"
 e = html.escape
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
