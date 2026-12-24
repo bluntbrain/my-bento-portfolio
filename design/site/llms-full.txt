@@ -458,7 +458,6 @@ Links: [Source on GitHub](https://github.com/bluntbrain/react-native-messenger-l
 - WizCommerce: Offline support with Realm in their React Native app. Usability up 30% on poor connections.
 - Rigi: Webinar features in the app with the Zoom API.
 - Glitter Finance: Multi-axis token charts that raised session time by 70%.
-- DxSale: Frontend for a DeFi launchpad in Next.js.
 
 ## Contact
 

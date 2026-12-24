@@ -59,7 +59,6 @@ export function SocialLinks({ variant = "pill" }: { variant?: "pill" | "row" }) 
 const REEL: { src: string; kind: "video" | "image"; alt: string }[] = [
   { src: "/videos/couple_demo.mp4", kind: "video", alt: "Coupl app demo" },
   { src: "/images/nearme1.jpeg", kind: "image", alt: "NearMe on the Seeker dApp Store" },
-  { src: "/videos/dxfun_demo.mp4", kind: "video", alt: "DxSale launchpad demo" },
   { src: "/videos/suidemo.mp4", kind: "video", alt: "SuiSage demo" },
   { src: "/images/achievements/starkhack.png", kind: "image", alt: "StarkHack win" },
   { src: "/videos/locationdemo.mp4", kind: "video", alt: "Location app demo" },
@@ -260,7 +259,6 @@ function PullQuote() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-2xl font-medium text-slate-900">
           <span>Spout</span>
           <span>SendAI</span>
-          <span>DxSale</span>
           <span>Jar</span>
           <span>Fleek</span>
         </div>

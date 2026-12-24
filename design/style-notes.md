@@ -254,20 +254,18 @@ city and year for the caption.
 - `public/images/nearme1.jpeg`, `nearme2.jpeg`
 - `public/images/talkamore/6406.png`, `6407.png`, `6408.png`
 - `public/images/achievements/ethbangkok.png`, `starkhack.png`, `superhack.png`
-- Company logos: `jarapp.png`, `sendai.png`, `kraneapps.png`, `fleek.png`, `dxsale.png`, `logos/spout-mark.svg`
+- Company logos: `jarapp.png`, `sendai.png`, `kraneapps.png`, `fleek.png`, `logos/spout-mark.svg`
 
 ## 5. Things to confirm before we build
 
 1. **Which story leads.** The resume says senior mobile engineer. The live site
    and `llms.txt` say fullstack and infrastructure. The mockups lead with mobile
    and crypto and mention infrastructure as the current role.
-2. **Krane Apps and DxSale dates.** The resume has Krane Apps from Feb 2023 to
-   Aug 2025. The live site ends Krane in Mar 2024 and lists DxSale Network as a
-   separate job from Mar 2024 to Aug 2025. The mockups follow the resume and
-   list DxSale as Krane client work.
+2. **Krane Apps dates.** The resume has Krane Apps from Feb 2023 to Aug 2025.
+   The live site ends Krane in Mar 2024. Pick one story.
 3. **Numbers that are on the site but not the resume:** NearMe 20K+ downloads,
-   10K+ merchants and 4.2 stars; Coupl 10,000+ users in two months; DxSale 500+
-   token sales. The mockups use the NearMe and Coupl figures.
+   10K+ merchants and 4.2 stars; Coupl 10,000+ users in two months. The mockups
+   use the NearMe and Coupl figures.
 4. **Talkamore.** It is a featured project on the site but not on the resume.
    The mockups include it as your own product.
 5. **Hackathon dates.** The resume has no year for Mumbai and New Delhi, and

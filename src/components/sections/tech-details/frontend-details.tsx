@@ -184,17 +184,6 @@ export function FrontendDetails({ onBack }: FrontendDetailsProps) {
 
   const experience = [
     {
-      company: "DxSale Network",
-      role: "Senior Frontend Engineer",
-      period: "March 2024 - Present",
-      achievements: [
-        "Built core frontend features for DeFi launchpad using Next.js and TailwindCSS",
-        "Improved UI performance and reduced bounce rate through optimization",
-        "Helped launch over 500 token sales, generating $100K+ in fees from $10M+ volume",
-        "Implemented SEO best practices, improving organic traffic by 3x over 6 months",
-      ],
-    },
-    {
       company: "Krane Apps",
       role: "Co-founder",
       period: "February 2023 - March 2024",

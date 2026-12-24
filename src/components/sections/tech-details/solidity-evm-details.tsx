@@ -36,13 +36,6 @@ export function SolidityEvmDetails({ onBack }: SolidityEvmDetailsProps) {
       techStack: ["React.js", "Web3.js", "Chart.js", "GraphQL"],
     },
     {
-      title: "DxSale Launchpad",
-      description:
-        "Built a comprehensive DeFi platform that streamlines token launches with integrated tools for token minting, fundraising, and liquidity locking. Features automated smart contract deployment and security measures.",
-      tags: ["DeFi", "Launchpad"],
-      techStack: ["Solidity", "Next.js", "Hardhat", "OpenZeppelin"],
-    },
-    {
       title: "Redstone Blockchain Data Explorer",
       description:
         "Web-based interface to explore and display data from the Redstone Holesky Blockchain, specifically focusing on game data. Utilizing the MUD Indexer for data retrieval, it features a PostgreSQL database for storage, a Node.js backend for data manipulation and API endpoints, and a simple frontend for user interaction.",

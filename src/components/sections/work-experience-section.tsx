@@ -64,18 +64,6 @@ const experiences: Experience[] = [
     ],
   },
   {
-    title: "Senior Frontend Engineer",
-    company: "DxSale Network",
-    logo: "/images/dxsale.png",
-    period: "Mar 2024 - Aug 2025",
-    duration: "1 yr 6 mos",
-    points: [
-      "Built the core frontend for a DeFi launchpad in Next.js and TailwindCSS",
-      "500+ token sales launched, $100K+ in fees from $10M+ of volume",
-      "Grew organic traffic 3x through SEO",
-    ],
-  },
-  {
     title: "Co-founder",
     company: "Krane Apps",
     logo: "/images/kraneapps.png",

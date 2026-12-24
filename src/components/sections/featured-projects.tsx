@@ -58,19 +58,6 @@ const PROJECTS: Project[] = [
     link: { label: "talkamore.com", href: "https://talkamore.com" },
   },
   {
-    name: "DxSale",
-    kicker: "A launchpad that moved real money",
-    description: (
-      <>
-        The frontend for a DeFi launchpad that powered <Em>500+ token launches</Em>{" "}
-        and <Em loud>$10M+ in volume</Em>, generating <Em>$100K+ in fees</Em>. Wallet
-        flows in Ethers.js and <Em>3x organic traffic</Em> from SEO.
-      </>
-    ),
-    media: [{ src: "/videos/dxfun_demo.mp4", kind: "video", alt: "DxSale launchpad demo" }],
-    link: { label: "dxsale.network", href: "https://dxsale.network" },
-  },
-  {
     name: "Coupl and SuiSage",
     kicker: "Two more React Native apps",
     description: (
