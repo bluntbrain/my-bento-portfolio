@@ -65,19 +65,32 @@ Education: B.Tech, Electronics and Communication, Nirma University, 2016 to 2020
 
 URL: https://bluntbrain.com/work/spout-finance/
 
-I lead production infrastructure for a Solana lending protocol. The protocol handles real money, so the infrastructure has to hold.
+I lead the infrastructure a Solana lending protocol runs on: five AWS accounts in one organization, a Terraform root per environment, and the audit trail, alarms and deploy path behind them. The protocol lends USDC against tokenised US stocks, so the collateral behind every loan is real shares.
 
 - Role: Infra Lead and Staff Backend Engineer
 - When: Apr 2026 to now
-- Stack: Terraform, AWS, Kubernetes, CI/CD
+- Stack: Terraform, AWS, ECS Fargate, RDS Postgres, GitHub Actions
+- Scope: 5 AWS accounts, 5 environments, eu-north-1
 - Terms: Remote contract
 
-SpoutFi is a lending protocol on Solana built around tokenised real-world assets.
+Results: 5 AWS accounts in one org; 8 KMS keys, one per data class; 0 static AWS keys in CI; 35 days point-in-time recovery on RDS.
+
+Spout is a lending protocol on Solana. People borrow USDC against tokenised US stocks at 0% interest, and lenders earn yield from a covered-call strategy rather than from borrower interest. Spout does not issue the tokens: it accepts them from approved third-party issuers, and I own the AWS foundation the whole thing runs on.
+
+The part I am closest to is the backing. Collateral that joins a pool is redeemed with its issuer for real shares, which are held in Spout's US brokerage account, and a receipt token in the pool matches them; the two are reconciled before each options cycle moves on. The receipt-mint signing key is one of the KMS keys in the estate, and the outbox rows that carry signed receipts are verified before they are processed, so a bad signature stops the flow instead of minting against nothing.
+
+Staging is deliberately cheaper than prod: a single NAT gateway and no Multi-AZ, both written down in the repo as cost debt rather than left as a surprise, and AWS Network Firewall was dropped for Route 53 DNS Firewall, endpoint policies and GuardDuty findings into Slack.
 
 What I did:
 
-- Own the cloud setup: Terraform, AWS, Fargate, RDS and Kubernetes.
-- Run CI/CD, environments and release pipelines for the engineering team.
+- Terraform with one root per environment and remote state in S3 behind a DynamoDB lock: management, staging, prod, log-archive and backup accounts in one AWS organization.
+- A VPC per environment, three tiers across three availability zones, a NAT per AZ in prod and a single one in staging, and nine interface endpoints plus two gateways so AWS API traffic never leaves the VPC.
+- RDS Postgres 16 with TLS enforced, pgaudit, 35-day point-in-time recovery, deletion protection and an auto-rotating master secret; Multi-AZ in prod.
+- Eight KMS keys, one per data class, plus an ECS permission boundary that hard-denies any key outside the project.
+- Deploys through GitHub Actions assuming a per-environment role over OIDC, with no static AWS keys, immutable ECR repositories and scan-on-push.
+- An organization CloudTrail trail, multi-region and log-file validated, delivering into object-lock buckets in a separate log-archive account, plus VPC flow logs to both CloudWatch and S3.
+- GuardDuty and AWS Config across the org, and CloudWatch alarms through SNS and a Lambda into Slack for ALB 5xx, RDS, root and KMS activity, GuardDuty findings, WAF blocks and flow-log rejects.
+- Five accounts with SCPs at the org root and IAM Identity Center for human access: five permission sets, five groups and a break-glass role.
 
 ### Jar
 
@@ -233,6 +246,27 @@ What I did:
 - Built the release pipeline.
 
 Links: [talkamore.com](https://talkamore.com)
+
+### Phantom perps clone
+
+URL: https://bluntbrain.com/work/phantom-perps/
+
+Phantom's perpetuals screen is a hard mobile UI: dense numbers, live prices, and a lot of state that has to stay in sync. I rebuilt it in React Native with Expo, wired to Hyperliquid's market data, with Privy for the wallet.
+
+- Role: Built it
+- Stack: React Native, Expo, Privy, Hyperliquid
+- Status: Open source on GitHub
+
+The app lists perps markets with volume and leverage, shows the account balance and open positions, and runs the deposit and withdraw flows.
+
+It is a rebuild of the Phantom trading interface, not a wallet: Privy handles authentication and Hyperliquid supplies the market data.
+
+What I did:
+
+- Built the market list, the position and balance views, and the deposit and withdraw flows.
+- Recorded a walkthrough of the running app, linked below.
+
+Links: [Source on GitHub](https://github.com/bluntbrain/phantom-app-perps-clone)
 
 ### Repo Rewards
 

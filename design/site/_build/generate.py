@@ -270,15 +270,39 @@ def thumb_html(p, d, lazy=True):
     return f'<div class="thumb">{label}{badge}</div>' if label else ""
 
 
+GH_ICON = ('<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 '
+           '5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52'
+           '-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59'
+           '.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82'
+           '.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 '
+           '.21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>')
+
+
+def repo_url(p):
+    """The GitHub repo behind a project, if it has one. Drives the icon on the card."""
+    for _label, url in p.get("links", []):
+        if "github.com" in url and "/pulls" not in url:
+            return url
+    return None
+
+
 def card(p, d, lazy=True):
     cls = " ".join(p["cats"])
     thumb = thumb_html(p, d, lazy)
     # No visual yet: keep the card as text only and let it size to its text, so the
     # grid does not stretch it into a block of empty card.
     cls += "" if thumb else " noimg"
-    return (f'<a class="card f {cls}" href="{href("work/" + p["slug"] + "/", d)}">{thumb}'
-            f'<div class="body"><span class="meta">{e(p["meta"])}</span><h3>{e(p["name"])}</h3><p>{e(p["line"])}</p>'
-            + (f'<span class="src">Image: {e(p["src"])}</span>' if p.get("src") and p["thumb"][0] in ("img", "phones") else "") + '</div></a>')
+    body = (f'<div class="body"><span class="meta">{e(p["meta"])}</span><h3>{e(p["name"])}</h3><p>{e(p["line"])}</p>'
+            + (f'<span class="src">Image: {e(p["src"])}</span>' if p.get("src") and p["thumb"][0] in ("img", "phones") else "") + '</div>')
+    page_url = href("work/" + p["slug"] + "/", d)
+    repo = repo_url(p)
+    if repo:
+        # Two links in one card, so the card itself cannot be the anchor: a stretched
+        # link covers it and the GitHub icon sits above that.
+        return (f'<div class="card f {cls}"><a class="cardlink" href="{page_url}"><span class="vh">{e(p["name"])}</span></a>'
+                f'{thumb}{body}'
+                f'<a class="gh" href="{repo}" aria-label="{e(p["name"])} source on GitHub" target="_blank" rel="noopener">{GH_ICON}</a></div>')
+    return f'<a class="card f {cls}" href="{page_url}">{thumb}{body}</a>' 
 
 
 def chips(items, label):
@@ -392,7 +416,7 @@ def work_index():
   <header class="hero">
     <span class="kicker">Work</span>
     <h1>Infrastructure, apps and open source</h1>
-    <p class="lede">Sixteen projects with a page each, from production infrastructure for a Solana lending protocol to a savings app with 10 million users. Filter by type.</p>
+    <p class="lede">{len(PROJECTS)} projects with a page each, from production infrastructure for a Solana lending protocol to a savings app with 10 million users. Filter by type.</p>
   </header>
   <section class="sec" aria-labelledby="h-all">
     <header><h2 id="h-all">Projects</h2><a href="{href("hackathons/", d)}">Hackathons page</a></header>
@@ -414,7 +438,7 @@ def work_index():
                {"@type": "ListItem", "position": i + 1, "name": p["name"], "url": f'{SITE}/work/{p["slug"]}/'} for i, p in enumerate(PROJECTS)]}},
           crumbs_ld(trail), ld_person()]
     page("work/", "Work: infrastructure, apps and open source | Ishan Lakhwani",
-         "Sixteen projects by Ishan Lakhwani: production infrastructure at SpoutFi on AWS, Kubernetes and Terraform, React Native apps like Jar and NearMe, five winning ETHGlobal builds, and open source work on IntentKit.", main, ld, "Work")
+         "{len(PROJECTS)} projects by Ishan Lakhwani: production infrastructure at SpoutFi on AWS, Kubernetes and Terraform, React Native apps like Jar and NearMe, five winning ETHGlobal builds, and open source work on IntentKit.", main, ld, "Work")
 
 
 def project_page(i, p):

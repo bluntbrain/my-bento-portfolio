@@ -516,3 +516,12 @@ details.job[open]>.jbody{animation:jobfade var(--dur) var(--ease)}
    background, so each cover read as empty space floating above its card. A
    hairline gives the image area an edge so it sits on the card. */
 .posts .card .thumb{border:1px solid rgba(18,20,26,.09);border-bottom:0;background:var(--card)}
+
+/* Cards that carry two links: the card links to the project page and the
+   GitHub icon links to the repo, so the card is a box with a stretched link. */
+.card{position:relative}
+.cardlink{position:absolute;inset:0;z-index:1;border-radius:var(--r)}
+.gh{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;display:grid;place-items:center;border-radius:999px;background:rgba(18,20,26,.82);color:#fff;transition:background .15s}
+.gh svg{width:17px;height:17px;fill:currentColor}
+.gh:hover,.gh:focus-visible{background:var(--tint)}
+a.card:hover{transform:scale(1.015)}

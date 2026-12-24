@@ -110,12 +110,13 @@ def build(g):
     # ---------------------------------------------------------------- home
     d = 0
     I = "public/images/"
+    S = "design/site/assets/store/"
     stories = [("Seeker", BY["nearme"]["icon"], "work/nearme/"), ("Jar", I + "jarapp.png", "work/jar/"), ("Bangkok", I + "achievements/ethbangkok.webp", "work/zk-credit-score/"),
                ("Toly", P + "toly.jpg", "about/"), ("Vitalik", P + "p6_vitalik.jpg", "about/"), ("Talkamore", I + "talkamore.png", "work/talkamore/"), ("SendAI", I + "sendai.png", "about/"), ("Writing", None, "writing/")]
     st = "".join(f'<a class="story" href="{href(p, d)}{"#in-the-room" if n in ("Toly", "Vitalik") else ""}"><i>' +
                  (f'<img src="{asset(s, d)}" alt="" width="72" height="72">' if s else f'<b>{"✎" if n == "Writing" else n[0]}</b>') + f'</i>{n}</a>' for n, s, p in stories)
     roll = "".join([
-        tile_img("work/jar/", d, "apps", I + "jardemo.webp", 2244, 1370, "Jar on Google Play", "Jar", "Mobile team lead, team of 8. Image: Google Play listing", "10M+ users", lazy=False),
+        tile_phones("work/jar/", d, "apps", [(S + "jar/shot-1.webp", 333, 592, "Jar Play Store panel: Fintech of the Year 2022"), (S + "jar/shot-2.webp", 333, 592, "Jar Play Store panel: save and get up to 20% free gold")], "Jar", "Mobile team lead, team of 8. 10M+ users.", True),
         tile_ph("about/", d, "people", "On stage or giving a demo · 4:5", "4/5"),
         tile_phones("work/nearme/", d, "apps", BY["nearme"]["thumb"][1], "NearMe", "4.3 stars, 2,287 reviews. Solana dApp Store, 2025."),
         g.photo_tile(PHOTOS[0], d),

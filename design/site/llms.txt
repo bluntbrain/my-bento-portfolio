@@ -31,6 +31,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 - [Luna AI](https://bluntbrain.com/work/luna/): An AI companion with voice, a video avatar and SOL payments.
 - [Steal a Seeker](https://bluntbrain.com/work/steal-a-seeker/): A stealth game: sneak past guards, take the phone, escape.
 - [Talkamore](https://bluntbrain.com/work/talkamore/): An AI journal with memory.
+- [Phantom perps clone](https://bluntbrain.com/work/phantom-perps/): A React Native rebuild of Phantom's perpetuals trading screen, on Hyperliquid.
 
 ## Hackathon builds
 
@@ -45,7 +46,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 - [IntentKit](https://bluntbrain.com/work/intentkit/): 45 merged pull requests. Top outside contributor.
 - [Helius Odometer](https://bluntbrain.com/work/helius-odometer/): A pay-per-call Solana RPC gateway.
 - [React Messenger Library](https://bluntbrain.com/work/react-messenger-library/): Real-time chat on a map, as a drop-in React Native SDK.
-- [SpoutFi](https://bluntbrain.com/work/spout-finance/): Production infrastructure for a Solana lending protocol.
+- [SpoutFi](https://bluntbrain.com/work/spout-finance/): The AWS foundation under a Solana lending protocol: five accounts, one Terraform root per environment.
 
 ## Writing
 
