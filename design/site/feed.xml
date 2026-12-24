@@ -7,6 +7,13 @@
     <description>Posts by Ishan Lakhwani on Solana, React Native, open source and infrastructure.</description>
     <language>en</language>
     <item>
+      <title>EBS vs EFS: how to choose block or file storage on AWS</title>
+      <link>https://bluntbrain.com/writing/ebs-vs-efs/</link>
+      <guid isPermaLink="true">https://bluntbrain.com/writing/ebs-vs-efs/</guid>
+      <description>EBS gives one instance a fast block device. EFS gives many a shared file system. The three questions that decide it, and the failure each one causes.</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>Why your Solana RPC bill is a design problem</title>
       <link>https://bluntbrain.com/writing/solana-rpc-cost-design-problem/</link>
       <guid isPermaLink="true">https://bluntbrain.com/writing/solana-rpc-cost-design-problem/</guid>
