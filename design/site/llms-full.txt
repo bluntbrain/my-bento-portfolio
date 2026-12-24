@@ -4,9 +4,9 @@ Source: https://bluntbrain.com. Generated from the same data as the pages.
 
 ## About
 
-I’m Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. I led mobile at Jar, a savings app with more than 10 million users on iOS and Android, and I’ve shipped three apps to the Solana Seeker dApp Store.
+I’m Ishan Lakhwani, an infrastructure and backend engineer in Gurugram, India, working remotely. I run production infrastructure for a Solana lending protocol, and before that I led mobile at Jar, a savings app with more than 10 million users on iOS and Android, and I’ve shipped three apps to the Solana Seeker dApp Store.
 
-Seven years of React Native, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi. Member of Superteam, previously SendAI.
+Seven years of production software, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi, where I own the cloud: Terraform, AWS, Kubernetes and the release pipeline. Member of Superteam, previously SendAI.
 
 Before Jar I built the Fleek app from scratch and took it to 100K downloads. I co-founded Krane Apps and led a team of 10 shipping mobile, web and backend products for early-stage web3 and fintech startups. At SendAI I built consumer apps that put Solana and AI on a phone.
 
@@ -54,12 +54,30 @@ Education: B.Tech, Electronics and Communication, Nirma University, 2016 to 2020
 
 ## Stack
 
-- Mobile: React Native, Android (Java), iOS (Swift), Redux, CodePush, Realm, Mapbox, Jest, Offline-first design
-- Web and languages: TypeScript, JavaScript, React, Next.js, Node.js, Nest.js, Go, Rust, Python
+- Infrastructure: Terraform, AWS, Kubernetes, Docker, Fargate, RDS, GitHub Actions, CI/CD, Environments and releases
+- Backend and languages: Go, Rust, TypeScript, Node.js, Nest.js, Python, JavaScript, React, Next.js
 - Blockchain: Solana, Anchor, Wallet and dApp integrations, Ethereum and EVM, Ethers.js, Web3.js, Solidity
-- Delivery: Terraform, AWS, Kubernetes, Docker, GitHub Actions, CI/CD, Code review, Team leadership
+- Mobile: React Native, Android (Java), iOS (Swift), Redux, CodePush, Realm, Mapbox, Jest, Offline-first design
 
 ## Projects
+
+### SpoutFi
+
+URL: https://bluntbrain.com/work/spout-finance/
+
+I lead production infrastructure for a Solana lending protocol. The protocol handles real money, so the infrastructure has to hold.
+
+- Role: Infra Lead and Staff Backend Engineer
+- When: Apr 2026 to now
+- Stack: Terraform, AWS, Kubernetes, CI/CD
+- Terms: Remote contract
+
+SpoutFi is a lending protocol on Solana built around tokenised real-world assets.
+
+What I did:
+
+- Own the cloud setup: Terraform, AWS, Fargate, RDS and Kubernetes.
+- Run CI/CD, environments and release pipelines for the engineering team.
 
 ### Jar
 
@@ -215,24 +233,6 @@ What I did:
 - Built the release pipeline.
 
 Links: [talkamore.com](https://talkamore.com)
-
-### SpoutFi
-
-URL: https://bluntbrain.com/work/spout-finance/
-
-I lead production infrastructure for a Solana lending protocol. The protocol handles real money, so the infrastructure has to hold.
-
-- Role: Infra Lead and Staff Backend Engineer
-- When: Apr 2026 to now
-- Stack: Terraform, AWS, Kubernetes, CI/CD
-- Terms: Remote contract
-
-SpoutFi is a lending protocol on Solana built around tokenised real-world assets.
-
-What I did:
-
-- Own the cloud setup: Terraform, AWS, Fargate, RDS and Kubernetes.
-- Run CI/CD, environments and release pipelines for the engineering team.
 
 ### Repo Rewards
 

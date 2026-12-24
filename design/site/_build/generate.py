@@ -100,13 +100,13 @@ def ld_person(full=False):
     if full:
         p.update({
             "alternateName": "bluntbrain", "jobTitle": "Infra Lead and Staff Backend Engineer",
-            "description": ROLE + ". Mobile engineer and crypto builder. Led mobile at Jar (10M+ users), prizes at five ETHGlobal hackathons, three apps live on the Solana Seeker dApp Store.",
+            "description": ROLE + ". Infrastructure and backend engineer: Terraform, AWS and Kubernetes for a Solana lending protocol. Seven years of production software, including leading mobile at Jar (10M+ users) and three apps live on the Solana Seeker dApp Store.",
             "image": SITE + "/images/ishan-lakhwani.jpg", "email": "mailto:" + EMAIL,
             "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN"},
             "worksFor": {"@type": "Organization", "name": "SpoutFi", "sameAs": "https://x.com/SpoutFi"},
             "memberOf": {"@type": "Organization", "name": "Superteam", "sameAs": "https://x.com/superteam"},
             "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nirma University"},
-            "knowsAbout": ["React Native", "TypeScript", "iOS", "Android", "Solana", "Anchor", "Solidity", "Terraform", "AWS", "Kubernetes"],
+            "knowsAbout": ["Terraform", "AWS", "Kubernetes", "Docker", "CI/CD", "Go", "Rust", "TypeScript", "React Native", "iOS", "Android", "Solana", "Anchor", "Solidity"],
             "knowsLanguage": ["en", "hi"],
             "sameAs": list(SOCIAL.values()),
         })
@@ -231,7 +231,7 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website", og
 # ------------------------------------------------------------------ parts
 # Store listing strips: on phones only the first screenshot is shown.
 # file name -> (image width as % of the box, x shift, y shift as % of the image)
-STRIP_CROP = {"jardemo.png": (833, -4.5, -59.5), "coupldemo.png": (833, -3.1, -56.6)}
+STRIP_CROP = {"jardemo.webp": (833, -4.5, -59.5), "coupldemo.webp": (833, -3.1, -56.6)}
 
 
 def strip_attrs(src):
@@ -391,8 +391,8 @@ def work_index():
     main = f'''  {crumbs_html(trail, d)}
   <header class="hero">
     <span class="kicker">Work</span>
-    <h1>Apps, hackathon builds and open source</h1>
-    <p class="lede">Sixteen projects with a page each, from a savings app with 10 million users to a talking desk robot. Filter by type.</p>
+    <h1>Infrastructure, apps and open source</h1>
+    <p class="lede">Sixteen projects with a page each, from production infrastructure for a Solana lending protocol to a savings app with 10 million users. Filter by type.</p>
   </header>
   <section class="sec" aria-labelledby="h-all">
     <header><h2 id="h-all">Projects</h2><a href="{href("hackathons/", d)}">Hackathons page</a></header>
@@ -413,8 +413,8 @@ def work_index():
            "mainEntity": {"@type": "ItemList", "numberOfItems": len(PROJECTS), "itemListElement": [
                {"@type": "ListItem", "position": i + 1, "name": p["name"], "url": f'{SITE}/work/{p["slug"]}/'} for i, p in enumerate(PROJECTS)]}},
           crumbs_ld(trail), ld_person()]
-    page("work/", "Work: apps, hackathon builds and open source | Ishan Lakhwani",
-         "Sixteen projects by Ishan Lakhwani: React Native apps like Jar and NearMe, five winning ETHGlobal builds, and open source work on IntentKit.", main, ld, "Work")
+    page("work/", "Work: infrastructure, apps and open source | Ishan Lakhwani",
+         "Sixteen projects by Ishan Lakhwani: production infrastructure at SpoutFi on AWS, Kubernetes and Terraform, React Native apps like Jar and NearMe, five winning ETHGlobal builds, and open source work on IntentKit.", main, ld, "Work")
 
 
 def project_page(i, p):

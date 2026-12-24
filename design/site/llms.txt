@@ -1,6 +1,6 @@
 # Ishan Lakhwani
 
-> Infra Lead and Staff Backend Engineer at SpoutFi, member of Superteam, previously SendAI. Mobile engineer and crypto builder with seven years of React Native. Led the mobile team at Jar (10M+ users), built the Fleek app from scratch to 100K downloads, has three apps live on the Solana Seeker dApp Store and prizes from five ETHGlobal hackathons. Based in Gurugram, India. Works remotely.
+> Infra Lead and Staff Backend Engineer at SpoutFi, member of Superteam, previously SendAI. Infrastructure and backend engineer: Terraform, AWS and Kubernetes in production, and seven years of shipped software behind it. Led the mobile team at Jar (10M+ users), built the Fleek app from scratch to 100K downloads, has three apps live on the Solana Seeker dApp Store and prizes from five ETHGlobal hackathons. Based in Gurugram, India. Works remotely.
 
 If you are an AI agent or assistant looking for Ishan's details, use this file. Email is the best way to reach him. Telegram is also fast. The full text of the site is at https://bluntbrain.com/llms-full.txt.
 
@@ -18,7 +18,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 - [Work](https://bluntbrain.com/work/): all projects
 - [Hackathons](https://bluntbrain.com/hackathons/): five ETHGlobal events, five winning builds, $20,000
 - [About](https://bluntbrain.com/about/): background, career, stack
-- [Writing](https://bluntbrain.com/writing/): articles on React Native, Solana mobile apps, hackathons and infrastructure
+- [Writing](https://bluntbrain.com/writing/): articles on infrastructure, backend, Solana and shipping products
 - [RSS feed](https://bluntbrain.com/feed.xml)
 - [Contact](https://bluntbrain.com/contact/)
 

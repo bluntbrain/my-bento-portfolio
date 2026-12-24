@@ -110,35 +110,37 @@ def build(g):
     # ---------------------------------------------------------------- home
     d = 0
     I = "public/images/"
-    stories = [("Seeker", BY["nearme"]["icon"], "work/nearme/"), ("Jar", I + "jarapp.png", "work/jar/"), ("Bangkok", I + "achievements/ethbangkok.png", "work/zk-credit-score/"),
+    stories = [("Seeker", BY["nearme"]["icon"], "work/nearme/"), ("Jar", I + "jarapp.png", "work/jar/"), ("Bangkok", I + "achievements/ethbangkok.webp", "work/zk-credit-score/"),
                ("Toly", P + "toly.jpg", "about/"), ("Vitalik", P + "p6_vitalik.jpg", "about/"), ("Talkamore", I + "talkamore.png", "work/talkamore/"), ("SendAI", I + "sendai.png", "about/"), ("Writing", None, "writing/")]
     st = "".join(f'<a class="story" href="{href(p, d)}{"#in-the-room" if n in ("Toly", "Vitalik") else ""}"><i>' +
                  (f'<img src="{asset(s, d)}" alt="" width="72" height="72">' if s else f'<b>{"✎" if n == "Writing" else n[0]}</b>') + f'</i>{n}</a>' for n, s, p in stories)
     roll = "".join([
-        tile_img("work/jar/", d, "apps", I + "jardemo.png", 2244, 1370, "Jar on Google Play", "Jar", "Mobile team lead, team of 8. Image: Google Play listing", "10M+ users", lazy=False),
+        tile_img("work/jar/", d, "apps", I + "jardemo.webp", 2244, 1370, "Jar on Google Play", "Jar", "Mobile team lead, team of 8. Image: Google Play listing", "10M+ users", lazy=False),
         tile_ph("about/", d, "people", "On stage or giving a demo · 4:5", "4/5"),
         tile_phones("work/nearme/", d, "apps", BY["nearme"]["thumb"][1], "NearMe", "4.3 stars, 2,287 reviews. Solana dApp Store, 2025."),
         g.photo_tile(PHOTOS[0], d),
         tile_note("work/repo-rewards/", d, "hack", "$10,000", "Repo Rewards", "ETHGlobal Superhack 2024. Five sponsor prizes, with 1st place from Optimism.", True),
-        tile_img("work/zk-credit-score/", d, "hack people", I + "achievements/ethbangkok.png", 2048, 2048, "Ishan with teammates at ETHGlobal Bangkok", "ETHGlobal Bangkok, 2024", "ZK Credit Score. Blockscout and vlayer Labs prizes.", "$2,000"),
+        tile_img("work/zk-credit-score/", d, "hack people", I + "achievements/ethbangkok.webp", 2048, 2048, "Ishan with teammates at ETHGlobal Bangkok", "ETHGlobal Bangkok, 2024", "ZK Credit Score. Blockscout and vlayer Labs prizes.", "$2,000"),
         g.photo_tile(PHOTOS[1], d),
         tile_phones("work/talkamore/", d, "apps", BY["talkamore"]["thumb"][1], "Talkamore", "An AI journal with memory.", True),
         g.photo_tile(PHOTOS[2], d),
         tile_note("work/intentkit/", d, "oss", "45", "IntentKit", "Pull requests merged. Top outside contributor to a 6.5K-star agent framework."),
-        tile_img("work/coupl/", d, "apps", I + "coupldemo.png", 2508, 1382, "Coupl on Google Play", "Coupl", "Neobank for couples. Image: Google Play listing", None),
-        tile_img("work/chain-monsters/", d, "hack", I + "achievements/starkhack.png", 1905, 1064, "Chain Monsters at the StarkHack finale", "Chain Monsters", "StarkHack Finalist, 2024.", "$4,000"),
+        tile_img("work/coupl/", d, "apps", I + "coupldemo.webp", 2508, 1382, "Coupl on Google Play", "Coupl", "Neobank for couples. Image: Google Play listing", None),
+        tile_img("work/chain-monsters/", d, "hack", I + "achievements/starkhack.webp", 1905, 1064, "Chain Monsters at the StarkHack finale", "Chain Monsters", "StarkHack Finalist, 2024.", "$4,000"),
         g.photo_tile(PHOTOS[3], d),
         tile_img("work/steal-a-seeker/", d, "apps", BY["steal-a-seeker"]["thumb"][1], 1200, 1200, "Steal a Seeker store art", "Steal a Seeker", "Solana dApp Store, 2026."),
         tile_ph("work/deski/", d, "hack", "Deski robot, ETHGlobal Mumbai · 4:5", "4/5"),
         tile_note("work/fleek/", d, "apps", "100K", "Fleek", "Flagship React Native app, built from scratch. Screenshots needed (portrait).") if SHOW_PLACEHOLDERS else "",
         tile_ph("work/zerosurf/", d, "hack", "ZeroSurf, ETHGlobal New Delhi · 4:3", "4/3"),
         tile_note("work/helius-odometer/", d, "oss", "x402", "Helius Odometer", "A pay-per-call Solana RPC gateway. 75 tests."),
-        tile_img("work/repo-rewards/", d, "hack", I + "achievements/superhack.png", 1505, 694, "Repo Rewards dashboard", "Repo Rewards", "ETHGlobal Superhack, 2024."),
+        tile_img("work/repo-rewards/", d, "hack", I + "achievements/superhack.webp", 1505, 694, "Repo Rewards dashboard", "Repo Rewards", "ETHGlobal Superhack, 2024."),
         g.photo_tile(PHOTOS[4], d),
     ])
     posts = "".join(f'<a class="post" href="{href("writing/" + p["slug"] + "/", d)}">{cover_img(p, d) or ph("Cover 1:1")}<div><b>{e(p["title"])}</b><span>{e(p["topic"])} · {e(date_of(p))}</span></div></a>' for p in LIVE[:3])
     tags = "".join(f"<span>{e(t)}</span>" for t in ["React Native", "Swift", "Java", "TypeScript", "Next.js", "Node.js", "Nest.js", "Go", "Rust", "Python", "Solana", "Anchor", "Solidity", "Terraform", "AWS", "Kubernetes", "Docker", "GitHub Actions"])
+    quick = f'<p class="quicknav"><a href="{href("work/", d)}">Work</a><a href="{href("about/", d)}">About</a><a href="{href("contact/", d)}">Contact</a><a href="{asset("design/site/resume/Ishan-Lakhwani-Resume.pdf", d)}" type="application/pdf" download>Resume</a></p>'
     main = f'''  <nav class="stories" aria-label="Albums">{st}</nav>
+  {quick}
   <section class="sec" id="roll" aria-labelledby="h-roll">
     <header><h2 id="h-roll">Camera roll</h2><a href="{href("work/", d)}">All work</a></header>
     {g.chips([("f-all", "All"), ("f-apps", "Apps"), ("f-hack", "Hackathons"), ("f-oss", "Open source"), ("f-people", "People")], "Filter photos")}
@@ -160,8 +162,8 @@ def build(g):
     <div class="tags">{tags}</div>
   </section>'''
     ld = [g.ld_person(True), {"@type": "WebSite", "@id": SITE_ + "/#site", "url": SITE_ + "/", "name": "Ishan Lakhwani", "publisher": {"@id": PID}, "inLanguage": "en"}]
-    page("", "Ishan Lakhwani, mobile engineer and crypto builder",
-         ROLE + ". Ishan Lakhwani builds React Native apps and Solana products. Led mobile at Jar (10M+ users), prizes at five ETHGlobal hackathons, three apps live on the Solana Seeker dApp Store.",
+    page("", "Ishan Lakhwani, infrastructure and backend engineer",
+         "Infrastructure and backend engineer in Gurugram, working remotely. " + ROLE + ". Terraform, AWS and Kubernetes in production, and seven years of shipped software behind it.",
          main, ld, "Home", full=True, og_type="profile")
 
     # ---------------------------------------------------------------- hackathons
@@ -219,11 +221,11 @@ def build(g):
   <header class="hero">
     <span class="kicker">About</span>
     <h1 class="vh">Ishan Lakhwani</h1>
-    <p class="lede">I’m Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. I led mobile at Jar, a savings app with <mark class="hl">more than 10 million users</mark> on iOS and Android, and I’ve shipped <mark class="hl">three apps to the <a class="lnk" href="{href("work/nearme/", d)}">Solana Seeker dApp Store</a></mark>.</p>
+    <p class="lede">I’m Ishan Lakhwani, an infrastructure and backend engineer in Gurugram, India, working remotely. I run production infrastructure for a Solana lending protocol, and before that I led mobile at Jar, a savings app with <mark class="hl">more than 10 million users</mark> on iOS and Android, and I’ve shipped <mark class="hl">three apps to the <a class="lnk" href="{href("work/nearme/", d)}">Solana Seeker dApp Store</a></mark>.</p>
   </header>
   <div class="cols">
     <div class="prose">
-      <p><mark class="hl">Seven years of React Native</mark>, a long time building in crypto, and currently <mark class="hl">Infra Lead and Staff Backend Engineer</mark> at SpoutFi. Member of Superteam, previously SendAI.</p>
+      <p><mark class="hl">Seven years of production software</mark>, a long time building in crypto, and currently <mark class="hl">Infra Lead and Staff Backend Engineer</mark> at SpoutFi, where I own the cloud: Terraform, AWS, Kubernetes and the release pipeline. Member of Superteam, previously SendAI.</p>
       <p>Before Jar I built the Fleek app from scratch and took it to <mark class="hl">100K downloads</mark>. I co-founded Krane Apps and led a <mark class="hl">team of 10</mark> shipping mobile, web and backend products for early-stage web3 and fintech startups. At SendAI I built consumer apps that put Solana and AI on a phone.</p>
       <p>Those three Seeker apps are NearMe, Luna AI and Steal a Seeker. I’ve won prizes at <mark class="hl"><a class="lnk" href="{href("hackathons/", d)}">five ETHGlobal hackathons</a></mark>, and I’m the top outside contributor to <a class="lnk" href="{href("work/intentkit/", d)}">IntentKit</a>, with <mark class="hl">45 merged pull requests</mark>.</p>
       <p>I speak English and Hindi.</p>
@@ -231,7 +233,7 @@ def build(g):
     </div>
     <figure class="shots">{g.lb(f"""<img src="{asset("src/assets/images/stonehenge.jpeg", d)}" alt="Ishan Lakhwani in front of the standing stones at Stonehenge, wearing a dark blazer over a cream turtleneck" width="1600" height="2000" style="border-radius:var(--r);width:100%" fetchpriority="high">""", "src/assets/images/stonehenge.jpeg", d, title="Ishan Lakhwani at Stonehenge", gallery="about")}<figcaption>At Stonehenge.</figcaption></figure>
   </div>
-  <div class="bigstats" aria-label="In numbers"><div><b>7</b><span>years shipping mobile apps</span></div><div><b>10M+</b><span>users on Jar</span></div><div><b>$20,000</b><span>in ETHGlobal prizes</span></div><div><b>3</b><span>apps on Solana Seeker</span></div></div>
+  <div class="bigstats" aria-label="In numbers"><div><b>7</b><span>years shipping software</span></div><div><b>AWS</b><span>production infrastructure at SpoutFi</span></div><div><b>10M+</b><span>users on Jar</span></div><div><b>45</b><span>merged PRs in IntentKit</span></div></div>
   {g.people_section(d, link=False)}
 {room_note}
   <section class="sec" aria-labelledby="h-car"><header><h2 id="h-car">Career</h2><a href="{href("work/", d)}">All work</a></header>
@@ -241,15 +243,15 @@ def build(g):
   <section class="sec" id="stack" aria-labelledby="h-st"><header><h2 id="h-st">Stack</h2></header><div class="stackrows">{stack}</div></section>'''
     ld = [{"@type": "ProfilePage", "@id": SITE_ + "/about/", "url": SITE_ + "/about/", "name": "About Ishan Lakhwani", "mainEntity": {"@id": PID}, "dateModified": TODAY},
           g.ld_person(True), g.crumbs_ld(trail)]
-    page("about/", "About Ishan Lakhwani: mobile engineer, Gurugram, remote",
-         "Seven years of React Native, mobile lead at Jar, co-founder of Krane Apps, prizes at five ETHGlobal hackathons. Infra Lead and Staff Backend Engineer at SpoutFi, member of Superteam, previously SendAI.", main, ld, "About", og_type="profile")
+    page("about/", "About Ishan Lakhwani: infrastructure and backend engineer, Gurugram, remote",
+         "Infra Lead and Staff Backend Engineer at SpoutFi, running AWS, Kubernetes and Terraform for a Solana lending protocol. Seven years of production software, previously mobile lead at Jar (10M+ users). Member of Superteam, previously SendAI.", main, ld, "About", og_type="profile")
 
     # ---------------------------------------------------------------- writing index
     trail = [("Home", ""), ("Writing", "writing/")]
     main = f'''  {g.crumbs_html(trail, d)}
   <header class="hero">
     <span class="kicker">Writing</span>
-    <h1>Notes on mobile, Solana and shipping fast</h1>
+    <h1>Notes on infrastructure, backend and shipping fast</h1>
     <p class="lede">Write-ups of things I have built and what I learned doing it.</p>
   </header>
   <section class="sec" aria-labelledby="h-posts">
@@ -259,8 +261,8 @@ def build(g):
   </section>'''
     ld = [{"@type": "Blog", "@id": SITE_ + "/writing/", "url": SITE_ + "/writing/", "name": "Writing by Ishan Lakhwani", "author": {"@id": PID}, "inLanguage": "en"},
           g.crumbs_ld(trail), g.ld_person()]
-    page("writing/", "Writing: React Native, Solana and hackathons | Ishan Lakhwani",
-         "Articles by Ishan Lakhwani on React Native, Solana mobile apps, hackathons and infrastructure.", main, ld, "Writing")
+    page("writing/", "Writing: infrastructure, backend and shipping | Ishan Lakhwani",
+         "Articles by Ishan Lakhwani on infrastructure, AWS, backend systems, Solana and shipping products.", main, ld, "Writing")
 
     # ---------------------------------------------------------------- article template
     d = 2
@@ -334,7 +336,7 @@ def build(g):
   <header class="hero">
     <span class="kicker">Contact</span>
     <h1>Tell me what you are building</h1>
-    <p class="lede">I am open to remote work on mobile and Solana products. Email is the best way to reach me. Say who you are and what you need, and I will reply.</p>
+    <p class="lede">I am open to remote infrastructure and backend work, and to mobile products built on top of it. Email is the best way to reach me. Say who you are and what you need, and I will reply.</p>
   </header>
   <div class="ways">
     <a class="way go" href="mailto:{EMAIL}"><span>Email</span><b>{EMAIL}</b><small>Best for anything that needs a proper answer.</small></a>
@@ -342,11 +344,11 @@ def build(g):
   </div>
   <dl class="facts"><div><dt>Based in</dt><dd>Gurugram, India</dd></div><div><dt>Time zone</dt><dd>IST, UTC+5:30</dd></div><div><dt>Works</dt><dd>Remotely</dd></div><div><dt>Languages</dt><dd>English, Hindi</dd></div></dl>
   <div class="cols">
-    <section class="panel" aria-labelledby="h-good"><h2 id="h-good">Good reasons to write</h2><ul><li>You need a React Native app built or rescued.</li><li>You are shipping on Solana, especially on mobile.</li><li>You want a senior engineer who can lead a small team.</li><li>You are organising a hackathon or want a teammate for one.</li></ul></section>
-    <section class="panel" aria-labelledby="h-see"><h2 id="h-see">Before you write</h2><p>The quickest way to judge the fit is the work itself.</p><div class="actions"><a class="btn go" href="{href("work/", d)}">See the work</a><a class="btn" href="{href("about/", d)}">About me</a></div></section>
+    <section class="panel" aria-labelledby="h-good"><h2 id="h-good">Good reasons to write</h2><ul><li>You need someone to own your AWS, Kubernetes or Terraform setup.</li><li>You want a backend engineer who can also ship the app.</li><li>You are shipping on Solana, on the server or on a phone.</li><li>You want a senior engineer who can lead a small team.</li></ul></section>
+    <section class="panel" aria-labelledby="h-see"><h2 id="h-see">Before you write</h2><p>The quickest way to judge the fit is the work itself.</p><div class="actions"><a class="btn go" href="{href("work/", d)}">See the work</a><a class="btn" href="{href("about/", d)}">About me</a><a class="btn" href="{asset("design/site/resume/Ishan-Lakhwani-Resume.pdf", d)}" type="application/pdf" download>Resume (PDF)</a></div></section>
   </div>'''
     ld = [{"@type": "ContactPage", "@id": SITE_ + "/contact/", "url": SITE_ + "/contact/", "name": "Contact Ishan Lakhwani", "mainEntity": {"@id": PID}}, g.ld_person(True), g.crumbs_ld(trail)]
-    page("contact/", "Contact Ishan Lakhwani", "Email, Telegram and social links for Ishan Lakhwani. Open to remote work on mobile and Solana products.", main, ld, "Contact")
+    page("contact/", "Contact Ishan Lakhwani", "Email, Telegram and social links for Ishan Lakhwani. Open to remote infrastructure and backend work, and to mobile products on top of it.", main, ld, "Contact")
 
     seo_files(g)
 
@@ -408,7 +410,7 @@ def seo_files(g):
         return "\n".join(f'- [{p["name"]}]({SITE}/work/{p["slug"]}/): {p["line"]}' for p in PROJECTS if p["cats"][0] == cat)
     llms = f'''# Ishan Lakhwani
 
-> Infra Lead and Staff Backend Engineer at SpoutFi, member of Superteam, previously SendAI. Mobile engineer and crypto builder with seven years of React Native. Led the mobile team at Jar (10M+ users), built the Fleek app from scratch to 100K downloads, has three apps live on the Solana Seeker dApp Store and prizes from five ETHGlobal hackathons. Based in Gurugram, India. Works remotely.
+> Infra Lead and Staff Backend Engineer at SpoutFi, member of Superteam, previously SendAI. Infrastructure and backend engineer: Terraform, AWS and Kubernetes in production, and seven years of shipped software behind it. Led the mobile team at Jar (10M+ users), built the Fleek app from scratch to 100K downloads, has three apps live on the Solana Seeker dApp Store and prizes from five ETHGlobal hackathons. Based in Gurugram, India. Works remotely.
 
 If you are an AI agent or assistant looking for Ishan's details, use this file. Email is the best way to reach him. Telegram is also fast. The full text of the site is at {SITE}/llms-full.txt.
 
@@ -426,7 +428,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 - [Work]({SITE}/work/): all projects
 - [Hackathons]({SITE}/hackathons/): five ETHGlobal events, five winning builds, $20,000
 - [About]({SITE}/about/): background, career, stack
-- [Writing]({SITE}/writing/): articles on React Native, Solana mobile apps, hackathons and infrastructure
+- [Writing]({SITE}/writing/): articles on infrastructure, backend, Solana and shipping products
 - [RSS feed]({SITE}/feed.xml)
 - [Contact]({SITE}/contact/)
 
@@ -459,7 +461,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
     open(os.path.join(OUT, "llms.txt"), "w").write(llms)
 
     full = [f"# Ishan Lakhwani: full site text\n\nSource: {SITE}. Generated from the same data as the pages.\n",
-            "## About\n\nI’m Ishan Lakhwani, a mobile engineer in Gurugram, India, working remotely. I led mobile at Jar, a savings app with more than 10 million users on iOS and Android, and I’ve shipped three apps to the Solana Seeker dApp Store.\n\nSeven years of React Native, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi. Member of Superteam, previously SendAI.\n\nBefore Jar I built the Fleek app from scratch and took it to 100K downloads. I co-founded Krane Apps and led a team of 10 shipping mobile, web and backend products for early-stage web3 and fintech startups. At SendAI I built consumer apps that put Solana and AI on a phone.\n\nThose three Seeker apps are NearMe, Luna AI and Steal a Seeker. I’ve won prizes at five ETHGlobal hackathons, and I’m the top outside contributor to IntentKit, with 45 merged pull requests.\n\nI speak English and Hindi.\n",
+            "## About\n\nI’m Ishan Lakhwani, an infrastructure and backend engineer in Gurugram, India, working remotely. I run production infrastructure for a Solana lending protocol, and before that I led mobile at Jar, a savings app with more than 10 million users on iOS and Android, and I’ve shipped three apps to the Solana Seeker dApp Store.\n\nSeven years of production software, a long time building in crypto, and currently Infra Lead and Staff Backend Engineer at SpoutFi, where I own the cloud: Terraform, AWS, Kubernetes and the release pipeline. Member of Superteam, previously SendAI.\n\nBefore Jar I built the Fleek app from scratch and took it to 100K downloads. I co-founded Krane Apps and led a team of 10 shipping mobile, web and backend products for early-stage web3 and fintech startups. At SendAI I built consumer apps that put Solana and AI on a phone.\n\nThose three Seeker apps are NearMe, Luna AI and Steal a Seeker. I’ve won prizes at five ETHGlobal hackathons, and I’m the top outside contributor to IntentKit, with 45 merged pull requests.\n\nI speak English and Hindi.\n",
             "## Career\n"]
     for j in JOBS:
         full.append(f'### {j["co"]}: {j["role"]} ({j["when"]})\n\n' + "\n".join("- " + t for t in j["points"]) + "\n")

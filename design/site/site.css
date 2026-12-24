@@ -499,3 +499,15 @@ details.job[open]>.jbody{animation:jobfade var(--dur) var(--ease)}
 .btn.copy.copied .ic-copy{display:none}
 .mailalt{grid-column:span 2;text-align:center;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:2px;padding:2px 0 0;transition:color var(--dur) var(--ease)}
 .mailalt:hover{color:var(--ink)}
+
+/* Home: plain text links under the album bubbles, so Work, About and Contact
+   are reachable on the first screen instead of only in the footer. */
+.quicknav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:2px 0 0;font-size:14px;font-weight:600}
+.quicknav a{color:var(--tint)}
+.quicknav a:hover{text-decoration:underline}
+@media(max-width:640px){.quicknav{margin-top:10px;font-size:13.5px;gap:4px 14px}}
+
+/* Store-listing strips: the desktop grid had no rule for the crop wrapper, so
+   the image escaped its 4:3 box and the caption printed over it. */
+.tile>.crop{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;border-radius:var(--r) var(--r) 0 0}
+.tile>.crop>img.strip{position:absolute;inset:0 auto auto 0;width:var(--zw);max-width:none;height:auto;aspect-ratio:auto;object-fit:fill;transform:translate(var(--zx),var(--zy))}

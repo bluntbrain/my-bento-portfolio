@@ -12,10 +12,10 @@ SOCIAL = {
     "X": "https://x.com/bluntbrain",
     "LinkedIn": "https://linkedin.com/in/ishanl",
 }
-TAGLINE = "Mobile engineer and crypto builder"
-BIO = "Mobile engineer and crypto builder. React Native, Solana, and the infrastructure under both."
+TAGLINE = "Infrastructure and backend engineer"
+BIO = "Infrastructure and backend engineer. AWS, Kubernetes, and the systems underneath the apps."
 
-STATS = [("10M+", "users at Jar"), ("$20K", "hackathon prizes"), ("100K", "Fleek downloads"), ("45", "IntentKit PRs")]
+STATS = [("7 yrs", "production software"), ("10M+", "users at Jar"), ("45", "IntentKit PRs"), ("3", "apps on Seeker")]
 
 # ---------------------------------------------------------------- people
 # "In the room". One entry per person. Leave photo as None until the file
@@ -95,10 +95,10 @@ EARLIER = "System Engineer at Infosys, and internships at Perpule and Snaxsmart.
 EDUCATION = "B.Tech, Electronics and Communication, Nirma University, 2016 to 2020."
 
 STACK = [
-    ("Mobile", ["React Native", "Android (Java)", "iOS (Swift)", "Redux", "CodePush", "Realm", "Mapbox", "Jest", "Offline-first design"]),
-    ("Web and languages", ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Nest.js", "Go", "Rust", "Python"]),
+    ("Infrastructure", ["Terraform", "AWS", "Kubernetes", "Docker", "Fargate", "RDS", "GitHub Actions", "CI/CD", "Environments and releases"]),
+    ("Backend and languages", ["Go", "Rust", "TypeScript", "Node.js", "Nest.js", "Python", "JavaScript", "React", "Next.js"]),
     ("Blockchain", ["Solana", "Anchor", "Wallet and dApp integrations", "Ethereum and EVM", "Ethers.js", "Web3.js", "Solidity"]),
-    ("Delivery", ["Terraform", "AWS", "Kubernetes", "Docker", "GitHub Actions", "CI/CD", "Code review", "Team leadership"]),
+    ("Mobile", ["React Native", "Android (Java)", "iOS (Swift)", "Redux", "CodePush", "Realm", "Mapbox", "Jest", "Offline-first design"]),
 ]
 
 # ---------------------------------------------------------------- projects
@@ -116,7 +116,7 @@ PROJECTS = [
          what=["Jar lets people save small amounts into digital gold from their phone."],
          did=["Led a team of 8 React Native engineers.", "Improved app performance by 60%.", "Ran 100+ code reviews and mentored 7+ engineers.", "Set up CI/CD for the mobile releases.", "Named Employee of the Month."],
          src="Google Play listing",
-         thumb=("img", I + "jardemo.png", 2244, 1370, "Jar on Google Play"),
+         thumb=("img", I + "jardemo.webp", 2244, 1370, "Jar on Google Play"),
          media=[("slots", ["Home screen · 9:19.5", "Savings flow · 9:19.5", "Gold balance · 9:19.5"])],
          links=[("Google Play", "https://play.google.com/store/apps/details?id=com.jar.app")],
          need=["App screenshots, three or more (9:19.5). The Google Play listing image is only used on cards for now.", "A photo of the Jar team or office (3:2).", "One or two lines on what the performance work was."],
@@ -139,7 +139,7 @@ PROJECTS = [
          what=["Coupl gives two people a joint account they can open in a minute, with a shared card and rewards for spending together."],
          did=["Led the React Native app end to end, from the first screen to the store release.", "Built it at Krane Apps, the studio I co-founded."],
          src="Google Play listing",
-         thumb=("img", I + "coupldemo.png", 2508, 1382, "Coupl on Google Play"),
+         thumb=("img", I + "coupldemo.webp", 2508, 1382, "Coupl on Google Play"),
          media=[("slots", ["Joint account · 9:19.5", "Shared card · 9:19.5", "Rewards · 9:19.5"]),
                 ("video", "public/videos/couple_demo.mp4", "A walk through the app.")],
          links=[("Google Play", "https://play.google.com/store/apps/details?id=com.couplapp")],
@@ -197,8 +197,8 @@ PROJECTS = [
          stats=[], what=["Talkamore is an AI journaling app with memory. It also runs as a remote MCP server with OAuth, so other AI assistants can connect to the same memory."],
          did=["Built the mobile app.", "Built the server, including the remote MCP server with OAuth.", "Built the release pipeline."],
          src="Talkamore app screenshots",
-         thumb=("phones", [(I + "talkamore/6406.png", 1170, 2532, "Talkamore home"), (I + "talkamore/6408.png", 1170, 2532, "Talkamore collection")], True),
-         media=[("phones", [(I + "talkamore/6406.png", 1170, 2532, "Talkamore home screen"), (I + "talkamore/6407.png", 1170, 2532, "Talkamore chat"), (I + "talkamore/6408.png", 1170, 2532, "Talkamore journal collection")], True)],
+         thumb=("phones", [(I + "talkamore/6406.webp", 1170, 2532, "Talkamore home"), (I + "talkamore/6408.webp", 1170, 2532, "Talkamore collection")], True),
+         media=[("phones", [(I + "talkamore/6406.webp", 1170, 2532, "Talkamore home screen"), (I + "talkamore/6407.webp", 1170, 2532, "Talkamore chat"), (I + "talkamore/6408.webp", 1170, 2532, "Talkamore journal collection")], True)],
          links=[("talkamore.com", "https://talkamore.com")], need=["When it launched, and any numbers you want to share."],
          related=["nearme", "coupl", "intentkit"], schema="app", os="iOS", appcat="LifestyleApplication"),
     dict(slug="spout-finance", name="SpoutFi", cats=["infra"], meta="Infra Lead and Staff Backend Engineer · 2026 to now", badge="Now",
@@ -221,8 +221,8 @@ PROJECTS = [
          showcase="https://ethglobal.com/showcase/repo-rewards-su0bh",
          what=["Organisations fund rewards on their repositories and contributors get paid for their work, across more than one chain."],
          did=["Built it during the hackathon."], src="ETHGlobal Superhack, 2024",
-         thumb=("img", I + "achievements/superhack.png", 1505, 694, "Repo Rewards dashboard"),
-         media=[("wide", (I + "achievements/superhack.png", 1505, 694, "Repo Rewards dashboard showing funded repositories", "The Repo Rewards dashboard, from my own files."))],
+         thumb=("img", I + "achievements/superhack.webp", 1505, 694, "Repo Rewards dashboard"),
+         media=[("wide", (I + "achievements/superhack.webp", 1505, 694, "Repo Rewards dashboard showing funded repositories", "The Repo Rewards dashboard, from my own files."))],
          links=[("ETHGlobal showcase", "https://ethglobal.com/showcase/repo-rewards-su0bh")], need=["Repo and demo links.", "Who you built it with."],
          related=["chain-monsters", "zk-credit-score", "intentkit"], schema="hack",
          award="ETHGlobal Superhack 2024: Optimism, Vote!, 1st place; EAS, Best Attestation Developer Tool, 2nd place; Worldcoin, Best Use of World ID, 2nd Prize; Base, Best apps built for social on Base; Blockscout prize pool"),
@@ -236,8 +236,8 @@ PROJECTS = [
          showcase="https://ethglobal.com/showcase/chain-monsters-o26dw",
          what=["Each player picks a team of monsters, moves them on a 5x8 grid and attacks to build mana and cut the other side's health. The last monster standing wins."],
          did=["Built it during the hackathon with a team."], src="ETHGlobal StarkHack, 2024",
-         thumb=("img", I + "achievements/starkhack.png", 1905, 1064, "Chain Monsters at the StarkHack finale"),
-         media=[("wide", (I + "achievements/starkhack.png", 1905, 1064, "Chain Monsters being presented at the StarkHack 2024 finale", "Event photo: presenting at the StarkHack finale."))],
+         thumb=("img", I + "achievements/starkhack.webp", 1905, 1064, "Chain Monsters at the StarkHack finale"),
+         media=[("wide", (I + "achievements/starkhack.webp", 1905, 1064, "Chain Monsters being presented at the StarkHack 2024 finale", "Event photo: presenting at the StarkHack finale."))],
          links=[("ETHGlobal showcase", "https://ethglobal.com/showcase/chain-monsters-o26dw")], need=["Repo and demo links."],
          related=["repo-rewards", "deski", "steal-a-seeker"], schema="hack", award="ETHGlobal StarkHack 2024: StarkHack Finalist; Cartridge, Starkware General Dojo Prize"),
     dict(slug="deski", name="Deski", cats=["hack"], meta="ETHGlobal Mumbai", badge="$2,500",
@@ -265,8 +265,8 @@ PROJECTS = [
          showcase="https://ethglobal.com/showcase/zk-credit-score-pa7r4",
          what=["It checks a wallet's token holdings across several chains with a zero-knowledge proof, then turns that and its on-chain activity into a score from 300 to 850.",
                "A lender can check the proof without ever seeing the balances behind it."], did=["Built it during the hackathon with a team."], src="ETHGlobal Bangkok, 2024",
-         thumb=("img", I + "achievements/ethbangkok.png", 2048, 2048, "The team at ETHGlobal Bangkok"),
-         media=[("wide", (I + "achievements/ethbangkok.png", 2048, 2048, "Ishan with two teammates on the hacking floor at ETHGlobal Bangkok", "Event photo: on the hacking floor in Bangkok."))],
+         thumb=("img", I + "achievements/ethbangkok.webp", 2048, 2048, "The team at ETHGlobal Bangkok"),
+         media=[("wide", (I + "achievements/ethbangkok.webp", 2048, 2048, "Ishan with two teammates on the hacking floor at ETHGlobal Bangkok", "Event photo: on the hacking floor in Bangkok."))],
          links=[("ETHGlobal showcase", "https://ethglobal.com/showcase/zk-credit-score-pa7r4"), ("Source code", "https://github.com/ritiklakhwani/zk-credit-score-eth-global-bangkok")],
          need=["The team photo at full size (3:2).", "A demo link, if there is one."],
          related=["zerosurf", "repo-rewards", "deski"], schema="hack", award="ETHGlobal Bangkok 2024: Blockscout Explorer Big Pool Prize; vlayer Labs, Best use of Time Travel OR Teleport"),
@@ -363,3 +363,11 @@ POSTS = [
     dict(slug="rag-that-knows-when-not-to-answer", cover=W + "rag-that-knows-when-not-to-answer.png", title="The hard part of RAG is knowing when not to answer", topic="Open source", cls="oss",
          sum="A support agent that routes between vector search, live web search and a direct answer, and why the routing decision matters more than the embeddings.", project=None, date="2026-12-10"),
 ]
+
+# ---------------------------------------------------------------- order
+# INFRA_FIRST: the current infrastructure work leads the work grid and the
+# home camera roll. Stable sort, so every other project keeps its order.
+for _p in PROJECTS:
+    if _p["slug"] in ("intentkit", "helius-odometer") and "infra" not in _p["cats"]:
+        _p["cats"].append("infra")
+PROJECTS.sort(key=lambda _p: 0 if _p["slug"] == "spout-finance" else 1)
