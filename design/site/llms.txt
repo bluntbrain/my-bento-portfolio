@@ -46,7 +46,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 - [IntentKit](https://bluntbrain.com/work/intentkit/): 45 merged pull requests. Top outside contributor.
 - [Helius Odometer](https://bluntbrain.com/work/helius-odometer/): A pay-per-call Solana RPC gateway.
 - [React Messenger Library](https://bluntbrain.com/work/react-messenger-library/): Real-time chat on a map, as a drop-in React Native SDK.
-- [SpoutFi](https://bluntbrain.com/work/spout-finance/): The AWS foundation under a Solana lending protocol: five accounts, one Terraform root per environment.
+- [SpoutFi](https://bluntbrain.com/work/spout-finance/): The AWS foundation under a Solana lending protocol.
 
 ## Writing
 

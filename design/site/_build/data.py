@@ -203,7 +203,7 @@ PROJECTS = [
          links=[("talkamore.com", "https://talkamore.com")], need=["When it launched, and any numbers you want to share."],
          related=["nearme", "coupl", "intentkit"], schema="app", os="iOS", appcat="LifestyleApplication"),
     dict(slug="spout-finance", name="SpoutFi", cats=["infra"], meta="Infra Lead and Staff Backend Engineer · 2026 to now", badge="Now",
-         line="The AWS foundation under a Solana lending protocol: five accounts, one Terraform root per environment.",
+         line="The AWS foundation under a Solana lending protocol.",
          lede="I lead the infrastructure a Solana lending protocol runs on: five AWS accounts in one organization, a Terraform root per environment, and the audit trail, alarms and deploy path behind them. The protocol lends USDC against tokenised US stocks, so the collateral behind every loan is real shares.",
          facts=[("Role", "Infra Lead and Staff Backend Engineer"), ("When", "Apr 2026 to now"), ("Stack", "Terraform, AWS, ECS Fargate, RDS Postgres, GitHub Actions"), ("Scope", "5 AWS accounts, 5 environments, eu-north-1"), ("Terms", "Remote contract")],
          stats=[("5", "AWS accounts in one org"), ("8", "KMS keys, one per data class"), ("0", "static AWS keys in CI"), ("35 days", "point-in-time recovery on RDS")],

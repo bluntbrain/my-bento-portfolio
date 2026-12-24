@@ -43,7 +43,11 @@ def asset(p, d):
     relative to the site itself, so they also resolve when design/site is published as the site root."""
     if p.startswith("design/site/"):
         return "../" * d + p[len("design/site/"):]
-    return "../" * (d + 2) + p
+    # public/ and src/ are copied into design/site by scripts/prepare-site.sh, so
+    # from a published page they sit at the site root. Linking "../" * (d + 2)
+    # climbed out of the site and only worked because browsers clamp the extra
+    # segments; this names the file where it actually is.
+    return "../" * d + p
 
 
 ROOT = os.path.normpath(os.path.join(OUT, "..", ".."))
