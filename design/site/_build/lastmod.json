@@ -1,138 +1,138 @@
 {
  "": {
   "date": "2026-12-25",
-  "hash": "0665f33b8393db0b5d36e2e037e47433fb263f8c963dc4c4c50b21662fe48944"
+  "hash": "42b8e7a8dd99f06068af60c936e639b8366084bc27334f354af71eda460a8a0c"
  },
  "about": {
   "date": "2026-12-25",
-  "hash": "69279540253d3861bd5e78b9998894f119bceab76662d659bf2645c6dbe51590"
+  "hash": "7b039543249df4ffef142ee6a5a58e48cd938cd8cf28cad84152d65501de7a29"
  },
  "contact": {
   "date": "2026-12-25",
-  "hash": "8318a9e670b1a12d459c7876a3df3f266c827ce1cbdba8f4561b813ac9d88ab8"
+  "hash": "9e53039ded92e9056cb278506f7267adefeaa58ef1f2044b3f31dd239893a03f"
  },
  "hackathons": {
   "date": "2026-12-25",
-  "hash": "b2737a089df21269ce2f351d001e2ae5f3d2c7d8c43d918f253dedbc25af9ff7"
+  "hash": "c22b0cdaa4bcb676a3fc4791c914088b1ba279e08782a5a9a3e80073ef8f2c50"
  },
  "work": {
   "date": "2026-12-25",
-  "hash": "b7a9e08963d57977aaa8f741b9c5fa789266e804e4aecbf4230603fefe3ea29b"
+  "hash": "f6c6413383f7b645742736c6e826ac991f4989346ef1e97680e122c57b7f5e76"
  },
  "work/chain-monsters": {
   "date": "2026-12-25",
-  "hash": "c02289272ce124cb6eed26cebebb80d94f25961d22bcc9a189143d5f8c1a874a"
+  "hash": "20f9fc6bb1b3ad03aaf430c3aa13f448f097ced476f253961f06d060353ef5ac"
  },
  "work/coupl": {
   "date": "2026-12-25",
-  "hash": "af04b038887660709b5c0800650bccd9165b15cb58599e388a482e548af65ec7"
+  "hash": "b5a6a07b77bff4fb8e67a54a96df00ce0dc3e7c565b49cbce9b1c6e193cbd6b7"
  },
  "work/deski": {
   "date": "2026-12-25",
-  "hash": "dcdce6d3470ab41f0d74453279d365ce1aec9b8d7f03513b2109b14b36e72b57"
+  "hash": "b9d59837a323ea6928c6b2a9a6331275c8e51d99f1f98afc079091e543e33d39"
  },
  "work/fleek": {
   "date": "2026-12-25",
-  "hash": "f473f8677584b4f41878bde4963201be4b69000c0d19c152f02b6871d7504785"
+  "hash": "83161ca81ebc7a5e925a4ef2e1888169d3e388b23099538b3d72fd37a02d3c63"
  },
  "work/helius-odometer": {
   "date": "2026-12-25",
-  "hash": "ee57f21a02c6839a1f48ec4d2732b6f0403921b0b72e28c4dd3872a030d749e2"
+  "hash": "de6475228915f2b372a5708917526524adcdc176005053f375f30cef274448ae"
  },
  "work/intentkit": {
   "date": "2026-12-25",
-  "hash": "b8f74bce8e6034bccae9463a564ee1904be1736eaecd24e82d710bb3e43bd832"
+  "hash": "f79838f924f5745b4d5849590e60c1fd426a110ae3b4691a663e6aa54afc8445"
  },
  "work/jar": {
   "date": "2026-12-25",
-  "hash": "dcc48167b9ee65e632a45116bf16d9f72f48e3099dbcac546f6dd4895e9004b0"
+  "hash": "95352cda9506306469d0c738a5b614c4d1d4ab8722fd316a3d0d2168c6c374be"
  },
  "work/luna": {
   "date": "2026-12-25",
-  "hash": "6a1a068027a58f027a3f8fb59233ae0ef480b0f61d9a09c32bd9932d947f88ad"
+  "hash": "56ad7ba58505587be6a84fee790385bec848faca47d21bcd989a657cc084cf6f"
  },
  "work/nearme": {
   "date": "2026-12-25",
-  "hash": "a2437ae8093885d9df6c1ae4e5b3a75b130745af58e9b0177f9c0c54a40cf4bd"
+  "hash": "eb8cea254079aa7bfb00a664e4d95cdab49823ed94d41c5f63d16aee8a98d78e"
  },
  "work/phantom-perps": {
   "date": "2026-12-25",
-  "hash": "a68685841549b491a446dd0e810268d409c6bac2e8d18277332d50a7e830fb04"
+  "hash": "833a3dfef0089f369b88df5fa4f8bf5ffcb693e1eb4b65dfb24b9d58a4e72813"
  },
  "work/react-messenger-library": {
   "date": "2026-12-25",
-  "hash": "ce28505d80c282892ef9d5d2b4f5667fa0e0f3bd86fc0e987f33e999566a21e7"
+  "hash": "29938dcfa0d0358666cc47ba1953c1a89f735fcdf97677c90aca295087ebc4a9"
  },
  "work/repo-rewards": {
   "date": "2026-12-25",
-  "hash": "b5e888901a2e170e7ca68b24684cec348bba52dcefa96602d9717bc3e811234e"
+  "hash": "58804423f38bad56d393e424ea79c4306ceb22634009a76f7c72e9a6c239752a"
  },
  "work/spout-finance": {
   "date": "2026-12-25",
-  "hash": "1488f1abffc4b4df779c6fc8d4ea22e33f9e61924eaab5e62c6fb444ce195723"
+  "hash": "5c00edfea79c5cf8f7ff7ce2eea8e1b2c9e371c56169ea2ec3e783b0479f3ad0"
  },
  "work/steal-a-seeker": {
   "date": "2026-12-25",
-  "hash": "04577b3354423d378d209f386eb3f799dda4d9beb0f9a8301f1f3feabcb01093"
+  "hash": "4c3048d3de79b4d69070eac02f464e08a656349f4174a40d7d0bf18ce4848b5b"
  },
  "work/talkamore": {
   "date": "2026-12-25",
-  "hash": "90fd679e5cc1d0f20bfa33c1cc2f87ef4d137bdfc2ef2e3734cd0b7c0b6669c4"
+  "hash": "9309fe74531624bc17b21d836bdbf19c3843b50e2384486ce972ac7c8512cf48"
  },
  "work/zerosurf": {
   "date": "2026-12-25",
-  "hash": "8026765d15c2e180a00159ca840bc037ae40a979e805558a2f4ef1baba1095a9"
+  "hash": "f59fe9421559ba34ae01a704e773a328d4d5b128e02de070bfb9804f9fe208ab"
  },
  "work/zk-credit-score": {
   "date": "2026-12-25",
-  "hash": "82ae04ddd64d744e07c8a7e0e27582b87a200c88e3d877215e08a9459c28b768"
+  "hash": "16304affb423460635f3ab1629f9eed028d33ec99efac825f343a16765b46f3f"
  },
  "writing": {
   "date": "2026-12-25",
-  "hash": "2c1ce38bbd3026bb9859c849d88a29ead2facd2c6243ced985fc1d7fcb852729"
+  "hash": "ecf95185785245da1942ccc6951e7bbe748664d3ecf75c6456e0745f3c6a8e2d"
  },
  "writing/ai-memory-with-receipts": {
   "date": "2026-12-25",
-  "hash": "6792d7ccd2567bcac90610db0f795186f5b6c2f93504fd90a97989499fa2f003"
+  "hash": "8f7c47f5fbdef4752c345ca8532a744f476ad7bee3a056db0aaac213b1059af0"
  },
  "writing/desk-robot-that-stakes-attention": {
   "date": "2026-12-25",
-  "hash": "19e032fb8f95309c0e0339ccbbf9d5c753ec0648a695e2bd5828c4387d7c90ff"
+  "hash": "1203d17d44f91ebc9570a5c437c259aabddf3d48e0e609bd8f983648c6c8853a"
  },
  "writing/ebs-vs-efs": {
   "date": "2026-12-25",
-  "hash": "1d58b98cfae09f33ba486950b5d3df937021e083601e0f74f6ab25ac8cdfa45d"
+  "hash": "bfece5c5c35a7f2844358f33840aaa727de01ba5526caed702c8c5553232efca"
  },
  "writing/open-source-contributor": {
   "date": "2026-12-25",
-  "hash": "7b2a050c78fed878b352d19bf9c248a6bb2b48ff82733fd2cb934a618e474e77"
+  "hash": "01e22631756cea6fcfb4ecaaa6c0555fa7ae1405ed49c3ce56c295b9c39c02f4"
  },
  "writing/pay-per-call-rpc-for-ai-agents": {
   "date": "2026-12-25",
-  "hash": "9ad54f32d407efe294074b4829d13fa955ecff96b657bcbe870683e4b9e65fd1"
+  "hash": "697f7ba64b98b1d2b973a8f0e3afcdd3c9b4597f0b1e7a61677fa9857c83e1c9"
  },
  "writing/rag-that-knows-when-not-to-answer": {
   "date": "2026-12-25",
-  "hash": "28f727a7623b36f7ee4dac3a36b0c74eb9547fab99d24b819ec6cf3a7452f610"
+  "hash": "f54d9d2598f6724a1492750db568e945a86207ee3d1e1e3d24d2e0feb46c1b2f"
  },
  "writing/react-native-at-scale": {
   "date": "2026-12-25",
-  "hash": "a8f669537afaf196fc02fb1f9807423f91dd1ea59dc19a62b7c25d47fa5f6e5e"
+  "hash": "234c893e20af8102a1fd009b887c3c65b7ce2db85ed36ff1d92d394abba9ec2c"
  },
  "writing/read-a-solana-wallet": {
   "date": "2026-12-25",
-  "hash": "da28a2c4c9cefdf16b30f15e90487610b79aece985420728e9a1aca46bbc91fe"
+  "hash": "f5302cfe872ea7e736e1e62613bbde56bafc04458bbcfd18565dee44a17884fd"
  },
  "writing/ship-a-seeker-dapp-in-two-days": {
   "date": "2026-12-25",
-  "hash": "e84e58cce3c4bbcd543cb6b09cf640edaaf09c489c9d4b356fa7cbaa9a5302a2"
+  "hash": "91eb861925342288dec8da647f1434b2716565cb263446b86ef06df4c0e15eef"
  },
  "writing/solana-rpc-cost-design-problem": {
   "date": "2026-12-25",
-  "hash": "3fd9f92d23401796f86b804b40816d63bd069e69a0f6f64a78c36e179c44befc"
+  "hash": "e6d290a43a7f5dd88b54c2fc06322f0fca7c26d4403992ae1326271f438294b4"
  },
  "writing/verifiable-ethereum-state-on-another-chain": {
   "date": "2026-12-25",
-  "hash": "365ee4fcc461ca60d8e326f22eb4c3285e8f2555be181bf668faddc3f96dc528"
+  "hash": "bc0d4d124dd512ebf76deef77138d11152c1d62bbbd675e08d8247f61ed701b0"
  }
 }

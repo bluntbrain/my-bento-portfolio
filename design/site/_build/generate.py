@@ -71,10 +71,28 @@ def dims(p):
 PHOTO_POS = {"p2_spout_marc.jpg": "22% 50%", "p1_breakpoint_kemos.jpg": "40% 50%", "p3_2025_thread.jpg": "55% 50%", "dean_little.jpg": "72% 50%"}
 
 
+# Widths of the small webp variants scripts/make-image-variants.py writes beside
+# each image. The story strip paints 72px circles, the camera roll paints 384px
+# tiles on a phone, so a 1400px photo is never worth downloading for either.
+AVATAR_W = (144, 216)
+TILE_W = (288, 432, 576, 768)
+PORTRAIT_W = (288, 576, 768)
+SIZES_TILE = ' sizes="(min-width:900px) 320px, (min-width:700px) 45vw, 92vw"'
+
+
+def vset(p, d, widths):
+    """srcset built from the variants that exist for p, so the browser can pick
+    one at about twice the size it paints instead of the whole photo."""
+    stem = os.path.splitext(p)[0]
+    stops = [f"{asset(stem + f'@{w}.webp', d)} {w}w" for w in widths
+             if os.path.exists(os.path.join(ROOT, stem + f"@{w}.webp"))]
+    return f' srcset="{", ".join(stops)}"' if stops else ""
+
+
 def photo_tile(x, d):
     name = os.path.basename(x["file"])
     pos = f' style="--pos:{PHOTO_POS[name]}"' if name in PHOTO_POS else ""
-    pic = (f'<img src="{asset(x["file"], d)}" alt="{e(x["alt"])}"{dims(x["file"])}{pos} loading="lazy">' if have(x["file"])
+    pic = (f'<img src="{asset(x["file"], d)}"{vset(x["file"], d, TILE_W)}{SIZES_TILE} alt="{e(x["alt"])}"{dims(x["file"])}{pos} loading="lazy" decoding="async" fetchpriority="low">' if have(x["file"])
            else ph("Photo supplied, file not in the repo yet", name, "4/3"))
     if have(x["file"]):
         pic = lb(pic, x["file"], d, title=x["credit"], gallery="camera-roll")
@@ -149,7 +167,7 @@ def rail(d, current, full):
         stats = "".join(f"<div><b>{v}</b><span>{l}</span></div>" for v, l in STATS)
         return f'''<header class="rail">
   <div class="me">
-    <img src="{asset(PORTRAIT, d)}" alt="Portrait of Ishan Lakhwani" width="800" height="801" fetchpriority="high">
+    <img src="{asset(PORTRAIT, d)}"{vset(PORTRAIT, d, PORTRAIT_W)} sizes="(min-width:900px) 320px, 112px" alt="Portrait of Ishan Lakhwani" width="800" height="801" fetchpriority="high">
     <div>
       <h1>Ishan Lakhwani</h1>
       <p class="role">{ROLE}</p>
@@ -163,7 +181,7 @@ def rail(d, current, full):
 </header>'''
     return f'''<header class="rail compact">
   <a class="mini" href="{href("", d)}">
-    <img src="{asset(PORTRAIT, d)}" alt="" width="64" height="64">
+    <img src="{asset(PORTRAIT, d)}"{vset(PORTRAIT, d, AVATAR_W)} sizes="64px" alt="" width="64" height="64">
     <div><b>Ishan Lakhwani</b><span>{TAGLINE}</span></div>
     <em class="here">{current}</em>
   </a>
@@ -204,6 +222,7 @@ def page(path, title, desc, main, ld, current, full=False, og_type="website", og
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@bluntbrain">
 <link rel="alternate" type="application/rss+xml" title="Ishan Lakhwani: Writing" href="{SITE}/feed.xml">
+<link rel="preload" as="image" href="{asset(PORTRAIT, d)}"{vset(PORTRAIT, d, PORTRAIT_W).replace('srcset=', 'imagesrcset=')} imagesizes="(min-width:900px) 320px, 112px" fetchpriority="high">
 <link rel="icon" href="{"../" * d}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{"../" * d}favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="{"../" * d}favicon-16.png">

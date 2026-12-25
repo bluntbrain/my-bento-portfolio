@@ -42,15 +42,15 @@ def build(g):
     def tile_img(p, d, cls, src, w, h, alt, cap, sub, badge=None, lazy=True):
         b = f'<span class="badge">{e(badge)}</span>' if badge else ""
         st = g.strip_attrs(src)
-        lz = ' loading="lazy"' if lazy else ""
-        pic = f'<img src="{asset(src, d)}" alt="{e(alt)}" width="{w}" height="{h}"{st}{lz}>'
+        lz = ' loading="lazy" decoding="async" fetchpriority="low"' if lazy else ""
+        pic = f'<img src="{asset(src, d)}"{g.vset(src, d, g.TILE_W)}{g.SIZES_TILE} alt="{e(alt)}" width="{w}" height="{h}"{st}{lz}>'
         if st:
             pic = f'<span class="crop">{pic}</span>'
         return (f'<a class="tile f {cls}{" banner" if st else ""}" href="{href(p, d)}">{pic}{b}'
                 f'<div class="cap"><b>{e(cap)}</b><span>{e(sub)}</span></div></a>')
 
     def tile_phones(p, d, cls, imgs, cap, sub, light=False):
-        im = "".join(f'<img src="{asset(s, d)}" alt="{e(a)}" width="{w}" height="{h}" loading="lazy">' for s, w, h, a in imgs)
+        im = "".join(f'<img src="{asset(s, d)}"{g.vset(s, d, g.TILE_W)}{g.SIZES_TILE} alt="{e(a)}" width="{w}" height="{h}" loading="lazy" decoding="async" fetchpriority="low">' for s, w, h, a in imgs)
         return f'<a class="tile f {cls} phones{" light" if light else ""}" href="{href(p, d)}">{im}<div class="cap"><b>{e(cap)}</b><span>{e(sub)}</span></div></a>'
 
     def tile_note(p, d, cls, big, title, text, tint=False):
@@ -114,7 +114,7 @@ def build(g):
     stories = [("Seeker", BY["nearme"]["icon"], "work/nearme/"), ("Jar", I + "jarapp.png", "work/jar/"), ("Bangkok", I + "achievements/ethbangkok.webp", "work/zk-credit-score/"),
                ("Toly", P + "toly.jpg", "about/"), ("Vitalik", P + "p6_vitalik.jpg", "about/"), ("Talkamore", I + "talkamore.png", "work/talkamore/"), ("SendAI", I + "sendai.png", "about/"), ("Writing", None, "writing/")]
     st = "".join(f'<a class="story" href="{href(p, d)}{"#in-the-room" if n in ("Toly", "Vitalik") else ""}"><i>' +
-                 (f'<img src="{asset(s, d)}" alt="" width="72" height="72">' if s else f'<b>{"✎" if n == "Writing" else n[0]}</b>') + f'</i>{n}</a>' for n, s, p in stories)
+                 (f'<img src="{asset(s, d)}"{g.vset(s, d, g.AVATAR_W)} sizes="72px" alt="" width="72" height="72">' if s else f'<b>{"✎" if n == "Writing" else n[0]}</b>') + f'</i>{n}</a>' for n, s, p in stories)
     roll = "".join([
         tile_phones("work/jar/", d, "apps", [(S + "jar/shot-1.webp", 333, 592, "Jar Play Store panel: Fintech of the Year 2022"), (S + "jar/shot-2.webp", 333, 592, "Jar Play Store panel: save and get up to 20% free gold")], "Jar", "Mobile team lead, team of 8. 10M+ users.", True),
         tile_ph("about/", d, "people", "On stage or giving a demo · 4:5", "4/5"),
