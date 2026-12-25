@@ -467,7 +467,7 @@ def work_index():
                {"@type": "ListItem", "position": i + 1, "name": p["name"], "url": f'{SITE}/work/{p["slug"]}/'} for i, p in enumerate(PROJECTS)]}},
           crumbs_ld(trail), ld_person()]
     page("work/", "Work: infrastructure, apps and open source | Ishan Lakhwani",
-         "{len(PROJECTS)} projects by Ishan Lakhwani: production infrastructure at SpoutFi on AWS, Kubernetes and Terraform, React Native apps like Jar and NearMe, five winning ETHGlobal builds, and open source work on IntentKit.", main, ld, "Work")
+         f"{len(PROJECTS)} projects by Ishan Lakhwani: production infrastructure at SpoutFi on AWS, Kubernetes and Terraform, React Native apps like Jar and NearMe, five winning ETHGlobal builds, and open source work on IntentKit.", main, ld, "Work")
 
 
 def project_page(i, p):
