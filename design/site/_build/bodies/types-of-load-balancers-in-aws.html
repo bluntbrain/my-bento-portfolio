@@ -1,1 +1,40 @@
+<p><strong>Short answer:</strong> if you are serving HTTP, use an Application Load Balancer. Move to a Network Load Balancer when a client needs a fixed IP, when the protocol is not HTTP, or when you are terminating TLS at layer 4. Gateway Load Balancer is only for steering traffic through virtual appliances. Classic is only something to migrate off. ELB for Envoy is for the team that specifically needs its own Envoy configuration running as a managed service.</p>
+<p>That is the whole decision in four sentences, and it is still worth knowing why, because most of the expensive mistakes here are not the wrong type. They are the right type with the wrong default.</p>
 
+<h2 id="five">The five types, one line each</h2>
+<table>
+<caption>Layers and protocols as AWS documents them today</caption>
+<thead><tr><th>Type</th><th>Layer</th><th>Handles</th><th>Reach for it when</th></tr></thead>
+<tbody>
+<tr><td>Application (ALB)</td><td>7</td><td>HTTP and HTTPS, routed by host, path, header, method or source IP</td><td>Anything web facing, especially several services behind one address</td></tr>
+<tr><td>Network (NLB)</td><td>4</td><td>TCP, UDP, TCP_UDP, TLS, QUIC, TCP_QUIC</td><td>A fixed IP, a non-HTTP protocol, or keeping the client IP</td></tr>
+<tr><td>Gateway (GWLB)</td><td>3</td><td>Every IP packet on every port, GENEVE on 6081</td><td>Firewalls, intrusion detection, deep packet inspection as an appliance</td></tr>
+<tr><td>Classic</td><td>4 and 7</td><td>The previous generation</td><td>Never for anything new, only as something to migrate off</td></tr>
+<tr><td>ELB for Envoy</td><td>7</td><td>Envoy, with your own bootstrap config</td><td>You need Envoy's full feature set and want AWS to run it</td></tr>
+</tbody>
+</table>
+<p>The newest one is worth knowing about because it changes an old answer. AWS now documents ELB for Envoy as part of the family: you supply the Envoy configuration, and AWS runs the proxy in your VPC, scales it, patches the operating system and keeps it available across Availability Zones. The docs are unusually direct about who it is for: Application and Network Load Balancers are the right choice for most standard needs, and Envoy is for teams that need the programmable data plane. If you were about to run your own Envoy fleet on ECS, that is now a decision worth pricing rather than assuming.</p>
+
+<h2 id="questions">Four questions that decide it</h2>
+<ol>
+<li><strong>Is the traffic HTTP?</strong> Then an ALB, almost always. If it is a database port, a game server, MQTT, raw TLS or QUIC, it is an NLB, because an ALB will not proxy it at all.</li>
+<li><strong>Does a client need a fixed address?</strong> An NLB gets a static IP per enabled Availability Zone, and you can attach your own Elastic IP per subnet if a partner has to allowlist you. An ALB's addresses are not fixed, so the usual answer there is Global Accelerator in front rather than fighting it.</li>
+<li><strong>Do you need to route by host or path, run WAF, or authenticate users at the edge?</strong> That is ALB work. Doing it with an NLB means running a proxy behind the NLB, at which point you have built an ALB badly.</li>
+<li><strong>Is there an appliance in the path?</strong> Only then is it a Gateway Load Balancer. It is a transparent bump in the wire for traffic you want inspected, with a GWLB endpoint so the appliance can live in another VPC.</li>
+</ol>
+
+<h2 id="defaults">The defaults that catch people</h2>
+<p><strong>Cross-zone load balancing.</strong> With an ALB it is always on at the load balancer level, and you can only turn it off per target group. With an NLB and a Gateway Load Balancer it is off by default. That single default decides whether ten targets spread two in one zone and eight in another get 20 and 80 percent of the traffic, or a balanced 10 each. AWS's own example is exactly that case, and the fix is one attribute you have to remember to set.</p>
+<p><strong>Idle timeout.</strong> An ALB closes idle connections at 60 seconds by default, which is fine for request and response and wrong for long polling, websockets and slow uploads. An NLB tracks a TCP flow for 350 seconds by default and accepts anything from 60 to 6,000. Raise the NLB above 350 and there is a second trap: on sixth generation Nitro instances the target's ENI connection tracking also defaults to 350 seconds, so the target silently drops a connection the load balancer still believes is open.</p>
+<p><strong>Where the client IP went.</strong> An ALB appends the client address to X-Forwarded-For by default, and you can change that behaviour to preserve or remove the header entirely. An NLB preserves the client IP, but whether it does depends on the target type, which is why an ALB behind an NLB needs checking rather than assuming.</p>
+<p><strong>Health checks are per target group, and DNS follows them.</strong> If a target group has no healthy target in an Availability Zone, AWS removes that zone's address from DNS. Clients that ignore the record's TTL keep dialling the dead address and keep failing, which reads like a load balancer outage and is actually a client caching problem.</p>
+
+<h2 id="cost">What it costs, in the shape that matters</h2>
+<p>Every type bills an hourly charge plus capacity units, and the units are what surprise people. An ALB's LCU is the highest of four dimensions: 25 new connections per second, 3,000 active connections per minute, 1 GB of processed bytes per hour, or 1,000 rule evaluations per second. You are billed on whichever is largest, and the first ten rules are free, so a quiet site with forty path rules can pay more for the rules than for the traffic. The Network and Gateway Load Balancers have their own units, NLCU and GLCU.</p>
+<p>ELB for Envoy adds two dimensions the others do not have: compute, in fractions of a vCPU, and memory. That is the honest shape of running Envoy, and it is the reason to check a config's cost before moving a fleet onto it.</p>
+
+<h2 id="rule">What I would do</h2>
+<p>Start with one ALB and use it properly: host rules for subdomains, path rules for services, one target group per service, and health checks that test something real rather than returning 200 from the process. Watch TargetResponseTime and the 5XX counts per target group, not for the load balancer as a whole, because the aggregate hides the one target group that is failing.</p>
+<p>Reach for an NLB when there is a reason you can say out loud: an allowlist, a non-HTTP protocol, UDP or QUIC, or a client IP the service genuinely needs. In Terraform that is the same <code>aws_lb</code> resource with a different <code>load_balancer_type</code>, and the cross-zone attribute written explicitly instead of left to the default.</p>
+<p>And do not build anything new on Classic. It is still there, it still works, and every hour you spend on it is an hour not spent on the thing that replaced it.</p>
+<blockquote>Pick the load balancer by the protocol you terminate and the address your client needs, not by which one the console offers first.</blockquote>
