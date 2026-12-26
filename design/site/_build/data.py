@@ -396,6 +396,8 @@ POSTS = [
          sum="A real Android emulator on a GitHub runner, a second app beside yours, and a demo video that only publishes if every step passed. What fails first.", project=None, date="2026-12-27"),
     dict(slug="ebs-vs-efs", cover=W + "ebs-vs-efs.png", title="EBS vs EFS: how to choose block or file storage on AWS", topic="Infrastructure", cls="infra",
          sum="EBS gives one instance a fast block device. EFS gives many a shared file system. The three questions that decide it, and the failure each one causes.", project=None, date="2026-12-25"),
+    dict(slug="types-of-load-balancers-in-aws", cover=W + "types-of-load-balancers-in-aws.jpg", title="Types of load balancers in AWS, and how to pick one", topic="Infrastructure", cls="infra",
+         sum="ALB, NLB, Gateway, Classic, and now Envoy. Four questions decide which one you need, plus the cross-zone and idle timeout defaults that catch people.", project=None, date="2026-12-24"),
     dict(slug="solana-rpc-cost-design-problem", cover=W + "solana-rpc-cost-design-problem.png", title="Why your Solana RPC bill is a design problem", topic="Infrastructure", cls="infra",
          sum="A pay-per-call Solana RPC gateway showed me that most RPC cost is a read-pattern problem, not a pricing one. What I changed and what it saved.", project="helius-odometer", date="2026-12-10"),
     dict(slug="ship-a-seeker-dapp-in-two-days", cover=W + "ship-a-seeker-dapp-in-two-days.png", title="How I shipped a Solana Seeker dApp in two days", topic="Solana", cls="sol",
