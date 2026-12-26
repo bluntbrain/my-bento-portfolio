@@ -21,6 +21,13 @@
       <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
+      <title>Types of load balancers in AWS, and how to pick one</title>
+      <link>https://bluntbrain.com/writing/types-of-load-balancers-in-aws/</link>
+      <guid isPermaLink="true">https://bluntbrain.com/writing/types-of-load-balancers-in-aws/</guid>
+      <description>ALB, NLB, Gateway, Classic, and now Envoy. Four questions decide which one you need, plus the cross-zone and idle timeout defaults that catch people.</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>Why your Solana RPC bill is a design problem</title>
       <link>https://bluntbrain.com/writing/solana-rpc-cost-design-problem/</link>
       <guid isPermaLink="true">https://bluntbrain.com/writing/solana-rpc-cost-design-problem/</guid>
