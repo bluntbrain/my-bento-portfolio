@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bluntbrain.com/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bluntbrain.com/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://bluntbrain.com/about/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://bluntbrain.com/contact/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://bluntbrain.com/hackathons/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://bluntbrain.com/work/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://bluntbrain.com/work/chain-monsters/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://bluntbrain.com/work/coupl/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://bluntbrain.com/work/deski/</loc><lastmod>2026-12-25</lastmod></url>
@@ -23,15 +23,16 @@
   <url><loc>https://bluntbrain.com/work/talkamore/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://bluntbrain.com/work/zerosurf/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://bluntbrain.com/work/zk-credit-score/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/ai-memory-with-receipts/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/desk-robot-that-stakes-attention/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/ebs-vs-efs/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/open-source-contributor/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/pay-per-call-rpc-for-ai-agents/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/rag-that-knows-when-not-to-answer/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/react-native-at-scale/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/read-a-solana-wallet/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/ship-a-seeker-dapp-in-two-days/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/solana-rpc-cost-design-problem/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://bluntbrain.com/writing/verifiable-ethereum-state-on-another-chain/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/ai-memory-with-receipts/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/android-emulator-github-actions/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/desk-robot-that-stakes-attention/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/ebs-vs-efs/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/open-source-contributor/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/pay-per-call-rpc-for-ai-agents/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/rag-that-knows-when-not-to-answer/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/react-native-at-scale/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/read-a-solana-wallet/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/ship-a-seeker-dapp-in-two-days/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/solana-rpc-cost-design-problem/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://bluntbrain.com/writing/verifiable-ethereum-state-on-another-chain/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
