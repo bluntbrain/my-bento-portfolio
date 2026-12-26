@@ -1,0 +1,57 @@
+<p><strong>Short answer:</strong> you can run a real Android emulator on a GitHub-hosted runner, and once three things are right it behaves like any other test job. The emulator needs hardware acceleration, the runner needs more free disk than it ships with, and every app you build in the job has to agree on a JDK. Get those wrong and you get a job that times out at thirty minutes with no useful log.</p>
+<p>I built this for my own app because the flow I cared about could not be tested without a phone: connect a wallet, sign a message, run two token checks against a live API. Unit tests cannot see any of that. The workflow is in the open in my repo, so this is what is actually there rather than what a blog post says should be there.</p>
+
+<h2 id="simple">The simple half first</h2>
+<p>Before the emulator, there is a plain build job, and it is worth getting right because you will run it fifty times more often. Mine triggers on pushes to the main branch but only when the app could have changed, filtered by paths: the app module, the Gradle files, the wrapper, and the workflow itself. A change to the readme does not spend a runner.</p>
+<p>Three other settings do most of the work. A concurrency group with cancel in progress means a second push kills the first run instead of queueing behind it. The Gradle setup action caches the wrapper and dependency downloads between runs, which is the difference between a two minute job and a six minute one. And the artifact upload is set to fail if the APK is missing, so a silent packaging break cannot pass as green. I keep the APK for fourteen days, which is long enough to hand someone a build and short enough to stay inside the free storage.</p>
+
+<h2 id="kvm">KVM, or the emulator crawls</h2>
+<p>The runner is a virtual machine, and the emulator inside it wants hardware virtualisation. Without it, the emulator falls back to software and boots slowly enough that your job hits its timeout before the first test runs. On the hosted Ubuntu runner the fix is a udev rule that gives the runner's user access to the KVM device:</p>
+<pre><code>echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+  | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+sudo udevadm control --reload-rules
+sudo udevadm trigger --name-match=kvm</code></pre>
+<p>That has to run before the emulator step, in its own step, and it has to succeed. If it silently fails, the run still goes green for twenty minutes and then dies with a boot timeout that says nothing about the cause.</p>
+
+<h2 id="disk">Disk, or the emulator fills the runner</h2>
+<p>The second wall is space. A system image plus an emulator data disk is several gigabytes, and the hosted runner does not have much to spare once its preinstalled toolchains are on it. The workflow deletes things the job will never use, then prints the free space so the log tells you whether it worked:</p>
+<pre><code>sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+  /opt/hostedtoolcache/CodeQL /usr/local/lib/android/sdk/ndk /usr/share/swift
+df -h /</code></pre>
+<p>I also cap the emulator's data disk at 2048 MB in the emulator step rather than letting it take the default. If you skip this, the failure is not a clean error. It is the emulator dying partway through the run, or the APK install failing with an out of space message that looks like a build problem.</p>
+
+<h2 id="jdks">Two apps, two JDKs</h2>
+<p>The part that took the longest had nothing to do with the emulator. The flow needs a second app installed beside mine, so the job clones that app, checks out a pinned commit and builds it too. It is pinned on purpose: a second app that moves under you turns a test failure into an archaeology exercise.</p>
+<p>That second app wanted an older JDK than mine. GitHub's setup action installs both and exports a variable for each, so the second build calls the right one explicitly:</p>
+<pre><code>- uses: actions/setup-java@v4
+  with:
+    distribution: temurin
+    java-version: |
+      17
+      21
+
+# later, for the second app only
+JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew assembleDebug --no-daemon</code></pre>
+<p>One detail that cost me a run: the second app's build reads a <code>local.properties</code> file that only exists on a developer's machine. Touching an empty one in the job is enough, and the comment in the workflow says why, because otherwise the next person deletes it as noise.</p>
+
+<h2 id="emulator">The emulator step itself</h2>
+<p>Everything above is setup for one step. It uses the community emulator action with a fixed API level, an x86_64 image with Google APIs, and a Pixel profile, then runs a shell script that installs both APKs and taps through the flow.</p>
+<pre><code>- uses: reactivecircus/android-emulator-runner@v2
+  with:
+    api-level: 34
+    arch: x86_64
+    target: google_apis
+    profile: pixel_6
+    disk-size: 2048M
+    emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+    script: bash e2e/run.sh</code></pre>
+<p>The flags are not decoration. No window and no audio, because there is no screen or sound card. SwiftShader for the GPU, because there is no real one. No snapshot, so every run starts from the same clean boot rather than from whatever the last run left behind.</p>
+
+<h2 id="publish">Only publish what actually passed</h2>
+<p>The same workflow has a demo mode that records a video instead of just asserting. That is the part I would keep in any project: the artifact is only pushed to the site if every step succeeded and the recording is not a black frame. Checking that second condition needs ffmpeg, so the job installs it in demo mode only, measures the video, and refuses to publish otherwise.</p>
+<p>A green check that produces a blank video is worse than a red one, because nobody looks at a green check. The rule is that the thing a person will see has to be verified by the pipeline that made it.</p>
+
+<h2 id="limits">What it costs, and what it still does not do</h2>
+<p>This job is manual, not on every push. An emulator run is minutes of a runner, and running it on every commit is how a team learns to ignore CI. Mine is dispatch only, with a thirty minute timeout so a stuck boot fails fast instead of burning an hour.</p>
+<p>What it does not fix is flakiness in the taps themselves. Animations make coordinates unreliable, which is why they are off by default and why the demo mode has a switch to turn them back on when the video needs to look like the real app. Any UI test built on tapping a screen will eventually fail for a reason that has nothing to do with your code. Keep the number of those tests small and make them count.</p>
+<blockquote>An emulator in CI is not a testing strategy. It is the last check that the thing you built still opens and does the one flow that pays for the app.</blockquote>
