@@ -61,11 +61,23 @@ def build(g):
             return ""
         return f'<a class="tile f {cls}" href="{href(p, d)}">{ph("Photo needed", small, ratio)}</a>'
 
-    def cover_img(p, d, lazy=True):
-        # decorative artwork: empty alt. Fixed width and height so nothing shifts while it loads.
+    def cover_img(p, d, lazy=True, thumb=True):
+        # alt names the post the artwork belongs to, so a screen reader gets the
+        # subject instead of nothing. Cards take the small webp variants; the
+        # article hero keeps the full-size cover.
         if not (p.get("cover") and g.have(p["cover"])):
             return ""
-        return f'<img src="{asset(p["cover"], d)}" alt="" width="1600" height="900"{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}>'
+        lz = ' loading="lazy" decoding="async"' if lazy else ""
+        sr = sz = ""
+        if thumb:
+            stem = os.path.splitext(os.path.basename(p["cover"]))[0]
+            folder = os.path.dirname(p["cover"]) + "/thumbs/"
+            stops = [f'{asset(folder + f"{stem}-t{w}.webp", d)} {w}w' for w in (432, 864)
+                     if g.have(folder + f"{stem}-t{w}.webp")]
+            if stops:
+                sr = f' srcset="{", ".join(stops)}"'
+                sz = ' sizes="(min-width:1100px) 420px, (min-width:700px) 46vw, 92vw"'
+        return f'<img src="{asset(p["cover"], d)}"{sr}{sz} alt="{e(p["title"])}" width="1600" height="900"{lz}>'
 
     def post_card(p, d, lazy=True):
         pic = cover_img(p, d, lazy) or ph("Cover photo", "16:9")
@@ -275,7 +287,7 @@ def build(g):
         built = (f'<aside class="panel" aria-label="Project in this article"><span class="kicker">Built in this article</span>'
                  f'<h2><a href="{href("work/" + proj["slug"] + "/", d)}">{e(proj["name"])}</a></h2><p>{e(proj["line"])}</p></aside>') if proj else ""
         others = [p for p in LIVE if p is not a]
-        _cover = cover_img(a, d, lazy=False)
+        _cover = cover_img(a, d, lazy=False, thumb=False)
         cover_fig = (f'<figure class="cover">{g.lb(_cover, a["cover"], d, title=a["title"], gallery="post")}</figure>'
                      if _cover else "")
         # A labelled inline-image slot only while SHOW_PLACEHOLDERS is on.
