@@ -1,7 +1,7 @@
 {
  "": {
   "date": "2026-12-26",
-  "hash": "31ddb1ad6b5f172d622b373ae51ee99e7b6074e5084edad7fe1da3fd9daf01df"
+  "hash": "e8bb7943ad47c8f633f2cda6ccc536b85351b93afad0bbf73be306920c9fa839"
  },
  "about": {
   "date": "2026-12-25",
@@ -89,58 +89,58 @@
  },
  "writing": {
   "date": "2026-12-26",
-  "hash": "a58b615f5b964687d36f4bf5cd7c4b1b3372d2ff70128ec1b79ffa6ad27e3cb1"
+  "hash": "709d3317a205bcb6986da17764ac48f42409145d7856a00d30de41373c2d0177"
  },
  "writing/ai-memory-with-receipts": {
   "date": "2026-12-26",
-  "hash": "4065cd405ddb157fde976330604b7b63e19927e4f213b297992ea8e9860151a5"
+  "hash": "d85d93f1960eac65b7adb33c6ff4769efe62a6567f216f45105e8e63260803c5"
  },
  "writing/android-emulator-github-actions": {
   "date": "2026-12-26",
-  "hash": "da9b1e99fd5332eabd251010357d3de90963c6fef963e3d5c820e321c23dfee9"
+  "hash": "384bd0e756758f79c75284304bf99050f722d24a7f85b664b0fb2f98d11a6cce"
  },
  "writing/desk-robot-that-stakes-attention": {
   "date": "2026-12-26",
-  "hash": "def8b7c5063aba03d4b0b6f8caadee4ac27d1c53bd807c0e42d788895a70c6f4"
+  "hash": "ee248f29897fac1bae8291fa392cf6a2ab9fdec6d33b3b930db036c929fea378"
  },
  "writing/ebs-vs-efs": {
   "date": "2026-12-26",
-  "hash": "31e5c1ac00738693e0666bbf1ea5a62899117a839e6bb18098ea6366c059665d"
+  "hash": "2e602d5b3cac395bbbfe7302b1b678c11f63000627fa68e0c1dfc56d9228f231"
  },
  "writing/open-source-contributor": {
   "date": "2026-12-26",
-  "hash": "fa013968ac0a279b596fa1bd86a7d42e34ca89b1bfbd1923f79009028aa042ef"
+  "hash": "d9841f981e0772129f1453457556ff92a68477e2edafa0ce8ea12e1299f7a98c"
  },
  "writing/pay-per-call-rpc-for-ai-agents": {
   "date": "2026-12-26",
-  "hash": "b693aa6578bafcfe998540c69c708c438eade11e17ec2c4edd5fd83e5bd5db43"
+  "hash": "a91ddefe0ab66b3006abe65ccfaf40c4b59d2fc51b2058d797b69c11b6fe2335"
  },
  "writing/rag-that-knows-when-not-to-answer": {
   "date": "2026-12-26",
-  "hash": "7a377ad66890c46899f0f206e95655f0e02eba11194a828f746284d087375737"
+  "hash": "1d1ebfab6387c850201534f048e03a7b97a27e06c74605978023fd457f4fa1ed"
  },
  "writing/react-native-at-scale": {
   "date": "2026-12-26",
-  "hash": "eb22b2d9e922264c163be4caa9ff5595f19e18e6dfd2799ee440a527e355dc2f"
+  "hash": "524ee05909131e94a6c83f8ca62d1e05df3244dfb2824fb091cda106a88e4788"
  },
  "writing/read-a-solana-wallet": {
   "date": "2026-12-26",
-  "hash": "e3d12eb70deded3eb5b20ca480bd1d79079795ab49f9c9dcb17d26eb3f17aca0"
+  "hash": "4a1704029e8b0d0fa55742515e51c15dcaeecf549243e3776d3c8d6324b36b49"
  },
  "writing/ship-a-seeker-dapp-in-two-days": {
   "date": "2026-12-26",
-  "hash": "0eb7c904ac7a5838b6bfa0c4b24f0730fa09130bdc6cc2931b0efaf00fc29e8e"
+  "hash": "ead589e17a3aa7d3f4b71a74c7bdf733125271ab83c2b5051d850910d52062f7"
  },
  "writing/solana-rpc-cost-design-problem": {
   "date": "2026-12-26",
-  "hash": "8acc586aeccfc0cd1b3d20298ff530badc474b239f2dd5fabc0cfbdce7d6529e"
+  "hash": "3d49728964b39c7a1b1fa3fc5f02b7b87141c87dbed0b56a2606736d97edd4ff"
  },
  "writing/types-of-load-balancers-in-aws": {
   "date": "2026-12-26",
-  "hash": "4ab9399100cb6e6a2b6f6a646ed5ed602aafaafc046572eac133089b2663d293"
+  "hash": "7e2954b3d7db6351404df3a2186737be8135b44b10615d246232ec567d3bac2d"
  },
  "writing/verifiable-ethereum-state-on-another-chain": {
   "date": "2026-12-26",
-  "hash": "90f2c5be49a3eace4a52c7161fd394fcff4a02bcb542eae1afa6f064e278336d"
+  "hash": "45d426b7b319e1dec9c1fc079c51c770236517e7b0b0f16b03615fca89ad332f"
  }
 }
