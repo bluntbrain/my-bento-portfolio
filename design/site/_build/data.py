@@ -392,6 +392,8 @@ W = "design/site/assets/writing/"  # post covers, 1600x900, named by slug; also 
 # Titles, slugs and descriptions approved by Ishan. The bodies are plain HTML files in
 # _build/bodies/, one per slug. Every post carries the same provisional date for now.
 POSTS = [
+    dict(slug="android-emulator-github-actions", cover=W + "android-emulator-github-actions.jpg", title="Android emulator in GitHub Actions: the three things that make it work", topic="Infrastructure", cls="infra",
+         sum="A real Android emulator on a GitHub runner, a second app beside yours, and a demo video that only publishes if every step passed. What fails first.", project=None, date="2026-12-27"),
     dict(slug="ebs-vs-efs", cover=W + "ebs-vs-efs.png", title="EBS vs EFS: how to choose block or file storage on AWS", topic="Infrastructure", cls="infra",
          sum="EBS gives one instance a fast block device. EFS gives many a shared file system. The three questions that decide it, and the failure each one causes.", project=None, date="2026-12-25"),
     dict(slug="solana-rpc-cost-design-problem", cover=W + "solana-rpc-cost-design-problem.png", title="Why your Solana RPC bill is a design problem", topic="Infrastructure", cls="infra",
