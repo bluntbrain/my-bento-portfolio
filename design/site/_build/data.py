@@ -392,6 +392,8 @@ W = "design/site/assets/writing/"  # post covers, 1600x900, named by slug; also 
 # Titles, slugs and descriptions approved by Ishan. The bodies are plain HTML files in
 # _build/bodies/, one per slug. Every post carries the same provisional date for now.
 POSTS = [
+    dict(slug="gp3-vs-gp2", cover=W + "gp3-vs-gp2.jpg", title="gp3 vs gp2: the EBS change that saves money", topic="Infrastructure", cls="infra",
+         sum="gp2 ties IOPS to disk size and charges $0.10 a GB-month. gp3 gives 3,000 IOPS and 125 MiB/s at $0.08. The arithmetic on three real volumes.", project=None, date="2026-12-28"),
     dict(slug="android-emulator-github-actions", cover=W + "android-emulator-github-actions.jpg", title="Android emulator in GitHub Actions: the three things that make it work", topic="Infrastructure", cls="infra",
          sum="A real Android emulator on a GitHub runner, a second app beside yours, and a demo video that only publishes if every step passed. What fails first.", project=None, date="2026-12-26"),
     dict(slug="ebs-vs-efs", cover=W + "ebs-vs-efs.jpg", title="EBS vs EFS: how to choose block or file storage on AWS", topic="Infrastructure", cls="infra",
