@@ -1,0 +1,48 @@
+<p><strong>Short answer:</strong> gp2 ties performance to disk size. You get 3 IOPS per GiB, so a 500 GiB volume gives you 1,500 IOPS and a 2 TiB volume gives you 6,000. gp3 breaks that link: every volume starts at 3,000 IOPS and 125 MiB/s whatever its size, and you buy more only if you need it. gp3 also costs less per gigabyte. For most volumes sitting on gp2 today, the switch is a price cut with a performance gain attached.</p>
+<p>I have done this migration on a few dozen volumes now. The part that surprises people is not the bill. It is how many gp2 volumes were quietly relying on burst credits to look fast.</p>
+
+<h2 id="difference">The difference is what the price includes</h2>
+<p>On gp2, storage and performance are the same purchase. You pay per gigabyte and the gigabyte brings IOPS with it at a fixed ratio of 3 IOPS per GiB, with a floor of 100 IOPS for volumes at or under 33.33 GiB and a ceiling of 16,000 IOPS, which you reach at 5,334 GiB. Volumes below 1 TiB can also burst to 3,000 IOPS while they have I/O credits, starting with a balance of 5.4 million credits and refilling at 3 credits per GiB per second. That burst is why a 100 GiB gp2 volume feels fine in a demo and falls over under a real load: its baseline is 300 IOPS.</p>
+<p>On gp3, the gigabyte buys storage and nothing else. The 3,000 IOPS and 125 MiB/s come included, and any IOPS or throughput past that is a separate line item you provision. gp3 does not use burst credits at all, so the performance you provision is the performance you get, indefinitely.</p>
+<p>The price difference is the second half of the story. gp3 storage is $0.08 per GB-month against $0.10 for gp2, and extra IOPS is $0.005 per provisioned IOPS-month above the 3,000 baseline, with extra throughput at $0.04 per MB/s-month above 125.</p>
+
+<h2 id="numbers">What each one actually delivers</h2>
+<table>
+<thead><tr><th></th><th>gp2</th><th>gp3</th></tr></thead>
+<tbody>
+<tr><td>Storage price</td><td>$0.10 per GB-month</td><td>$0.08 per GB-month</td></tr>
+<tr><td>Included performance</td><td>3 IOPS per GiB, 128 to 250 MiB/s by size</td><td>3,000 IOPS and 125 MiB/s, any size</td></tr>
+<tr><td>Burst</td><td>Up to 3,000 IOPS below 1 TiB, on credits</td><td>None, and none needed</td></tr>
+<tr><td>Maximum IOPS</td><td>16,000 at 5,334 GiB</td><td>80,000, at 500 IOPS per GiB so you need 160 GiB to get there</td></tr>
+<tr><td>Maximum throughput</td><td>250 MiB/s, reached at 334 GiB</td><td>2,000 MiB/s, reached with 8,000 IOPS on a volume of 16 GiB or more</td></tr>
+<tr><td>Maximum size</td><td>16 TiB</td><td>64 TiB</td></tr>
+<tr><td>Cost of IOPS past baseline</td><td>Buy more disk: 1 IOPS costs 0.333 GiB</td><td>$0.005 per IOPS-month</td></tr>
+</tbody>
+</table>
+<p>Those are the numbers from the EBS general purpose volume documentation and the EBS pricing page as they stand today, not from memory. The gp2 throughput tiers are worth reading twice, because they are not linear: 170 GiB and smaller tops out at 128 MiB/s, volumes between 170 and 334 GiB can burst to 250 MiB/s, and 334 GiB and up hold 250 MiB/s.</p>
+
+<h2 id="arithmetic">The arithmetic, on three real shapes</h2>
+<p><strong>A 1 TiB application disk that needs about 3,000 IOPS.</strong> On gp2 that is 1,024 GiB at $0.10, or $102.40 a month, and its baseline is 3,072 IOPS. On gp3 the same 1,024 GiB costs $81.92, and if you want to match the 3,072 IOPS exactly you add 72 IOPS at $0.005, which is $0.36. Call it $82.28. The saving is about $20 a month for identical performance, and you stop depending on credits.</p>
+<p><strong>A 1 TiB disk that genuinely needs 6,000 sustained IOPS.</strong> This is where the models separate. gp2 cannot do it at that size: 6,000 IOPS at 3 IOPS per GiB means a 2,000 GiB volume, so $200 a month. gp3 gives it to you on the 1,024 GiB volume for $81.92 plus 3,000 extra IOPS at $0.005, which is $15, for $96.92. The saving is $103 a month, roughly half, and the volume is 1 TiB smaller.</p>
+<p><strong>A 30 GiB boot volume.</strong> gp2 charges $3.00 and provisions 90 IOPS, which is under the 100 IOPS floor, with burst to 3,000 when credits allow. gp3 charges $2.40 and provides 3,000 IOPS that never run out. Cheaper and steadier, and the only thing to check is that you are not counting on 250 MiB/s from a volume that was never going to give it: at 30 GiB, gp2's ceiling is 128 MiB/s.</p>
+<p><strong>A throughput-heavy volume.</strong> gp2 tops out at 250 MiB/s no matter how much you spend on it, which makes it the wrong tool for a log or analytics disk long before price comes into it. On gp3, 500 MiB/s costs the $0.08 per GB plus 375 MiB/s of extra throughput at $0.04, so $15 a month on top of storage.</p>
+
+<h2 id="limits">Where gp3 is not the answer</h2>
+<p>Two limits bite before price does.</p>
+<p>The first is the instance. An 80,000 IOPS gp3 volume attached to an instance that is not Nitro-based will not deliver it: those instances support volumes provisioned up to 64,000 IOPS but can achieve about 32,000, and Nitro instances go to 256,000. Provisioning performance your instance cannot use is the most common way to pay for gp3 and see no improvement.</p>
+<p>The second is the ceiling itself. If a workload needs more than 16,000 IOPS sustained, gp3 is not the cheap upgrade, io2 is the volume type, and the price per IOPS is a different conversation. The same goes for anything that needs consistent sub-millisecond latency: that is io2 territory, not general purpose.</p>
+<p>One more thing worth knowing before you size anything: gp3a now exists alongside gp3. It charges for the data you store rather than the size you provision, in two tiers that drop past 500 GiB, and it includes no baseline performance at all, so you provision IOPS from 1,000 upward. If you have large volumes that are mostly empty, that is a better model than either gp2 or gp3. It is not available as a Multi-AZ volume.</p>
+
+<h2 id="migration">What the change actually involves</h2>
+<p>You do this with Elastic Volumes, on a running instance, without detaching anything. You can change the volume type, increase the size, and increase or decrease the provisioned performance. You cannot shrink a volume, so if you over-provisioned size, that is a copy job, not a modification.</p>
+<p>Three practical details:</p>
+<ul>
+<li>You can modify a volume up to four times in a rolling 24-hour period, and each modification has to reach the completed state before the next one is accepted.</li>
+<li>Modifications run on a best-effort basis. A 1 TiB volume can take up to six hours to finish, and the time does not scale neatly with size.</li>
+<li>If you switch gp2 to gp3 without specifying IOPS or throughput, EBS provisions either the equivalent performance of the gp2 volume or the gp3 baseline, whichever is higher. That default is sensible, but it means a 2 TiB gp2 volume arrives as a gp3 volume with 6,000 IOPS provisioned and billed. Check what it chose before you assume the bill went down.</li>
+</ul>
+
+<h2 id="check">What to look at before you flip it</h2>
+<p>Pull two CloudWatch metrics for each candidate volume over the last two weeks: <code>BurstBalance</code> and <code>VolumeQueueLength</code>. A gp2 volume whose BurstBalance spends real time below 100 percent is being held up by credits, and it will feel faster on gp3 at the same nominal IOPS. A volume with a queue length that sits above zero at its baseline is short of IOPS, and that is the case where the migration also needs an IOPS number.</p>
+<p>Then check the instance's EBS bandwidth, not just the volume's. A volume that can do 3,000 IOPS is not much use behind an instance whose EBS ceiling is lower than that.</p>
+<p>Start with the boot volumes and the small application disks. They are the cheapest to reason about, they are almost always on gp2 by inheritance, and every one of them comes out cheaper on gp3 with more performance than it had.</p>
