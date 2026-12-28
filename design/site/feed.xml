@@ -7,6 +7,13 @@
     <description>Posts by Ishan Lakhwani on Solana, React Native, open source and infrastructure.</description>
     <language>en</language>
     <item>
+      <title>gp3 vs gp2: the EBS change that saves money</title>
+      <link>https://bluntbrain.com/writing/gp3-vs-gp2/</link>
+      <guid isPermaLink="true">https://bluntbrain.com/writing/gp3-vs-gp2/</guid>
+      <description>gp2 ties IOPS to disk size and charges $0.10 a GB-month. gp3 gives 3,000 IOPS and 125 MiB/s at $0.08. The arithmetic on three real volumes.</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>Android emulator in GitHub Actions: the three things that make it work</title>
       <link>https://bluntbrain.com/writing/android-emulator-github-actions/</link>
       <guid isPermaLink="true">https://bluntbrain.com/writing/android-emulator-github-actions/</guid>
