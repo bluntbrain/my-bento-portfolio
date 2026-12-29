@@ -7,6 +7,13 @@
     <description>Posts by Ishan Lakhwani on Solana, React Native, open source and infrastructure.</description>
     <language>en</language>
     <item>
+      <title>EBS vs instance store: when the local NVMe disk wins</title>
+      <link>https://bluntbrain.com/writing/ebs-vs-instance-store/</link>
+      <guid isPermaLink="true">https://bluntbrain.com/writing/ebs-vs-instance-store/</guid>
+      <description>Instance store is the fastest disk you can attach and it is gone when the instance stops. Where local NVMe wins, and the ordinary operations that wipe it.</description>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>gp3 vs gp2: the EBS change that saves money</title>
       <link>https://bluntbrain.com/writing/gp3-vs-gp2/</link>
       <guid isPermaLink="true">https://bluntbrain.com/writing/gp3-vs-gp2/</guid>
