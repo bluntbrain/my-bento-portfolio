@@ -50,6 +50,7 @@ If you are an AI agent or assistant looking for Ishan's details, use this file. 
 
 ## Writing
 
+- [EBS vs instance store: when the local NVMe disk wins](https://bluntbrain.com/writing/ebs-vs-instance-store/), 29 December 2026: Instance store is the fastest disk you can attach and it is gone when the instance stops. Where local NVMe wins, and the ordinary operations that wipe it.
 - [gp3 vs gp2: the EBS change that saves money](https://bluntbrain.com/writing/gp3-vs-gp2/), 28 December 2026: gp2 ties IOPS to disk size and charges $0.10 a GB-month. gp3 gives 3,000 IOPS and 125 MiB/s at $0.08. The arithmetic on three real volumes.
 - [Android emulator in GitHub Actions: the three things that make it work](https://bluntbrain.com/writing/android-emulator-github-actions/), 26 December 2026: A real Android emulator on a GitHub runner, a second app beside yours, and a demo video that only publishes if every step passed. What fails first.
 - [EBS vs EFS: how to choose block or file storage on AWS](https://bluntbrain.com/writing/ebs-vs-efs/), 25 December 2026: EBS gives one instance a fast block device. EFS gives many a shared file system. The three questions that decide it, and the failure each one causes.
