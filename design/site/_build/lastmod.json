@@ -1,7 +1,7 @@
 {
  "": {
-  "date": "2026-12-28",
-  "hash": "348155affc968b439c8f678b996b8efdb880854ca95cacf6073d0de0d5dce4eb"
+  "date": "2026-12-29",
+  "hash": "74a6cdae67b4c727ba2e52168f83f6bcc12e1e516bb8b4ef61b147dcea569116"
  },
  "about": {
   "date": "2026-12-25",
@@ -88,63 +88,67 @@
   "hash": "16304affb423460635f3ab1629f9eed028d33ec99efac825f343a16765b46f3f"
  },
  "writing": {
-  "date": "2026-12-28",
-  "hash": "2e5facc1949b0417aa893bbce6abd844b6c8d87d1584fbd4404203e19376de97"
+  "date": "2026-12-29",
+  "hash": "512d78ca1d06ca83e14627ba2416d9b19505da67bca65065ac8424f3d460b10b"
  },
  "writing/ai-memory-with-receipts": {
-  "date": "2026-12-28",
-  "hash": "213f327c822b22a3e3d7a985eef0de4b861ca70121e5a5661396171952db449b"
+  "date": "2026-12-29",
+  "hash": "93657ec13e1a9412a83f2dd2618e3f8eb17e912a21bde9ef1f5852a94c63400f"
  },
  "writing/android-emulator-github-actions": {
-  "date": "2026-12-28",
-  "hash": "4f11a96c3e867467d1871e47ad89fc78b7d850ecab1f9f3c8ea85e53317f0d8c"
+  "date": "2026-12-29",
+  "hash": "0a423e92c5f4d9d806eeed025cb970572740ce2deda700e7843176b38225fdb6"
  },
  "writing/desk-robot-that-stakes-attention": {
-  "date": "2026-12-28",
-  "hash": "b363d5091722bd6298041a2359d2eafe42880a882ec55994de445c3f670d2b29"
+  "date": "2026-12-29",
+  "hash": "7ee1d24a102a5d280c54e1cf37aa03b0d7de4ee56919b286eb01117e56d2b150"
  },
  "writing/ebs-vs-efs": {
-  "date": "2026-12-28",
-  "hash": "3f90861964bbcfb712527c4c679b444ea86434cecfc3525a15b9b4657e678515"
+  "date": "2026-12-29",
+  "hash": "2a4dd4da69aa5d54cfc0d602fece277465d76f4119b90090375cd319827d2575"
+ },
+ "writing/ebs-vs-instance-store": {
+  "date": "2026-12-29",
+  "hash": "344a63e719290378e3268306f6408cdf7f860eb0c030be6396544cee83e1c637"
  },
  "writing/gp3-vs-gp2": {
-  "date": "2026-12-28",
-  "hash": "306148ddfe9964e1c99d713c1d0b2630933e47c92b45b64ff501ef297bba15a9"
+  "date": "2026-12-29",
+  "hash": "59882eabba9320fc2b9ce052dc55633592f80ef8736c5bbd23163b6ef1a25e90"
  },
  "writing/open-source-contributor": {
-  "date": "2026-12-28",
-  "hash": "bda4ed66c461583e5c823c863a723d7c537ef33ec053807806f8171929b5e018"
+  "date": "2026-12-29",
+  "hash": "27ccc0282b9c0df1a3286bbc591590cfe68f7461c4693b9332e053ca4be5e78b"
  },
  "writing/pay-per-call-rpc-for-ai-agents": {
-  "date": "2026-12-28",
-  "hash": "86b86c9b815124ae1bbdacbcbe92686175079c0f7af566c0b8881d1d1e0d96b7"
+  "date": "2026-12-29",
+  "hash": "beef7bf603da0c5b38a71ecb6a1b57a0db59507aa3e3fd3db667b8fbb6acd29c"
  },
  "writing/rag-that-knows-when-not-to-answer": {
-  "date": "2026-12-28",
-  "hash": "5ca7006e709ac5b7b9a69edc8605170b8c62baddebdd65724924c9f32a4cae9a"
+  "date": "2026-12-29",
+  "hash": "a7dd9d4df2bfd895a2025d0f93e0045b0fb2c823de8942b00a153696e444170a"
  },
  "writing/react-native-at-scale": {
-  "date": "2026-12-28",
-  "hash": "452949691ea823db059f603e51435a6e40e73d2e5309dbf4e7c521ee84e6a422"
+  "date": "2026-12-29",
+  "hash": "af73115491f5d59801b347e03d74d42194a00e23bf256b1c1e0439d0c47cd95b"
  },
  "writing/read-a-solana-wallet": {
-  "date": "2026-12-28",
-  "hash": "bb100e90c634da19283c9bc20da2c0b85c70cae13e3043cc71b57e50e6b34498"
+  "date": "2026-12-29",
+  "hash": "bfffabbac994da5f3791f6f335b49470a0c7d173d0ad8d087a44ab52f6d3bfe9"
  },
  "writing/ship-a-seeker-dapp-in-two-days": {
-  "date": "2026-12-28",
-  "hash": "a0fdfab3f6dcd03b0d720936b26334ccd509d0d2a5676edb5eaa211865696174"
+  "date": "2026-12-29",
+  "hash": "b31dc86b8ae6bfce165c96100834e254e86d6a33450e9110849ed23d06d1d525"
  },
  "writing/solana-rpc-cost-design-problem": {
-  "date": "2026-12-28",
-  "hash": "3a6d625afb6acc0a8d54e177db4c4c09f3eb0249739b2e40897f90d365757fe3"
+  "date": "2026-12-29",
+  "hash": "b2e040a50439c15b6b5e4af1f8ac658ba52790a2b981f002ffec606b15584ea9"
  },
  "writing/types-of-load-balancers-in-aws": {
-  "date": "2026-12-28",
-  "hash": "fdb183926af3b118f792791682c25cdac94e223f3da555e7e30dcc081d353bb4"
+  "date": "2026-12-29",
+  "hash": "b7cdfe8f9b040faebf25277c9c46b601cc467b4b8562eabe97e56c6821217bf1"
  },
  "writing/verifiable-ethereum-state-on-another-chain": {
-  "date": "2026-12-28",
-  "hash": "b2b79056a6ab9947f1c81da168e82243672cbc06d499db66e6c9a508b85f7dd8"
+  "date": "2026-12-29",
+  "hash": "6a900a51f99a3174e31afc8d1ec85e15a3e16341346310384278ce958a879e0b"
  }
 }
