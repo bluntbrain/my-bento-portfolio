@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf1f5">
+<title>EBS vs instance store: when the local NVMe disk wins | Ishan Lakhwani</title>
+<meta name="description" content="Instance store is the fastest disk you can attach and it is gone when the instance stops. Where local NVMe wins, and the ordinary operations that wipe it.">
+<link rel="canonical" href="https://bluntbrain.com/writing/ebs-vs-instance-store/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="EBS vs instance store: when the local NVMe disk wins">
+<meta property="og:description" content="Instance store is the fastest disk you can attach and it is gone when the instance stops. Where local NVMe wins, and the ordinary operations that wipe it.">
+<meta property="og:url" content="https://bluntbrain.com/writing/ebs-vs-instance-store/">
+<meta property="og:image" content="https://bluntbrain.com/assets/writing/ebs-vs-instance-store.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:image" content="https://bluntbrain.com/assets/writing/ebs-vs-instance-store.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@bluntbrain">
+<link rel="alternate" type="application/rss+xml" title="Ishan Lakhwani: Writing" href="https://bluntbrain.com/feed.xml">
+<link rel="preload" as="image" href="../../src/assets/images/newdp.webp" imagesrcset="../../src/assets/images/newdp@288.webp 288w, ../../src/assets/images/newdp@576.webp 576w, ../../src/assets/images/newdp@768.webp 768w" imagesizes="(min-width:900px) 320px, 112px" fetchpriority="high">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="stylesheet" href="../../glightbox/glightbox.min.css">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../haptics.js" defer></script>
+<script src="../../glightbox/glightbox.min.js" defer></script>
+<script src="../../lightbox.js" defer></script>
+<script src="../../motion.js" defer></script>
+<script src="../../copy.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://bluntbrain.com/writing/ebs-vs-instance-store/",
+   "url": "https://bluntbrain.com/writing/ebs-vs-instance-store/",
+   "name": "EBS vs instance store: when the local NVMe disk wins",
+   "headline": "EBS vs instance store: when the local NVMe disk wins",
+   "description": "Instance store is the fastest disk you can attach and it is gone when the instance stops. Where local NVMe wins, and the ordinary operations that wipe it.",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://bluntbrain.com/#ishan"
+   },
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "isPartOf": {
+    "@id": "https://bluntbrain.com/writing/"
+   },
+   "image": "https://bluntbrain.com/assets/writing/ebs-vs-instance-store.jpg"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://bluntbrain.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://bluntbrain.com/writing/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "EBS vs instance store: when the local NVMe disk wins",
+     "item": "https://bluntbrain.com/writing/ebs-vs-instance-store/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://bluntbrain.com/#ishan",
+   "name": "Ishan Lakhwani",
+   "url": "https://bluntbrain.com/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="shell">
+<header class="rail compact">
+  <a class="mini" href="../../index.html">
+    <img src="../../src/assets/images/newdp.webp" srcset="../../src/assets/images/newdp@144.webp 144w, ../../src/assets/images/newdp@216.webp 216w" sizes="64px" alt="" width="64" height="64">
+    <div><b>Ishan Lakhwani</b><span>Infrastructure and backend engineer</span></div>
+    <em class="here">Writing</em>
+  </a>
+  <nav class="railnav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../work/index.html">Work <span>apps and builds</span></a><a href="../../hackathons/index.html">Hackathons <span>5 events</span></a><a href="../../about/index.html">About <span>7 years</span></a><a href="../../writing/index.html" aria-current="page">Writing</a><a href="../../contact/index.html">Contact <span>→</span></a></nav>
+  <div class="btns"><button class="btn go copy" type="button" data-copy="ishan.lakhwani@gmail.com"><svg class="ic-copy" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="7.25" y="7.25" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.75 7.25V6a2 2 0 0 0-2-2h-5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h1.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="ic-tick" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8 14l7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="copy-label">Copy email</span></button><a class="btn" href="https://t.me/bluntbrainsol">Telegram</a><a class="btn" href="https://github.com/bluntbrain">GitHub</a><a class="mailalt" href="mailto:ishan.lakhwani@gmail.com">ishan.lakhwani@gmail.com</a></div>
+</header>
+<main class="feed">
+  <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../../writing/index.html">Writing</a></li><li aria-current="page">EBS vs instance store: when the local NVMe disk wins</li></ol></nav>
+  <article class="feed">
+  <header class="hero">
+        <span class="kicker">Infrastructure</span>
+        <h1>EBS vs instance store: when the local NVMe disk wins</h1>
+        <p class="lede">Instance store is the fastest disk you can attach and it is gone when the instance stops. Where local NVMe wins, and the ordinary operations that wipe it.</p>
+        <div class="byline"><img src="../../src/assets/images/newdp.webp" alt="" width="36" height="36"><span>By <b>Ishan Lakhwani</b></span><span>29 December 2026</span></div>
+  </header>
+  <figure class="cover"><a class="lb" href="../../assets/writing/ebs-vs-instance-store.jpg" data-title="EBS vs instance store: when the local NVMe disk wins" data-gallery="post"><img src="../../assets/writing/ebs-vs-instance-store.jpg" alt="EBS vs instance store: when the local NVMe disk wins" width="1600" height="900"></a></figure>
+  <div class="article">
+        <div class="prose">
+<p><strong>Short answer:</strong> instance store is a disk sitting in the same physical host as your instance. It is the fastest storage you can attach, it costs nothing on top of the instance, and everything on it is destroyed when the instance stops, hibernates or terminates. EBS is storage that reaches your instance over the network, survives the instance, and is billed per gigabyte per month. If you can rebuild the data, instance store is the better disk. If you cannot, it is not a disk at all, it is a cache with a countdown.</p>
+<p>The decision is usually made on speed and then paid for in an incident. I have watched a team move a Postgres data directory onto local NVMe because the benchmarks were excellent, and then lose it during a routine instance type change three weeks later.</p>
+
+<h2 id="what">What instance store actually is</h2>
+<p>The volumes are physically attached to the host computer, not to a storage service. They appear to the instance as block devices named <code>ephemeral0</code> through <code>ephemeral23</code>, and on NVMe-backed instance types they are attached automatically at launch and enumerated with a device name for you. On older instance types with non-NVMe store you have to map them yourself at launch.</p>
+<p>Two constraints follow from that. You can only get instance store volumes when you launch the instance, never afterwards, and you cannot detach one from one instance and attach it to another. There is no additional charge: the capacity is included in the usage cost of the instance, which is why the price never appears as its own line on the bill.</p>
+
+<h2 id="durability">The part people skip in the docs</h2>
+<p>The documentation has a table for this, and it is worth reading row by row rather than skimming. Rebooting the instance keeps your data. Everything else does not:</p>
+<table>
+<thead><tr><th>Event</th><th>What happens to the data</th></tr></thead>
+<tbody>
+<tr><td>Instance rebooted</td><td>Persists</td></tr>
+<tr><td>Instance stopped</td><td>Does not persist</td></tr>
+<tr><td>Instance hibernated</td><td>Does not persist</td></tr>
+<tr><td>Instance terminated</td><td>Does not persist</td></tr>
+<tr><td>Instance type changed</td><td>Does not persist</td></tr>
+<tr><td>EBS-backed AMI created from the instance</td><td>Does not persist in the AMI</td></tr>
+</tbody>
+</table>
+<p>When the instance stops, hibernates or terminates, every block is cryptographically erased. On NVMe instance storage the encryption keys are generated in a hardware module per device and destroyed with the instance, and you cannot disable that encryption or supply your own key.</p>
+<p>Read that table as a list of ordinary operations. A stop and start to change instance type is a wipe. A spot interruption is a wipe. An Auto Scaling replacement is a wipe. An AMI you bake from a running instance carries the EBS volumes and not the local disk, so a golden image built on instance store is not reproducible. None of these are failures; they are the normal lifecycle, and the local disk is designed to go with it.</p>
+
+<h2 id="performance">The performance case, in numbers</h2>
+<p>This is where instance store earns its place. Take an <code>i3en.24xlarge</code>: eight 7,500 GB NVMe devices, 60 TB in total, delivering up to 2 million random IOPS at 4 KB block size and up to 16 GB/s of sequential throughput. The same instance's EBS bandwidth is 19 Gbps, which is about 2.4 GB/s.</p>
+<p>Now the other side. A single gp3 volume tops out at 80,000 IOPS and 2,000 MiB/s no matter how much you provision, and those numbers are the volume's ceiling, not the instance's. The instance's own EBS bandwidth is the tighter limit: an <code>m5d.24xlarge</code> is rated at 19,000 baseline IOPS and 2,375 MiB/s of EBS bandwidth, peaking at 80,000 IOPS, and the i3en.24xlarge's 19 Gbps of EBS bandwidth works out to about 2.4 GB/s, which is the same order.</p>
+<p>Put those together and the shape of the answer is clear. One instance's local disks can push several times what the same instance can pull from EBS, and the gap widens with every device you add. If your workload is bound by storage throughput rather than by network or CPU, local NVMe is not a marginal improvement, it is a different class of machine.</p>
+
+<h2 id="wins">Where local disk wins</h2>
+<p>The test is not "is this data important", it is "can I rebuild this in minutes without asking anyone". If the answer is yes, put it on instance store.</p>
+<p>That covers the obvious ones: shuffle and spill files for a Spark or MapReduce job, build caches, compiler output, container image layers, temporary uploads before they are moved somewhere durable. It also covers the less obvious: a search index that is rebuilt from a database, a message broker's log when the topic already has replication, a Redis instance that is a cache rather than a store, and a machine learning job's checkpoint scratch space before the good checkpoint is copied out.</p>
+<p>It also covers the workloads where EBS is simply too slow or too expensive per gigabyte at the size you need. Sixty terabytes of gp3 would cost thousands of dollars a month and still be capped at 2,000 MiB/s per volume. On an i3en instance the same capacity is part of the instance price and the throughput comes with it.</p>
+
+<h2 id="loses">Where it loses</h2>
+<p>Anything you cannot rebuild belongs on EBS, and that includes the database everyone insists is fine because it has a replica. A replica protects you from a disk failing. It does not protect you from an instance being replaced at 3am and coming back with an empty local disk while the replication stream is still catching up.</p>
+<p>Three smaller traps are worth knowing. You cannot use instance store as the root volume on Windows at all, and on Linux an instance-store root volume is capped at 10 GB by the AMI. You cannot snapshot instance store: there is no equivalent of an EBS snapshot, so backup means copying the data out yourself. And you cannot resize it: capacity is fixed by the instance type, so the only way to get more local disk is to move to a bigger instance, which brings more CPU and memory you may not want to pay for.</p>
+
+<h2 id="operating">Operating it without losing data</h2>
+<p>A few habits make the difference between using instance store and being burned by it.</p>
+<ul>
+<li><strong>Format and mount at boot, every boot.</strong> The device is blank on every launch, so the mkfs and mount belong in user-data or cloud-init, not in a runbook.</li>
+<li><strong>Do not trust device names.</strong> NVMe device ordering is not guaranteed across boots. Resolve the device by its model or serial with <code>lsblk</code> and mount that, rather than hardcoding <code>/dev/nvme1n1</code>.</li>
+<li><strong>Stripe across the devices if you need throughput.</strong> A single NVMe device is fast; four in RAID 0 are faster, and since the data is disposable anyway the usual objection to RAID 0 does not apply.</li>
+<li><strong>Keep the root volume on EBS.</strong> The instance should be able to come back up without local disk, then attach the scratch space it finds.</li>
+<li><strong>In Kubernetes, treat local volumes as node-scoped.</strong> A local PersistentVolume or a hostPath is tied to the node, so a pod rescheduled elsewhere comes up with empty storage. That is fine for caches and wrong for anything else.</li>
+</ul>
+
+<h2 id="cost">The cost comparison is not per gigabyte</h2>
+<p>Because instance store is included in the instance price, the honest comparison is not dollars per gigabyte but what you are paying for the instance either way. A gp3 volume is $0.08 per GB-month, so 3.6 TB of it is about $288 a month, and that bill continues while the instance is stopped. Instance store costs nothing extra and costs nothing while the instance is stopped, because when the instance is stopped the disk is gone too.</p>
+<p>The catch is sizing. EBS lets you choose capacity and performance separately. Instance store ties capacity to the instance type, so wanting 3.6 TB of local NVMe means buying an instance size that comes with it. If you need the disk but not the CPU, that is the case where EBS is cheaper after all.</p>
+
+<h2 id="close">How I decide</h2>
+<p>I ask one question: if this instance disappeared right now and came back empty, what would I have to do? If the answer is "nothing, it rebuilds", the data belongs on instance store and I will take the throughput. If the answer involves a restore, a replica promotion or a phone call, it belongs on EBS, and the performance conversation is about instance size and volume count instead.</p>
+<p>The mistake is treating local disk as a cheaper EBS. It is not cheaper storage, it is faster storage with a different lifetime, and the lifetime is the whole decision.</p>
+        </div>
+        <aside class="panel toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#what">What instance store actually is</a></li><li><a href="#durability">The part people skip in the docs</a></li><li><a href="#performance">The performance case, in numbers</a></li><li><a href="#wins">Where local disk wins</a></li><li><a href="#loses">Where it loses</a></li><li><a href="#operating">Operating it without losing data</a></li><li><a href="#cost">The cost comparison is not per gigabyte</a></li><li><a href="#close">How I decide</a></li></ol></aside>
+  </div>
+  
+  <aside class="panel"><div class="author"><img src="../../src/assets/images/newdp.webp" alt="Ishan Lakhwani" width="72" height="72" loading="lazy"><div><h2>Ishan Lakhwani</h2><p>Infrastructure and backend engineer. AWS, Kubernetes, and the systems underneath the apps. <a href="../../about/index.html" style="color:var(--tint);font-weight:600">More about me</a></p></div></div></aside>
+  </article>
+  <section class="sec" aria-labelledby="h-more"><header><h2 id="h-more">Keep reading</h2><a href="../../writing/index.html">All posts</a></header><div class="posts"><a class="card f infra" href="../../writing/gp3-vs-gp2/index.html"><div class="thumb"><img src="../../assets/writing/gp3-vs-gp2.jpg" srcset="../../assets/writing/thumbs/gp3-vs-gp2-t432.webp 432w, ../../assets/writing/thumbs/gp3-vs-gp2-t864.webp 864w" sizes="(min-width:1100px) 420px, (min-width:700px) 46vw, 92vw" alt="gp3 vs gp2: the EBS change that saves money" width="1600" height="900" loading="lazy" decoding="async"></div><div class="body"><span class="meta">Infrastructure · 28 December 2026</span><h3>gp3 vs gp2: the EBS change that saves money</h3><p>gp2 ties IOPS to disk size and charges $0.10 a GB-month. gp3 gives 3,000 IOPS and 125 MiB/s at $0.08. The arithmetic on three real volumes.</p></div></a><a class="card f infra" href="../../writing/android-emulator-github-actions/index.html"><div class="thumb"><img src="../../assets/writing/android-emulator-github-actions.jpg" srcset="../../assets/writing/thumbs/android-emulator-github-actions-t432.webp 432w, ../../assets/writing/thumbs/android-emulator-github-actions-t864.webp 864w" sizes="(min-width:1100px) 420px, (min-width:700px) 46vw, 92vw" alt="Android emulator in GitHub Actions: the three things that make it work" width="1600" height="900" loading="lazy" decoding="async"></div><div class="body"><span class="meta">Infrastructure · 26 December 2026</span><h3>Android emulator in GitHub Actions: the three things that make it work</h3><p>A real Android emulator on a GitHub runner, a second app beside yours, and a demo video that only publishes if every step passed. What fails first.</p></div></a><a class="card f infra" href="../../writing/ebs-vs-efs/index.html"><div class="thumb"><img src="../../assets/writing/ebs-vs-efs.jpg" srcset="../../assets/writing/thumbs/ebs-vs-efs-t432.webp 432w, ../../assets/writing/thumbs/ebs-vs-efs-t864.webp 864w" sizes="(min-width:1100px) 420px, (min-width:700px) 46vw, 92vw" alt="EBS vs EFS: how to choose block or file storage on AWS" width="1600" height="900" loading="lazy" decoding="async"></div><div class="body"><span class="meta">Infrastructure · 25 December 2026</span><h3>EBS vs EFS: how to choose block or file storage on AWS</h3><p>EBS gives one instance a fast block device. EFS gives many a shared file system. The three questions that decide it, and the failure each one causes.</p></div></a></div></section>
+  <nav class="pager" aria-label="More posts"><a href="../../writing/rag-that-knows-when-not-to-answer/index.html"><span>Previous</span><b>The hard part of RAG is knowing when not to answer</b></a><a href="../../writing/gp3-vs-gp2/index.html"><span>Next</span><b>gp3 vs gp2: the EBS change that saves money</b></a></nav>
+  <footer><span>© Ishan Lakhwani · bluntbrain.com</span><span><a href="../../work/index.html">Work</a> · <a href="../../hackathons/index.html">Hackathons</a> · <a href="../../about/index.html">About</a> · <a href="../../writing/index.html">Writing</a> · <a href="../../contact/index.html">Contact</a> · <a href="https://x.com/bluntbrain">X</a> · <a href="https://linkedin.com/in/ishanl">LinkedIn</a> · <a href="../../llms.txt">llms.txt</a> · <a href="../../sitemap.xml">Sitemap</a></span></footer>
+</main>
+</div>
+<nav class="tabs" aria-label="Main"><a href="../../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="../../work/index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Work</span></a><a href="../../about/index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>About</span></a><a href="../../writing/index.html" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span>Writing</span></a><a href="../../contact/index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Contact</span></a></nav>
+</body>
+</html>
